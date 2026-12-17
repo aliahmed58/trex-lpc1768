@@ -1,0 +1,6 @@
+# ninja log v7
+1	12	1797498554116734032	/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/out/sample/LandTiger_LPC1768_release/compile_commands.json	ad4d5c0572e67d3b
+1	25	1797498466457127524	/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/out/sample/LandTiger_LPC1768_release/compile_macros_c.h	32ec268409522fb2
+1	238	1797498571642358571	build.ninja	dc1bc1ad97765451
+0	166	1797498571642358571	build.ninja	dc1bc1ad97765451
+0	11	1797498571655857754	/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/out/sample/LandTiger_LPC1768_release/compile_commands.json	ad4d5c0572e67d3b

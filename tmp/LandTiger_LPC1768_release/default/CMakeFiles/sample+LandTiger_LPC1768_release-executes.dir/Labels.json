@@ -1,0 +1,40 @@
+{
+	"sources" : 
+	[
+		{
+			"file" : "/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/tmp/LandTiger_LPC1768_release/default/CMakeFiles/sample+LandTiger_LPC1768_release-executes"
+		},
+		{
+			"file" : "/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/tmp/LandTiger_LPC1768_release/default/CMakeFiles/sample+LandTiger_LPC1768_release-executes.rule"
+		},
+		{
+			"file" : "/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/tmp/LandTiger_LPC1768_release/default/sample+LandTiger_LPC1768_release/src/sample+LandTiger_LPC1768_release-stamp/sample+LandTiger_LPC1768_release-executes.rule"
+		},
+		{
+			"file" : "/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/tmp/LandTiger_LPC1768_release/default/sample+LandTiger_LPC1768_release/src/sample+LandTiger_LPC1768_release-stamp/sample+LandTiger_LPC1768_release-build.rule"
+		},
+		{
+			"file" : "/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/tmp/LandTiger_LPC1768_release/default/sample+LandTiger_LPC1768_release/src/sample+LandTiger_LPC1768_release-stamp/sample+LandTiger_LPC1768_release-configure.rule"
+		},
+		{
+			"file" : "/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/tmp/LandTiger_LPC1768_release/default/sample+LandTiger_LPC1768_release/src/sample+LandTiger_LPC1768_release-stamp/sample+LandTiger_LPC1768_release-patch.rule"
+		},
+		{
+			"file" : "/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/tmp/LandTiger_LPC1768_release/default/sample+LandTiger_LPC1768_release/src/sample+LandTiger_LPC1768_release-stamp/sample+LandTiger_LPC1768_release-update.rule"
+		},
+		{
+			"file" : "/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/tmp/LandTiger_LPC1768_release/default/sample+LandTiger_LPC1768_release/src/sample+LandTiger_LPC1768_release-stamp/sample+LandTiger_LPC1768_release-download.rule"
+		},
+		{
+			"file" : "/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/tmp/LandTiger_LPC1768_release/default/sample+LandTiger_LPC1768_release/src/sample+LandTiger_LPC1768_release-stamp/sample+LandTiger_LPC1768_release-mkdir.rule"
+		}
+	],
+	"target" : 
+	{
+		"labels" : 
+		[
+			"sample+LandTiger_LPC1768_release"
+		],
+		"name" : "sample+LandTiger_LPC1768_release-executes"
+	}
+}

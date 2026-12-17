@@ -1,0 +1,5 @@
+cbuild-pack:
+  resolved-packs:
+    - resolved-pack: Keil::LPC1700_DFP@2.7.2
+      selected-by-pack:
+        - Keil::LPC1700_DFP@^2.7.2

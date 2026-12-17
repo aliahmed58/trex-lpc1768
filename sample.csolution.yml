@@ -1,0 +1,13 @@
+solution:
+  created-by: uv2csolution@1.6.0
+  created-for: CMSIS-Toolbox@2.7.0
+  compiler: AC6@6.24.0
+  target-types:
+    - type: LandTiger_LPC1768_release
+      device: LPC1768
+      optimize: debug
+    - type: SW_DEBUG
+      device: LPC1768
+      optimize: debug
+  projects:
+    - project: sample.cproject.yml

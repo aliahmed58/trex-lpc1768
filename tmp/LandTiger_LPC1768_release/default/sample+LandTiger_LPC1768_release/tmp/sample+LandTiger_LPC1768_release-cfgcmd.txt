@@ -1,0 +1,1 @@
+cmd='/Users/ali/.vcpkg/artifacts/2139c4c6/tools.kitware.cmake/3.31.12/bin/cmake;-G;Ninja;-S;<SOURCE_DIR>;-B;<BINARY_DIR>;-DSOLUTION_ROOT=/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768;-DCMSIS_PACK_ROOT=/Users/ali/.cache/arm/packs;-DCMSIS_COMPILER_ROOT=/Users/ali/.vscode/extensions/arm.cmsis-csolution-1.74.0-darwin-arm64/tools/cmsis-toolbox/etc'

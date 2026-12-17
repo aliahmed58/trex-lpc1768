@@ -1,0 +1,139 @@
+project:
+  packs:
+    - pack: Keil::LPC1700_DFP@^2.7.2
+  setups:
+    - setup: Options for LandTiger_LPC1768_release
+      for-context: +LandTiger_LPC1768_release
+      add-path:
+        - Source
+        - Source/CMSIS_core
+        - Source/GLCD
+        - Source/timer
+        - Source/button_EXINT
+        - Source/TouchPanel
+      debug: "on"
+      misc:
+        - C:
+            - -std=c90
+          C-CPP:
+            - -fno-rtti
+            - -funsigned-char
+            - -fshort-enums
+            - -fshort-wchar
+            - -fno-function-sections
+          CPP:
+            - -xc++
+            - -std=c++11
+            - -fno-exceptions
+          ASM:
+            - -masm=auto
+          Link:
+            - --map
+            - --load_addr_map_info
+            - --xref
+            - --callgraph
+            - --symbols
+            - --info sizes
+            - --info totals
+            - --info unused
+            - --info veneers
+            - --strict
+            - --summary_stderr
+            - --info summarysizes
+    - setup: Options for SW_DEBUG
+      for-context: +SW_DEBUG
+      add-path:
+        - Source
+        - Source/CMSIS_core
+        - Source/GLCD
+        - Source/timer
+        - Source/button_EXINT
+        - Source/TouchPanel
+      debug: "on"
+      define:
+        - SIMULATOR
+      misc:
+        - C:
+            - -std=c90
+          C-CPP:
+            - -fno-rtti
+            - -funsigned-char
+            - -fshort-enums
+            - -fshort-wchar
+            - -fno-function-sections
+          CPP:
+            - -xc++
+            - -std=c++11
+            - -fno-exceptions
+          ASM:
+            - -masm=auto
+          Link:
+            - --map
+            - --load_addr_map_info
+            - --xref
+            - --callgraph
+            - --symbols
+            - --info sizes
+            - --info totals
+            - --info unused
+            - --info veneers
+            - --strict
+            - --summary_stderr
+            - --info summarysizes
+  linker:
+    - script: sample_LandTiger_LPC1768_release.sct
+      for-context: +LandTiger_LPC1768_release
+    - script: sample_SW_DEBUG.sct
+      for-context: +SW_DEBUG
+  groups:
+    - group: startup_file
+      files:
+        - file: Source/startup_LPC17xx.s
+    - group: main
+      files:
+        - file: Source/sample.c
+    - group: lib_SoC_board
+      files:
+        - file: Source/system_LPC17xx.c
+    - group: timer
+      files:
+        - file: Source/timer/IRQ_timer.c
+        - file: Source/timer/lib_timer.c
+        - file: Source/timer/timer.h
+    - group: GLCD
+      for-context: +LandTiger_LPC1768_release
+      files:
+        - file: Source/GLCD/AsciiLib.c
+        - file: Source/GLCD/AsciiLib.h
+        - file: Source/GLCD/GLCD.c
+          optimize: none
+          misc:
+            - CPP:
+                - -xc++
+        - file: Source/GLCD/GLCD.h
+        - file: Source/GLCD/HzLib.c
+        - file: Source/GLCD/HzLib.h
+    - group: TP
+      files:
+        - file: Source/TouchPanel/TouchPanel.c
+          optimize: none
+          misc:
+            - CPP:
+                - -xc++
+        - file: Source/TouchPanel/TouchPanel.h
+    - group: CMSIS_core
+      files:
+        - file: Source/CMSIS_core/cmsis_armclang.h
+        - file: Source/CMSIS_core/cmsis_compiler.h
+        - file: Source/CMSIS_core/cmsis_version.h
+        - file: Source/CMSIS_core/core_cm3.h
+        - file: Source/CMSIS_core/mpu_armv7.h
+    - group: GLCD
+      for-context: +SW_DEBUG
+      files:
+        - file: Source/GLCD/AsciiLib.c
+        - file: Source/GLCD/AsciiLib.h
+        - file: Source/GLCD/GLCD.c
+        - file: Source/GLCD/GLCD.h
+        - file: Source/GLCD/HzLib.c
+        - file: Source/GLCD/HzLib.h

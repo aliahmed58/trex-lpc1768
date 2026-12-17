@@ -1,0 +1,3 @@
+### T Rex on LandTiger Board NXP LPC1768
+
+This is converted to a CMSIS solution so I can edit on vs code on macbook (no keil uvision :/) but then is only tested and debugged on the uVision IDE which for my case currently uses `uvprojx` format. Which means (and as a reminder for me as well) that any new files added in vs code, should also be added either in the xml file `sample.uvprojx` or done with the IDE in Keil uVision where you can add existing files. The list of files to remember is [here](./files_to_add.md)

@@ -1,0 +1,15 @@
+# ninja log v7
+1	18	1797498464249183802	sample+LandTiger_LPC1768_release/src/sample+LandTiger_LPC1768_release-stamp/sample+LandTiger_LPC1768_release-mkdir	6876ee8e9dd22287
+1	18	1797498464249183802	/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/tmp/LandTiger_LPC1768_release/default/sample+LandTiger_LPC1768_release/src/sample+LandTiger_LPC1768_release-stamp/sample+LandTiger_LPC1768_release-mkdir	6876ee8e9dd22287
+18	33	1797498464264483356	sample+LandTiger_LPC1768_release/src/sample+LandTiger_LPC1768_release-stamp/sample+LandTiger_LPC1768_release-download	b927e7536f88a15d
+18	33	1797498464264483356	/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/tmp/LandTiger_LPC1768_release/default/sample+LandTiger_LPC1768_release/src/sample+LandTiger_LPC1768_release-stamp/sample+LandTiger_LPC1768_release-download	b927e7536f88a15d
+33	49	1797498464280473409	sample+LandTiger_LPC1768_release/src/sample+LandTiger_LPC1768_release-stamp/sample+LandTiger_LPC1768_release-update	3922ae4ae734bb94
+33	49	1797498464280473409	/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/tmp/LandTiger_LPC1768_release/default/sample+LandTiger_LPC1768_release/src/sample+LandTiger_LPC1768_release-stamp/sample+LandTiger_LPC1768_release-update	3922ae4ae734bb94
+49	65	1797498464295695171	sample+LandTiger_LPC1768_release/src/sample+LandTiger_LPC1768_release-stamp/sample+LandTiger_LPC1768_release-patch	a3b7b10c19bf0d82
+49	65	1797498464295695171	/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/tmp/LandTiger_LPC1768_release/default/sample+LandTiger_LPC1768_release/src/sample+LandTiger_LPC1768_release-stamp/sample+LandTiger_LPC1768_release-patch	a3b7b10c19bf0d82
+65	2185	1797498466416674935	sample+LandTiger_LPC1768_release/src/sample+LandTiger_LPC1768_release-stamp/sample+LandTiger_LPC1768_release-configure	b901d55743a33ed3
+65	2185	1797498466416674935	/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/tmp/LandTiger_LPC1768_release/default/sample+LandTiger_LPC1768_release/src/sample+LandTiger_LPC1768_release-stamp/sample+LandTiger_LPC1768_release-configure	b901d55743a33ed3
+0	20	1797498586048600679	sample+LandTiger_LPC1768_release/src/sample+LandTiger_LPC1768_release-stamp/sample+LandTiger_LPC1768_release-database	df912760b20870f9
+0	20	1797498586048600679	/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/tmp/LandTiger_LPC1768_release/default/sample+LandTiger_LPC1768_release/src/sample+LandTiger_LPC1768_release-stamp/sample+LandTiger_LPC1768_release-database	df912760b20870f9
+0	18	1797498640996467825	sample+LandTiger_LPC1768_release/src/sample+LandTiger_LPC1768_release-stamp/sample+LandTiger_LPC1768_release-database	df912760b20870f9
+0	18	1797498640996467825	/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/tmp/LandTiger_LPC1768_release/default/sample+LandTiger_LPC1768_release/src/sample+LandTiger_LPC1768_release-stamp/sample+LandTiger_LPC1768_release-database	df912760b20870f9

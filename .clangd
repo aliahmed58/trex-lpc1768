@@ -1,0 +1,10 @@
+CompileFlags:
+  CompilationDatabase: /Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/out/sample/LandTiger_LPC1768_release
+
+---
+If:
+  PathMatch: .*\.(c|C|h)$
+CompileFlags:
+  Add:
+    - -include
+    - /Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/out/sample/LandTiger_LPC1768_release/compile_macros_c.h

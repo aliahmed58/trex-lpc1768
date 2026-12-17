@@ -1,0 +1,12 @@
+# Target labels
+ sample+LandTiger_LPC1768_release
+# Source files and their labels
+/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/tmp/LandTiger_LPC1768_release/default/CMakeFiles/sample+LandTiger_LPC1768_release-executes
+/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/tmp/LandTiger_LPC1768_release/default/CMakeFiles/sample+LandTiger_LPC1768_release-executes.rule
+/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/tmp/LandTiger_LPC1768_release/default/sample+LandTiger_LPC1768_release/src/sample+LandTiger_LPC1768_release-stamp/sample+LandTiger_LPC1768_release-executes.rule
+/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/tmp/LandTiger_LPC1768_release/default/sample+LandTiger_LPC1768_release/src/sample+LandTiger_LPC1768_release-stamp/sample+LandTiger_LPC1768_release-build.rule
+/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/tmp/LandTiger_LPC1768_release/default/sample+LandTiger_LPC1768_release/src/sample+LandTiger_LPC1768_release-stamp/sample+LandTiger_LPC1768_release-configure.rule
+/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/tmp/LandTiger_LPC1768_release/default/sample+LandTiger_LPC1768_release/src/sample+LandTiger_LPC1768_release-stamp/sample+LandTiger_LPC1768_release-patch.rule
+/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/tmp/LandTiger_LPC1768_release/default/sample+LandTiger_LPC1768_release/src/sample+LandTiger_LPC1768_release-stamp/sample+LandTiger_LPC1768_release-update.rule
+/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/tmp/LandTiger_LPC1768_release/default/sample+LandTiger_LPC1768_release/src/sample+LandTiger_LPC1768_release-stamp/sample+LandTiger_LPC1768_release-download.rule
+/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/tmp/LandTiger_LPC1768_release/default/sample+LandTiger_LPC1768_release/src/sample+LandTiger_LPC1768_release-stamp/sample+LandTiger_LPC1768_release-mkdir.rule

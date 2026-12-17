@@ -1,0 +1,51 @@
+# Binaries
+*.o
+*.lib
+*.exe
+*.dll
+*.so
+*.dylib
+
+# macOS
+.DS_Store
+
+# Generated Files
+/Documentation/html
+/Documentation/Doxygen/src/history.txt
+/Documentation/Doxygen/view.dxy
+/PACK.xsd
+/output
+/out
+/build
+/Examples/**/*.cbuild.yml
+/Examples/**/*.cbuild-run.yml
+/Examples/**/*.cbuild-pack.yml
+/Examples/**/*.cprj
+/Examples/**/RTE/_**/*
+/Examples/**/.clangd
+/Examples/**/*.cbuild-idx.yml
+/Examples/**/*.uvgui*.*
+/Examples/**/DebugConfig/*.dbgconf
+/Examples/**/out
+/Examples/**/tmp
+/Examples/**/Listings
+/Examples/**/Objects
+
+# Test binary, built with `go test -c`
+*.test
+__debug_bin
+
+# Output of the go coverage tool
+*.out
+
+# Output of the linkchecker tool
+linkchecker-out.csv
+
+*.sw*
+**/.trunk
+**/.vscode
+
+*.bak
+*.syso
+*.log
+*~
