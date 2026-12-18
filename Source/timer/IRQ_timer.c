@@ -9,7 +9,6 @@
 *********************************************************************************************************/
 // i changed this
 #include <string.h>
-#include "timer_hehe.h"
 #include "LPC17xx.h"
 #include "timer.h"
 #include "GLCD.h" 

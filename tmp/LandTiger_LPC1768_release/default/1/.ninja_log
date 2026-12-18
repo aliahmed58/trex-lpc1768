@@ -1,6 +1,18 @@
 # ninja log v7
-1	12	1797498554116734032	/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/out/sample/LandTiger_LPC1768_release/compile_commands.json	ad4d5c0572e67d3b
+0	12	1797587965044730927	/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/out/sample/LandTiger_LPC1768_release/compile_commands.json	ad4d5c0572e67d3b
 1	25	1797498466457127524	/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/out/sample/LandTiger_LPC1768_release/compile_macros_c.h	32ec268409522fb2
-1	238	1797498571642358571	build.ninja	dc1bc1ad97765451
-0	166	1797498571642358571	build.ninja	dc1bc1ad97765451
-0	11	1797498571655857754	/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/out/sample/LandTiger_LPC1768_release/compile_commands.json	ad4d5c0572e67d3b
+1	383	1797587975798584969	build.ninja	dc1bc1ad97765451
+4	947	1797586161391976349	CMakeFiles/Group_button.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/button/button.o	27d649002d2dc1c1
+3	947	1797586161391538098	CMakeFiles/Group_game.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/game/game.o	5439a8c24d52c4f9
+2	990	1797586161389801385	CMakeFiles/Group_GLCD.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/GLCD/AsciiLib.o	1bc4ca3044f77157
+1	990	1797586161389112717	CMakeFiles/Group_lib_SoC_board.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/system_LPC17xx.o	381d362cc677a7b8
+2	995	1797586161389590301	CMakeFiles/Group_timer.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/timer/lib_timer.o	67b5443982b7360b
+3	1000	1797586161391224764	CMakeFiles/Group_TP.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/TouchPanel/TouchPanel.o	9ca8b22ffccbf999
+2	1014	1797586161390137428	CMakeFiles/Group_GLCD.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/GLCD/GLCD.o	9d108fb54737c195
+3	1110	1797586161390752763	CMakeFiles/Group_GLCD.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/GLCD/HzLib.o	3841ff40f3db2aa9
+1	2101	1797586161388717966	CMakeFiles/Group_startup_file.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/startup_LPC17xx.o	747c017cfe36fd87
+1	65	1797586181917578460	CMakeFiles/Group_timer.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/timer/IRQ_timer.o	6fcbf25ad6e620bb
+1	322	1797586205736588989	CMakeFiles/Group_main.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/sample.o	105c5ef9655a9f45
+322	3999	1797586206057568412	/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/out/sample/LandTiger_LPC1768_release/sample.axf	4365716529ef3a43
+0	159	1797587975798584969	build.ninja	dc1bc1ad97765451
+0	11	1797587975812452252	/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/out/sample/LandTiger_LPC1768_release/compile_commands.json	ad4d5c0572e67d3b

@@ -137,3 +137,22 @@ project:
         - file: Source/GLCD/GLCD.h
         - file: Source/GLCD/HzLib.c
         - file: Source/GLCD/HzLib.h
+    - group: util
+      files:
+        - file: Source/util/util.h
+    - group: game
+      files:
+        - file: Source/game/game.h
+        - file: Source/game/game.c
+    - group: button
+      files:
+        - file: Source/button/button.h
+        - file: Source/button/button.c
+    - group: rit
+      files:
+        - file: Source/rit/rit.h
+        - file: Source/rit/rit.c
+    - group: joystick
+      files:
+        - file: Source/joystick/joystick.h
+        - file: Source/joystick/joystick.c

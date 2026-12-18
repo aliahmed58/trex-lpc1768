@@ -162,3 +162,105 @@ add_library(Group_CMSIS_core_ABSTRACTIONS INTERFACE)
 target_link_libraries(Group_CMSIS_core_ABSTRACTIONS INTERFACE
   ${CONTEXT}_ABSTRACTIONS
 )
+
+# group util
+add_library(Group_util INTERFACE)
+target_include_directories(Group_util INTERFACE
+  $<TARGET_PROPERTY:${CONTEXT},INTERFACE_INCLUDE_DIRECTORIES>
+  "${SOLUTION_ROOT}/Source/util"
+)
+target_compile_definitions(Group_util INTERFACE
+  $<TARGET_PROPERTY:${CONTEXT},INTERFACE_COMPILE_DEFINITIONS>
+)
+add_library(Group_util_ABSTRACTIONS INTERFACE)
+target_link_libraries(Group_util_ABSTRACTIONS INTERFACE
+  ${CONTEXT}_ABSTRACTIONS
+)
+
+# group game
+add_library(Group_game OBJECT
+  "${SOLUTION_ROOT}/Source/game/game.c"
+)
+target_include_directories(Group_game PUBLIC
+  $<TARGET_PROPERTY:${CONTEXT},INTERFACE_INCLUDE_DIRECTORIES>
+  "${SOLUTION_ROOT}/Source/game"
+)
+target_compile_definitions(Group_game PUBLIC
+  $<TARGET_PROPERTY:${CONTEXT},INTERFACE_COMPILE_DEFINITIONS>
+)
+add_library(Group_game_ABSTRACTIONS INTERFACE)
+target_link_libraries(Group_game_ABSTRACTIONS INTERFACE
+  ${CONTEXT}_ABSTRACTIONS
+)
+target_compile_options(Group_game PUBLIC
+  $<TARGET_PROPERTY:${CONTEXT},INTERFACE_COMPILE_OPTIONS>
+)
+target_link_libraries(Group_game PUBLIC
+  Group_game_ABSTRACTIONS
+)
+
+# group button
+add_library(Group_button OBJECT
+  "${SOLUTION_ROOT}/Source/button/button.c"
+)
+target_include_directories(Group_button PUBLIC
+  $<TARGET_PROPERTY:${CONTEXT},INTERFACE_INCLUDE_DIRECTORIES>
+  "${SOLUTION_ROOT}/Source/button"
+)
+target_compile_definitions(Group_button PUBLIC
+  $<TARGET_PROPERTY:${CONTEXT},INTERFACE_COMPILE_DEFINITIONS>
+)
+add_library(Group_button_ABSTRACTIONS INTERFACE)
+target_link_libraries(Group_button_ABSTRACTIONS INTERFACE
+  ${CONTEXT}_ABSTRACTIONS
+)
+target_compile_options(Group_button PUBLIC
+  $<TARGET_PROPERTY:${CONTEXT},INTERFACE_COMPILE_OPTIONS>
+)
+target_link_libraries(Group_button PUBLIC
+  Group_button_ABSTRACTIONS
+)
+
+# group rit
+add_library(Group_rit OBJECT
+  "${SOLUTION_ROOT}/Source/rit/rit.c"
+)
+target_include_directories(Group_rit PUBLIC
+  $<TARGET_PROPERTY:${CONTEXT},INTERFACE_INCLUDE_DIRECTORIES>
+  "${SOLUTION_ROOT}/Source/rit"
+)
+target_compile_definitions(Group_rit PUBLIC
+  $<TARGET_PROPERTY:${CONTEXT},INTERFACE_COMPILE_DEFINITIONS>
+)
+add_library(Group_rit_ABSTRACTIONS INTERFACE)
+target_link_libraries(Group_rit_ABSTRACTIONS INTERFACE
+  ${CONTEXT}_ABSTRACTIONS
+)
+target_compile_options(Group_rit PUBLIC
+  $<TARGET_PROPERTY:${CONTEXT},INTERFACE_COMPILE_OPTIONS>
+)
+target_link_libraries(Group_rit PUBLIC
+  Group_rit_ABSTRACTIONS
+)
+
+# group joystick
+add_library(Group_joystick OBJECT
+  "${SOLUTION_ROOT}/Source/joystick/joystick.c"
+)
+target_include_directories(Group_joystick PUBLIC
+  $<TARGET_PROPERTY:${CONTEXT},INTERFACE_INCLUDE_DIRECTORIES>
+  "${SOLUTION_ROOT}/Source/joystick"
+)
+target_compile_definitions(Group_joystick PUBLIC
+  $<TARGET_PROPERTY:${CONTEXT},INTERFACE_COMPILE_DEFINITIONS>
+)
+add_library(Group_joystick_ABSTRACTIONS INTERFACE)
+target_link_libraries(Group_joystick_ABSTRACTIONS INTERFACE
+  ${CONTEXT}_ABSTRACTIONS
+)
+target_compile_options(Group_joystick PUBLIC
+  $<TARGET_PROPERTY:${CONTEXT},INTERFACE_COMPILE_OPTIONS>
+)
+target_link_libraries(Group_joystick PUBLIC
+  Group_joystick_ABSTRACTIONS
+)

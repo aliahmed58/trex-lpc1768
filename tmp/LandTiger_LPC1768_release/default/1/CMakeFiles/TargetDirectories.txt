@@ -6,5 +6,9 @@
 /Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/tmp/LandTiger_LPC1768_release/default/1/CMakeFiles/Group_timer.dir
 /Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/tmp/LandTiger_LPC1768_release/default/1/CMakeFiles/Group_GLCD.dir
 /Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/tmp/LandTiger_LPC1768_release/default/1/CMakeFiles/Group_TP.dir
+/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/tmp/LandTiger_LPC1768_release/default/1/CMakeFiles/Group_game.dir
+/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/tmp/LandTiger_LPC1768_release/default/1/CMakeFiles/Group_button.dir
+/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/tmp/LandTiger_LPC1768_release/default/1/CMakeFiles/Group_rit.dir
+/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/tmp/LandTiger_LPC1768_release/default/1/CMakeFiles/Group_joystick.dir
 /Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/tmp/LandTiger_LPC1768_release/default/1/CMakeFiles/edit_cache.dir
 /Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/tmp/LandTiger_LPC1768_release/default/1/CMakeFiles/rebuild_cache.dir

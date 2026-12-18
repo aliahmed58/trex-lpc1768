@@ -63,6 +63,11 @@ target_include_directories(${CONTEXT} PUBLIC
   "${SOLUTION_ROOT}/Source/GLCD"
   "${SOLUTION_ROOT}/Source/TouchPanel"
   "${SOLUTION_ROOT}/Source/CMSIS_core"
+  "${SOLUTION_ROOT}/Source/util"
+  "${SOLUTION_ROOT}/Source/game"
+  "${SOLUTION_ROOT}/Source/button"
+  "${SOLUTION_ROOT}/Source/rit"
+  "${SOLUTION_ROOT}/Source/joystick"
 )
 
 # Defines
@@ -110,6 +115,11 @@ target_link_libraries(${CONTEXT} PUBLIC
   Group_GLCD
   Group_TP
   Group_CMSIS_core
+  Group_util
+  Group_game
+  Group_button
+  Group_rit
+  Group_joystick
 )
 
 # Linker options

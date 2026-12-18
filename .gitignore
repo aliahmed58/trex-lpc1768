@@ -16,6 +16,8 @@
 /PACK.xsd
 /output
 /out
+/tmp
+tmp/
 /build
 /Examples/**/*.cbuild.yml
 /Examples/**/*.cbuild-run.yml

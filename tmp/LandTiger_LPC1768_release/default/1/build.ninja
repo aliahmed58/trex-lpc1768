@@ -48,7 +48,7 @@ build database: phony CMakeFiles/database /Users/ali/polito/comp-arch/extrapoint
 #############################################
 # Order-only phony target for sample+LandTiger_LPC1768_release
 
-build cmake_object_order_depends_target_sample+LandTiger_LPC1768_release: phony || cmake_object_order_depends_target_Group_GLCD cmake_object_order_depends_target_Group_TP cmake_object_order_depends_target_Group_lib_SoC_board cmake_object_order_depends_target_Group_main cmake_object_order_depends_target_Group_startup_file cmake_object_order_depends_target_Group_timer
+build cmake_object_order_depends_target_sample+LandTiger_LPC1768_release: phony || cmake_object_order_depends_target_Group_GLCD cmake_object_order_depends_target_Group_TP cmake_object_order_depends_target_Group_button cmake_object_order_depends_target_Group_game cmake_object_order_depends_target_Group_joystick cmake_object_order_depends_target_Group_lib_SoC_board cmake_object_order_depends_target_Group_main cmake_object_order_depends_target_Group_rit cmake_object_order_depends_target_Group_startup_file cmake_object_order_depends_target_Group_timer
 
 
 # =============================================================================
@@ -58,7 +58,7 @@ build cmake_object_order_depends_target_sample+LandTiger_LPC1768_release: phony 
 #############################################
 # Link the executable /Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/out/sample/LandTiger_LPC1768_release/sample.axf
 
-build /Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/out/sample/LandTiger_LPC1768_release/sample.axf: C_EXECUTABLE_LINKER__sample.2bLandTiger_LPC1768_release_ CMakeFiles/Group_startup_file.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/startup_LPC17xx.o CMakeFiles/Group_main.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/sample.o CMakeFiles/Group_lib_SoC_board.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/system_LPC17xx.o CMakeFiles/Group_timer.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/timer/IRQ_timer.o CMakeFiles/Group_timer.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/timer/lib_timer.o CMakeFiles/Group_GLCD.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/GLCD/AsciiLib.o CMakeFiles/Group_GLCD.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/GLCD/GLCD.o CMakeFiles/Group_GLCD.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/GLCD/HzLib.o CMakeFiles/Group_TP.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/TouchPanel/TouchPanel.o | /Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/sample_LandTiger_LPC1768_release.sct || Group_GLCD Group_TP Group_lib_SoC_board Group_main Group_startup_file Group_timer
+build /Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/out/sample/LandTiger_LPC1768_release/sample.axf: C_EXECUTABLE_LINKER__sample.2bLandTiger_LPC1768_release_ CMakeFiles/Group_startup_file.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/startup_LPC17xx.o CMakeFiles/Group_main.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/sample.o CMakeFiles/Group_lib_SoC_board.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/system_LPC17xx.o CMakeFiles/Group_timer.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/timer/IRQ_timer.o CMakeFiles/Group_timer.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/timer/lib_timer.o CMakeFiles/Group_GLCD.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/GLCD/AsciiLib.o CMakeFiles/Group_GLCD.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/GLCD/GLCD.o CMakeFiles/Group_GLCD.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/GLCD/HzLib.o CMakeFiles/Group_TP.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/TouchPanel/TouchPanel.o CMakeFiles/Group_game.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/game/game.o CMakeFiles/Group_button.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/button/button.o CMakeFiles/Group_rit.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/rit/rit.o CMakeFiles/Group_joystick.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/joystick/joystick.o | /Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/sample_LandTiger_LPC1768_release.sct || Group_GLCD Group_TP Group_button Group_game Group_joystick Group_lib_SoC_board Group_main Group_rit Group_startup_file Group_timer
   FLAGS = --target=arm-arm-none-eabi -mcpu=Cortex-M3 -mfpu=none --target=arm-arm-none-eabi -c -std=c90 -fno-rtti -funsigned-char -fshort-enums -fshort-wchar -fno-function-sections
   LINK_FLAGS = --cpu=Cortex-M3 --scatter=/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/sample_LandTiger_LPC1768_release.sct --map --load_addr_map_info --xref --callgraph --symbols --info sizes --info totals --info unused --info veneers --strict --summary_stderr --info summarysizes
   OBJECT_DIR = CMakeFiles/sample+LandTiger_LPC1768_release.dir
@@ -79,7 +79,7 @@ build cmake_object_order_depends_target_Group_startup_file: phony || .
 build CMakeFiles/Group_startup_file.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/startup_LPC17xx.o: ASM_COMPILER__Group_startup_file_unscanned_ /Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/startup_LPC17xx.s || cmake_object_order_depends_target_Group_startup_file
   DEP_FILE = CMakeFiles/Group_startup_file.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/startup_LPC17xx.o.d
   FLAGS = -mcpu=Cortex-M3 -mfpu=none --target=arm-arm-none-eabi -c -mlittle-endian -masm=auto -g -O1 -Wa,armasm,--pd,"LPC175x_6x SETA 1"
-  INCLUDES = -I/Users/ali/.cache/arm/packs/Keil/LPC1700_DFP/2.7.2/Device/Include -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/timer -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/GLCD -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/TouchPanel -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/CMSIS_core
+  INCLUDES = -I/Users/ali/.cache/arm/packs/Keil/LPC1700_DFP/2.7.2/Device/Include -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/timer -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/GLCD -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/TouchPanel -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/CMSIS_core -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/util -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/game -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/button -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/rit -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/joystick
   OBJECT_DIR = CMakeFiles/Group_startup_file.dir
   OBJECT_FILE_DIR = CMakeFiles/Group_startup_file.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source
 
@@ -103,7 +103,7 @@ build CMakeFiles/Group_main.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1
   DEFINES = -DLPC175x_6x
   DEP_FILE = CMakeFiles/Group_main.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/sample.o.d
   FLAGS = --target=arm-arm-none-eabi -mcpu=Cortex-M3 -mfpu=none --target=arm-arm-none-eabi -c -std=c90 -fno-rtti -funsigned-char -fshort-enums -fshort-wchar -fno-function-sections -fcolor-diagnostics -mlittle-endian -g -O1
-  INCLUDES = -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/button_EXINT -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/tmp/LandTiger_LPC1768_release/default/sample+LandTiger_LPC1768_release -I/Users/ali/.cache/arm/packs/Keil/LPC1700_DFP/2.7.2/Device/Include -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/timer -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/GLCD -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/TouchPanel -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/CMSIS_core -isystem /Users/ali/.vcpkg/artifacts/2139c4c6/compilers.arm.armclang/6.24.0/include
+  INCLUDES = -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/button_EXINT -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/tmp/LandTiger_LPC1768_release/default/sample+LandTiger_LPC1768_release -I/Users/ali/.cache/arm/packs/Keil/LPC1700_DFP/2.7.2/Device/Include -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/timer -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/GLCD -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/TouchPanel -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/CMSIS_core -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/util -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/game -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/button -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/rit -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/joystick -isystem /Users/ali/.vcpkg/artifacts/2139c4c6/compilers.arm.armclang/6.24.0/include
   OBJECT_DIR = CMakeFiles/Group_main.dir
   OBJECT_FILE_DIR = CMakeFiles/Group_main.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source
 
@@ -127,7 +127,7 @@ build CMakeFiles/Group_lib_SoC_board.dir/Users/ali/polito/comp-arch/extrapoints/
   DEFINES = -DLPC175x_6x
   DEP_FILE = CMakeFiles/Group_lib_SoC_board.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/system_LPC17xx.o.d
   FLAGS = --target=arm-arm-none-eabi -mcpu=Cortex-M3 -mfpu=none --target=arm-arm-none-eabi -c -std=c90 -fno-rtti -funsigned-char -fshort-enums -fshort-wchar -fno-function-sections -fcolor-diagnostics -mlittle-endian -g -O1
-  INCLUDES = -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/button_EXINT -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/tmp/LandTiger_LPC1768_release/default/sample+LandTiger_LPC1768_release -I/Users/ali/.cache/arm/packs/Keil/LPC1700_DFP/2.7.2/Device/Include -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/timer -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/GLCD -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/TouchPanel -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/CMSIS_core -isystem /Users/ali/.vcpkg/artifacts/2139c4c6/compilers.arm.armclang/6.24.0/include
+  INCLUDES = -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/button_EXINT -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/tmp/LandTiger_LPC1768_release/default/sample+LandTiger_LPC1768_release -I/Users/ali/.cache/arm/packs/Keil/LPC1700_DFP/2.7.2/Device/Include -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/timer -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/GLCD -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/TouchPanel -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/CMSIS_core -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/util -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/game -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/button -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/rit -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/joystick -isystem /Users/ali/.vcpkg/artifacts/2139c4c6/compilers.arm.armclang/6.24.0/include
   OBJECT_DIR = CMakeFiles/Group_lib_SoC_board.dir
   OBJECT_FILE_DIR = CMakeFiles/Group_lib_SoC_board.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source
 
@@ -151,7 +151,7 @@ build CMakeFiles/Group_timer.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc
   DEFINES = -DLPC175x_6x
   DEP_FILE = CMakeFiles/Group_timer.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/timer/IRQ_timer.o.d
   FLAGS = --target=arm-arm-none-eabi -mcpu=Cortex-M3 -mfpu=none --target=arm-arm-none-eabi -c -std=c90 -fno-rtti -funsigned-char -fshort-enums -fshort-wchar -fno-function-sections -fcolor-diagnostics -mlittle-endian -g -O1
-  INCLUDES = -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/button_EXINT -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/tmp/LandTiger_LPC1768_release/default/sample+LandTiger_LPC1768_release -I/Users/ali/.cache/arm/packs/Keil/LPC1700_DFP/2.7.2/Device/Include -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/timer -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/GLCD -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/TouchPanel -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/CMSIS_core -isystem /Users/ali/.vcpkg/artifacts/2139c4c6/compilers.arm.armclang/6.24.0/include
+  INCLUDES = -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/button_EXINT -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/tmp/LandTiger_LPC1768_release/default/sample+LandTiger_LPC1768_release -I/Users/ali/.cache/arm/packs/Keil/LPC1700_DFP/2.7.2/Device/Include -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/timer -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/GLCD -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/TouchPanel -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/CMSIS_core -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/util -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/game -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/button -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/rit -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/joystick -isystem /Users/ali/.vcpkg/artifacts/2139c4c6/compilers.arm.armclang/6.24.0/include
   OBJECT_DIR = CMakeFiles/Group_timer.dir
   OBJECT_FILE_DIR = CMakeFiles/Group_timer.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/timer
 
@@ -159,7 +159,7 @@ build CMakeFiles/Group_timer.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc
   DEFINES = -DLPC175x_6x
   DEP_FILE = CMakeFiles/Group_timer.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/timer/lib_timer.o.d
   FLAGS = --target=arm-arm-none-eabi -mcpu=Cortex-M3 -mfpu=none --target=arm-arm-none-eabi -c -std=c90 -fno-rtti -funsigned-char -fshort-enums -fshort-wchar -fno-function-sections -fcolor-diagnostics -mlittle-endian -g -O1
-  INCLUDES = -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/button_EXINT -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/tmp/LandTiger_LPC1768_release/default/sample+LandTiger_LPC1768_release -I/Users/ali/.cache/arm/packs/Keil/LPC1700_DFP/2.7.2/Device/Include -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/timer -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/GLCD -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/TouchPanel -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/CMSIS_core -isystem /Users/ali/.vcpkg/artifacts/2139c4c6/compilers.arm.armclang/6.24.0/include
+  INCLUDES = -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/button_EXINT -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/tmp/LandTiger_LPC1768_release/default/sample+LandTiger_LPC1768_release -I/Users/ali/.cache/arm/packs/Keil/LPC1700_DFP/2.7.2/Device/Include -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/timer -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/GLCD -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/TouchPanel -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/CMSIS_core -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/util -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/game -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/button -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/rit -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/joystick -isystem /Users/ali/.vcpkg/artifacts/2139c4c6/compilers.arm.armclang/6.24.0/include
   OBJECT_DIR = CMakeFiles/Group_timer.dir
   OBJECT_FILE_DIR = CMakeFiles/Group_timer.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/timer
 
@@ -183,7 +183,7 @@ build CMakeFiles/Group_GLCD.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1
   DEFINES = -DLPC175x_6x
   DEP_FILE = CMakeFiles/Group_GLCD.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/GLCD/AsciiLib.o.d
   FLAGS = --target=arm-arm-none-eabi -mcpu=Cortex-M3 -mfpu=none --target=arm-arm-none-eabi -c -std=c90 -fno-rtti -funsigned-char -fshort-enums -fshort-wchar -fno-function-sections -fcolor-diagnostics -mlittle-endian -g -O1
-  INCLUDES = -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/button_EXINT -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/tmp/LandTiger_LPC1768_release/default/sample+LandTiger_LPC1768_release -I/Users/ali/.cache/arm/packs/Keil/LPC1700_DFP/2.7.2/Device/Include -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/timer -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/GLCD -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/TouchPanel -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/CMSIS_core -isystem /Users/ali/.vcpkg/artifacts/2139c4c6/compilers.arm.armclang/6.24.0/include
+  INCLUDES = -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/button_EXINT -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/tmp/LandTiger_LPC1768_release/default/sample+LandTiger_LPC1768_release -I/Users/ali/.cache/arm/packs/Keil/LPC1700_DFP/2.7.2/Device/Include -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/timer -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/GLCD -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/TouchPanel -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/CMSIS_core -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/util -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/game -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/button -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/rit -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/joystick -isystem /Users/ali/.vcpkg/artifacts/2139c4c6/compilers.arm.armclang/6.24.0/include
   OBJECT_DIR = CMakeFiles/Group_GLCD.dir
   OBJECT_FILE_DIR = CMakeFiles/Group_GLCD.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/GLCD
 
@@ -191,7 +191,7 @@ build CMakeFiles/Group_GLCD.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1
   DEFINES = -DLPC175x_6x
   DEP_FILE = CMakeFiles/Group_GLCD.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/GLCD/GLCD.o.d
   FLAGS = --target=arm-arm-none-eabi -mcpu=Cortex-M3 -mfpu=none --target=arm-arm-none-eabi -c -std=c90 -fno-rtti -funsigned-char -fshort-enums -fshort-wchar -fno-function-sections -fcolor-diagnostics -mlittle-endian -g -O0
-  INCLUDES = -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/button_EXINT -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/tmp/LandTiger_LPC1768_release/default/sample+LandTiger_LPC1768_release -I/Users/ali/.cache/arm/packs/Keil/LPC1700_DFP/2.7.2/Device/Include -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/timer -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/GLCD -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/TouchPanel -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/CMSIS_core -isystem /Users/ali/.vcpkg/artifacts/2139c4c6/compilers.arm.armclang/6.24.0/include
+  INCLUDES = -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/button_EXINT -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/tmp/LandTiger_LPC1768_release/default/sample+LandTiger_LPC1768_release -I/Users/ali/.cache/arm/packs/Keil/LPC1700_DFP/2.7.2/Device/Include -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/timer -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/GLCD -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/TouchPanel -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/CMSIS_core -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/util -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/game -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/button -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/rit -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/joystick -isystem /Users/ali/.vcpkg/artifacts/2139c4c6/compilers.arm.armclang/6.24.0/include
   OBJECT_DIR = CMakeFiles/Group_GLCD.dir
   OBJECT_FILE_DIR = CMakeFiles/Group_GLCD.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/GLCD
 
@@ -199,7 +199,7 @@ build CMakeFiles/Group_GLCD.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1
   DEFINES = -DLPC175x_6x
   DEP_FILE = CMakeFiles/Group_GLCD.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/GLCD/HzLib.o.d
   FLAGS = --target=arm-arm-none-eabi -mcpu=Cortex-M3 -mfpu=none --target=arm-arm-none-eabi -c -std=c90 -fno-rtti -funsigned-char -fshort-enums -fshort-wchar -fno-function-sections -fcolor-diagnostics -mlittle-endian -g -O1
-  INCLUDES = -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/button_EXINT -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/tmp/LandTiger_LPC1768_release/default/sample+LandTiger_LPC1768_release -I/Users/ali/.cache/arm/packs/Keil/LPC1700_DFP/2.7.2/Device/Include -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/timer -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/GLCD -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/TouchPanel -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/CMSIS_core -isystem /Users/ali/.vcpkg/artifacts/2139c4c6/compilers.arm.armclang/6.24.0/include
+  INCLUDES = -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/button_EXINT -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/tmp/LandTiger_LPC1768_release/default/sample+LandTiger_LPC1768_release -I/Users/ali/.cache/arm/packs/Keil/LPC1700_DFP/2.7.2/Device/Include -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/timer -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/GLCD -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/TouchPanel -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/CMSIS_core -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/util -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/game -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/button -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/rit -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/joystick -isystem /Users/ali/.vcpkg/artifacts/2139c4c6/compilers.arm.armclang/6.24.0/include
   OBJECT_DIR = CMakeFiles/Group_GLCD.dir
   OBJECT_FILE_DIR = CMakeFiles/Group_GLCD.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/GLCD
 
@@ -223,7 +223,7 @@ build CMakeFiles/Group_TP.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc176
   DEFINES = -DLPC175x_6x
   DEP_FILE = CMakeFiles/Group_TP.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/TouchPanel/TouchPanel.o.d
   FLAGS = --target=arm-arm-none-eabi -mcpu=Cortex-M3 -mfpu=none --target=arm-arm-none-eabi -c -std=c90 -fno-rtti -funsigned-char -fshort-enums -fshort-wchar -fno-function-sections -fcolor-diagnostics -mlittle-endian -g -O0
-  INCLUDES = -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/button_EXINT -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/tmp/LandTiger_LPC1768_release/default/sample+LandTiger_LPC1768_release -I/Users/ali/.cache/arm/packs/Keil/LPC1700_DFP/2.7.2/Device/Include -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/timer -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/GLCD -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/TouchPanel -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/CMSIS_core -isystem /Users/ali/.vcpkg/artifacts/2139c4c6/compilers.arm.armclang/6.24.0/include
+  INCLUDES = -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/button_EXINT -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/tmp/LandTiger_LPC1768_release/default/sample+LandTiger_LPC1768_release -I/Users/ali/.cache/arm/packs/Keil/LPC1700_DFP/2.7.2/Device/Include -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/timer -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/GLCD -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/TouchPanel -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/CMSIS_core -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/util -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/game -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/button -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/rit -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/joystick -isystem /Users/ali/.vcpkg/artifacts/2139c4c6/compilers.arm.armclang/6.24.0/include
   OBJECT_DIR = CMakeFiles/Group_TP.dir
   OBJECT_FILE_DIR = CMakeFiles/Group_TP.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/TouchPanel
 
@@ -233,6 +233,102 @@ build CMakeFiles/Group_TP.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc176
 # Object library Group_TP
 
 build Group_TP: phony CMakeFiles/Group_TP.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/TouchPanel/TouchPanel.o
+
+# =============================================================================
+# Object build statements for OBJECT_LIBRARY target Group_game
+
+
+#############################################
+# Order-only phony target for Group_game
+
+build cmake_object_order_depends_target_Group_game: phony || .
+
+build CMakeFiles/Group_game.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/game/game.o: C_COMPILER__Group_game_unscanned_ /Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/game/game.c || cmake_object_order_depends_target_Group_game
+  DEFINES = -DLPC175x_6x
+  DEP_FILE = CMakeFiles/Group_game.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/game/game.o.d
+  FLAGS = --target=arm-arm-none-eabi -mcpu=Cortex-M3 -mfpu=none --target=arm-arm-none-eabi -c -std=c90 -fno-rtti -funsigned-char -fshort-enums -fshort-wchar -fno-function-sections -fcolor-diagnostics -mlittle-endian -g -O1
+  INCLUDES = -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/button_EXINT -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/tmp/LandTiger_LPC1768_release/default/sample+LandTiger_LPC1768_release -I/Users/ali/.cache/arm/packs/Keil/LPC1700_DFP/2.7.2/Device/Include -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/timer -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/GLCD -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/TouchPanel -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/CMSIS_core -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/util -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/game -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/button -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/rit -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/joystick -isystem /Users/ali/.vcpkg/artifacts/2139c4c6/compilers.arm.armclang/6.24.0/include
+  OBJECT_DIR = CMakeFiles/Group_game.dir
+  OBJECT_FILE_DIR = CMakeFiles/Group_game.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/game
+
+
+
+#############################################
+# Object library Group_game
+
+build Group_game: phony CMakeFiles/Group_game.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/game/game.o
+
+# =============================================================================
+# Object build statements for OBJECT_LIBRARY target Group_button
+
+
+#############################################
+# Order-only phony target for Group_button
+
+build cmake_object_order_depends_target_Group_button: phony || .
+
+build CMakeFiles/Group_button.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/button/button.o: C_COMPILER__Group_button_unscanned_ /Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/button/button.c || cmake_object_order_depends_target_Group_button
+  DEFINES = -DLPC175x_6x
+  DEP_FILE = CMakeFiles/Group_button.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/button/button.o.d
+  FLAGS = --target=arm-arm-none-eabi -mcpu=Cortex-M3 -mfpu=none --target=arm-arm-none-eabi -c -std=c90 -fno-rtti -funsigned-char -fshort-enums -fshort-wchar -fno-function-sections -fcolor-diagnostics -mlittle-endian -g -O1
+  INCLUDES = -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/button_EXINT -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/tmp/LandTiger_LPC1768_release/default/sample+LandTiger_LPC1768_release -I/Users/ali/.cache/arm/packs/Keil/LPC1700_DFP/2.7.2/Device/Include -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/timer -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/GLCD -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/TouchPanel -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/CMSIS_core -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/util -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/game -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/button -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/rit -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/joystick -isystem /Users/ali/.vcpkg/artifacts/2139c4c6/compilers.arm.armclang/6.24.0/include
+  OBJECT_DIR = CMakeFiles/Group_button.dir
+  OBJECT_FILE_DIR = CMakeFiles/Group_button.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/button
+
+
+
+#############################################
+# Object library Group_button
+
+build Group_button: phony CMakeFiles/Group_button.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/button/button.o
+
+# =============================================================================
+# Object build statements for OBJECT_LIBRARY target Group_rit
+
+
+#############################################
+# Order-only phony target for Group_rit
+
+build cmake_object_order_depends_target_Group_rit: phony || .
+
+build CMakeFiles/Group_rit.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/rit/rit.o: C_COMPILER__Group_rit_unscanned_ /Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/rit/rit.c || cmake_object_order_depends_target_Group_rit
+  DEFINES = -DLPC175x_6x
+  DEP_FILE = CMakeFiles/Group_rit.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/rit/rit.o.d
+  FLAGS = --target=arm-arm-none-eabi -mcpu=Cortex-M3 -mfpu=none --target=arm-arm-none-eabi -c -std=c90 -fno-rtti -funsigned-char -fshort-enums -fshort-wchar -fno-function-sections -fcolor-diagnostics -mlittle-endian -g -O1
+  INCLUDES = -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/button_EXINT -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/tmp/LandTiger_LPC1768_release/default/sample+LandTiger_LPC1768_release -I/Users/ali/.cache/arm/packs/Keil/LPC1700_DFP/2.7.2/Device/Include -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/timer -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/GLCD -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/TouchPanel -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/CMSIS_core -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/util -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/game -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/button -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/rit -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/joystick -isystem /Users/ali/.vcpkg/artifacts/2139c4c6/compilers.arm.armclang/6.24.0/include
+  OBJECT_DIR = CMakeFiles/Group_rit.dir
+  OBJECT_FILE_DIR = CMakeFiles/Group_rit.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/rit
+
+
+
+#############################################
+# Object library Group_rit
+
+build Group_rit: phony CMakeFiles/Group_rit.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/rit/rit.o
+
+# =============================================================================
+# Object build statements for OBJECT_LIBRARY target Group_joystick
+
+
+#############################################
+# Order-only phony target for Group_joystick
+
+build cmake_object_order_depends_target_Group_joystick: phony || .
+
+build CMakeFiles/Group_joystick.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/joystick/joystick.o: C_COMPILER__Group_joystick_unscanned_ /Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/joystick/joystick.c || cmake_object_order_depends_target_Group_joystick
+  DEFINES = -DLPC175x_6x
+  DEP_FILE = CMakeFiles/Group_joystick.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/joystick/joystick.o.d
+  FLAGS = --target=arm-arm-none-eabi -mcpu=Cortex-M3 -mfpu=none --target=arm-arm-none-eabi -c -std=c90 -fno-rtti -funsigned-char -fshort-enums -fshort-wchar -fno-function-sections -fcolor-diagnostics -mlittle-endian -g -O1
+  INCLUDES = -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/button_EXINT -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/tmp/LandTiger_LPC1768_release/default/sample+LandTiger_LPC1768_release -I/Users/ali/.cache/arm/packs/Keil/LPC1700_DFP/2.7.2/Device/Include -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/timer -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/GLCD -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/TouchPanel -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/CMSIS_core -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/util -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/game -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/button -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/rit -I/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/joystick -isystem /Users/ali/.vcpkg/artifacts/2139c4c6/compilers.arm.armclang/6.24.0/include
+  OBJECT_DIR = CMakeFiles/Group_joystick.dir
+  OBJECT_FILE_DIR = CMakeFiles/Group_joystick.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/joystick
+
+
+
+#############################################
+# Object library Group_joystick
+
+build Group_joystick: phony CMakeFiles/Group_joystick.dir/Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/Source/joystick/joystick.o
 
 
 #############################################
@@ -297,7 +393,7 @@ build sample.axf: phony /Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/out
 #############################################
 # Folder: /Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/tmp/LandTiger_LPC1768_release/default/1
 
-build all: phony /Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/out/sample/LandTiger_LPC1768_release/sample.axf Group_startup_file Group_main Group_lib_SoC_board Group_timer Group_GLCD Group_TP
+build all: phony /Users/ali/polito/comp-arch/extrapoints/trex-lpc1768/out/sample/LandTiger_LPC1768_release/sample.axf Group_startup_file Group_main Group_lib_SoC_board Group_timer Group_GLCD Group_TP Group_game Group_button Group_rit Group_joystick
 
 # =============================================================================
 # Built-in targets

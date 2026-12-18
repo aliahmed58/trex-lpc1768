@@ -11,8 +11,6 @@ build-idx:
       project: sample
       configuration: +LandTiger_LPC1768_release
       messages:
-        warnings:
-          - no compiler registered. Add path to compiler 'bin' directory with environment variable <name>_TOOLCHAIN_<major>_<minor>_<patch>. <name> is one of AC6, GCC, IAR, CLANG
         info:
           - sample.cbuild-pack.yml - file is already up-to-date
           - sample+LandTiger_LPC1768_release.cbuild-run.yml - file generated successfully

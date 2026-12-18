@@ -6,15 +6,8 @@ cmsis-tools-environment:
         path:
             - /Users/ali/.vscode/extensions/arm.vscode-cmsis-debugger-1.12.0-darwin-arm64/tools/pyocd
             - /Users/ali/.vscode/extensions/arm.cmsis-csolution-1.74.0-darwin-arm64/tools/cmsis-toolbox/bin
-            - /Users/ali/.vcpkg/artifacts/2139c4c6/tools.kitware.cmake/3.31.12/bin
-            - /Users/ali/.vcpkg/artifacts/2139c4c6/tools.ninja.build.ninja/1.13.2
-            - /Users/ali/.vcpkg/artifacts/2139c4c6/compilers.arm.armclang/6.24.0/bin
             - /Users/ali/.vscode/extensions/arm.vscode-cmsis-debugger-1.12.0-darwin-arm64/tools/gdb/bin
         variables:
-            cmake: /Users/ali/.vcpkg/artifacts/2139c4c6/tools.kitware.cmake/3.31.12/bin/cmake
-            cmake_gui: /Users/ali/.vcpkg/artifacts/2139c4c6/tools.kitware.cmake/3.31.12/bin/cmake-gui
-            ctest: /Users/ali/.vcpkg/artifacts/2139c4c6/tools.kitware.cmake/3.31.12/bin/ctest
-            ninja: /Users/ali/.vcpkg/artifacts/2139c4c6/tools.ninja.build.ninja/1.13.2/ninja
             AC6_TOOLCHAIN_6_24_0: /Users/ali/.vcpkg/artifacts/2139c4c6/compilers.arm.armclang/6.24.0/bin/
     tools:
         - name: pyOCD
@@ -33,27 +26,6 @@ cmsis-tools-environment:
               id: arm.cmsis-csolution
           directory: /Users/ali/.vscode/extensions/arm.cmsis-csolution-1.74.0-darwin-arm64/tools/cmsis-toolbox/bin
           manual: https://open-cmsis-pack.github.io/cmsis-toolbox/
-        - name: tools.kitware.cmake
-          version: 3.31.12
-          origin: installed
-          provider:
-              type: vcpkg
-              id: arm.environment-manager
-          directory: /Users/ali/.vcpkg/artifacts/2139c4c6/tools.kitware.cmake/3.31.12
-        - name: tools.ninja.build.ninja
-          version: 1.13.2
-          origin: installed
-          provider:
-              type: vcpkg
-              id: arm.environment-manager
-          directory: /Users/ali/.vcpkg/artifacts/2139c4c6/tools.ninja.build.ninja/1.13.2
-        - name: compilers.arm.armclang
-          version: 6.24.0
-          origin: installed
-          provider:
-              type: vcpkg
-              id: arm.environment-manager
-          directory: /Users/ali/.vcpkg/artifacts/2139c4c6/compilers.arm.armclang/6.24.0
         - name: Arm GNU GDB
           version: 15.3.1
           origin: built-in
@@ -62,3 +34,15 @@ cmsis-tools-environment:
               id: arm.vscode-cmsis-debugger
           directory: /Users/ali/.vscode/extensions/arm.vscode-cmsis-debugger-1.12.0-darwin-arm64/tools/gdb/bin
           manual: https://developer.arm.com/Tools%20and%20Software/GNU%20Toolchain
+        - name: tools.kitware.cmake/3.31.12/bin
+          origin: installed
+          provider:
+              type: vcpkg
+              id: arm.environment-manager
+          directory: /Users/ali/.vcpkg/artifacts/2139c4c6/tools.kitware.cmake/3.31.12
+        - name: tools.ninja.build.ninja/1.13.2
+          origin: installed
+          provider:
+              type: vcpkg
+              id: arm.environment-manager
+          directory: /Users/ali/.vcpkg/artifacts/2139c4c6/tools.ninja.build.ninja
