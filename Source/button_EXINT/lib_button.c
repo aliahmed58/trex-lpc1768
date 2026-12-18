@@ -1,27 +1,59 @@
-
 #include "button.h"
-#include "lpc17xx.h"
+#include "LPC17xx.h"
+#include "util.h"
 
-/**
- * @brief  Function that initializes Buttons
- */
-void BUTTON_init(void) {
+extern volatile uint8_t down_INT0;
+extern volatile uint8_t down_KEY1;
+extern volatile uint8_t down_KEY2;
 
-  LPC_PINCON->PINSEL4    |= (1 << 20);		 /* External interrupt 0 pin selection */
-  LPC_GPIO2->FIODIR      &= ~(1 << 10);    /* PORT2.10 defined as input          */
+// initialization step, setting pins and enabling interrupts with prirotyt
+void set_modes(void) {
+  LPC_SC->EXTMODE = BTNS_EXTMODE; /* Level-sensitivity is selected for external interrupts */
+  LPC_SC->EXTPOLAR = BTNS_EXTPOLAR; /* External interrupts are low-active or falling-edge sensitive */
+}
 
-  LPC_PINCON->PINSEL4    |= (1 << 22);     /* External interrupt 0 pin selection */
-  LPC_GPIO2->FIODIR      &= ~(1 << 11);    /* PORT2.11 defined as input          */
-  
-  LPC_PINCON->PINSEL4    |= (1 << 24);     /* External interrupt 0 pin selection */
-  LPC_GPIO2->FIODIR      &= ~(1 << 12);    /* PORT2.12 defined as input          */
+void init_int0( void ) {
+  LPC_PINCON->PINSEL4 &= ~BTN_INT0_MASK;
+  LPC_PINCON->PINSEL4 |= BTN_INT0_01;
 
-  LPC_SC->EXTMODE = 0x7;
+  NVIC_SetPriority(EINT0_IRQn, INT0_PRIO);
+  NVIC_EnableIRQ(EINT0_IRQn);
+}
 
-  NVIC_EnableIRQ(EINT2_IRQn);              /* enable irq in nvic                 */
-	NVIC_SetPriority(EINT2_IRQn, 1);				 /* priority, the lower the better     */
-  NVIC_EnableIRQ(EINT1_IRQn);              /* enable irq in nvic                 */
-	NVIC_SetPriority(EINT1_IRQn, 2);				 
-  NVIC_EnableIRQ(EINT0_IRQn);              /* enable irq in nvic                 */
-	NVIC_SetPriority(EINT0_IRQn, 3);				 /* decreasing priority	from EINT2->0	 */
+void init_key1(void) {
+  LPC_PINCON->PINSEL4 &= ~BTN_KEY1_MASK;
+  LPC_PINCON->PINSEL4 |= BTN_KEY1_01; 
+
+  NVIC_SetPriority(EINT1_IRQn, KEY1_PRIO);
+  NVIC_EnableIRQ(EINT1_IRQn);
+}
+
+void init_key2(void) {
+  LPC_PINCON->PINSEL4 &= ~BTN_KEY2_MASK;
+  LPC_PINCON->PINSEL4 |= BTN_KEY2_01;   
+
+  NVIC_SetPriority(EINT2_IRQn, KEY2_PRIO); 
+  NVIC_EnableIRQ(EINT2_IRQn);     
+}
+
+// ********** handlers **********
+void EINT0_IRQHandler(void) {
+    NVIC_DisableIRQ(EINT0_IRQn);		/* disable Button interrupts			 */
+	LPC_PINCON->PINSEL4 &= ~(BTN_INT0_MASK);     /* GPIO pin selection */
+	down_INT0 = 1;
+	LPC_SC->EXTINT = (1U << 0);     /* clear pending interrupt         */
+}
+
+void EINT1_IRQHandler(void) {
+    NVIC_DisableIRQ(EINT1_IRQn);		/* disable Button interrupts			 */
+	LPC_PINCON->PINSEL4 &= ~(BTN_KEY1_MASK);     /* GPIO pin selection */
+	down_KEY1 = 1;
+	LPC_SC->EXTINT = (1U << 1);     /* clear pending interrupt         */
+}
+
+void EINT2_IRQHandler(void) { 
+    NVIC_DisableIRQ(EINT2_IRQn);		/* disable Button interrupts			 */
+	LPC_PINCON->PINSEL4 &= ~(BTN_KEY2_MASK);     /* GPIO pin selection */
+	down_KEY2 = 1;
+	LPC_SC->EXTINT = (1U << 2);     /* clear pending interrupt         */
 }

@@ -1,25 +1,25 @@
-/*********************************************************************************************************
-**--------------File Info---------------------------------------------------------------------------------
-** File name:           timer.h
-** Last modified Date:  2014-09-25
-** Last Version:        V1.00
-** Descriptions:        Prototypes of functions included in the lib_timer, funct_timer, IRQ_timer .c files
-** Correlated files:    lib_timer.c, funct_timer.c, IRQ_timer.c
-**--------------------------------------------------------------------------------------------------------
-*********************************************************************************************************/
 #ifndef __TIMER_H
 #define __TIMER_H
+#include "LPC17xx.h"
+#include <stdint.h>
 
-/* init_timer.c */
-extern uint32_t init_timer( uint8_t timer_num, uint32_t timerInterval );
-extern void enable_timer( uint8_t timer_num );
-extern void disable_timer( uint8_t timer_num );
-extern void reset_timer( uint8_t timer_num );
+// timer struct so i can init any timer
+typedef struct {
+    LPC_TIM_TypeDef *timer; // pointer to the timer like lpc_tim1
+    uint32_t        mr0; // mr0 value to set
+    uint32_t        mr1; // mr1 value to set
+    uint32_t        mcr; // the interrupts to set
+    uint32_t        pclk;
+} timer_st;
+
+extern void init_timer(timer_st *t);
+extern void reset_timer(LPC_TIM_TypeDef *timer);
+extern void disable_timer(LPC_TIM_TypeDef *timer);
+extern void enable_timer(LPC_TIM_TypeDef *timer);
+
 /* IRQ_timer.c */
 extern void TIMER0_IRQHandler (void);
 extern void TIMER1_IRQHandler (void);
 
 #endif /* end __TIMER_H */
-/*****************************************************************************
-**                            End Of File
-******************************************************************************/
+

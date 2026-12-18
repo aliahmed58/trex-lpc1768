@@ -1,0 +1,13 @@
+---
+BasedOnStyle: LLVM
+
+AlignConsecutiveDeclarations:
+  Enabled: true
+  AcrossEmptyLines: false
+  AcrossComments: true
+  AlignFunctionDeclarations: false
+  AlignFunctionPointers: true
+
+AlignTrailingComments:
+  Kind: Always
+  OverEmptyLines: 0
