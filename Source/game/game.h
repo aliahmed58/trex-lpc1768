@@ -13,9 +13,9 @@
 #define SCREEN_HEIGHT 100
 
 typedef enum {
-  READY,
-  PLAYING,
-  PAUSED,
+  PLAYING = 0,
+  PAUSED = 1,
+  READY = 2,
 } STATE;
 
 typedef enum {
@@ -27,8 +27,9 @@ typedef enum {
 } JOYSTICK;
 
 typedef struct {
-  STATE    state;     // game state
-  uint32_t score;     // player score
+  STATE    state; // game state
+  uint32_t score; // player score
+  uint32_t best_score;
   uint32_t game_time; // game time max 10s
   uint32_t running_speed;
   uint8_t  multiplier; // multiplier, default x1, max x3
@@ -63,16 +64,8 @@ extern volatile uint32_t key2_pressed;
 extern volatile uint32_t game_time_s;
 extern volatile uint32_t frame_pending;
 
-// util functions for setting up the main loop
-// clears screen
-void clear_screen(void);
-// draw background, and line
-void draw_background(void);
-// draw status bar
-void draw_status_bar(const GameState *state);
-// draw player
-void draw_player(const TrexState *trex);
-// draw Obstacles, array of them probably 2 at a time
-void draw_obstacles(const Obstacle obstacles[], uint32_t len);
+// draw frame
+void draw_frame(const GameState *state, const TrexState *trex,
+                const Obstacle obstacles[], uint32_t obstacles_len);
 
 #endif

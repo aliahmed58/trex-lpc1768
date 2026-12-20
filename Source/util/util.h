@@ -55,6 +55,8 @@
 #define TICK_MS (1000U / 60)
 
 // ************************** helper functions **************************
+// init all timers needed
+void init_timers(void);
 
 #endif
 

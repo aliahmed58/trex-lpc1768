@@ -24,6 +24,7 @@
 #include "LPC17xx.h"
 #include "GLCD.h" 
 #include "TouchPanel.h"
+#include "button.h"
 #include "game.h"
 #include "systick.h"
 #include "timer.h"
@@ -39,26 +40,9 @@ int main(void)
   SystemInit();  												/* System Initialization (i.e., PLL)  */
 	
   LCD_Initialization();
-	
+
   TP_Init();
 	// TouchPanel_Calibrate();
-	
-	LCD_Clear(White);
-	//LCD_DrawLine(0, 0, 200, 200, White);
-	//init_timer(0, 0x1312D0 ); 						/* 50ms * 25MHz = 1.25*10^6 = 0x1312D0 */
-	//init_timer(0, 0x6108 ); 						  /* 1ms * 25MHz = 25*10^3 = 0x6108 */
-	//init_timer(0, 0x4E2 ); 						    /* 500us * 25MHz = 1.25*10^3 = 0x4E2 */
-	//init_timer(0, 0xC8 ); 						    /* 8us * 25MHz = 200 ~= 0xC8 */
-  
-  // 1s timer to count game time
-  TimerSt timer0 = {
-    .timer = LPC_TIM0,
-    .mr0   = 100,
-    .mr1   = 100,
-    .mcr   = 0x3,
-    .pclk  = 0,
-  };
-  init_timer(&timer0);
 	
 	// LPC_SC->PCON |= 0x1;									/* power-down	mode										*/
 	// LPC_SC->PCON &= ~(0x2);						
@@ -84,11 +68,28 @@ int main(void)
     {0, 0, HIGH},
     {0, 0, LOW},
   };
-
   size_t obstacles_len = sizeof(obstacles) / sizeof(obstacles[0]);
-	
-	draw_background();
-	draw_player(&trex_state);
+
+  // only enable INT0 after drawing initial frame at ready state to start game logic 
+  draw_frame(&game_state, &trex_state, obstacles, obstacles_len);
+  init_int0();
+
+  while (game_state.state == READY) {
+    __asm ("wfi");
+    if (int0_pressed == 1) {
+      game_state.state = PLAYING;
+      int0_pressed = 0;
+    }
+  }
+
+  // enable timer 0 for game time countdown
+  enable_timer(LPC_TIM0);
+  // systick timer for frames 16ms
+  init_systick_timer(16);
+  // enable interrupts on key1 and key2
+  init_key1();
+  init_key2();
+  
   while (1) {
     if (!frame_pending) {
       __asm ("wfi");
@@ -98,31 +99,20 @@ int main(void)
     game_state.game_time = game_time_s;
 
     // drawing stuff
-    draw_background();
-    draw_player(&trex_state);
+    draw_frame(&game_state, &trex_state, obstacles, obstacles_len);
     //draw_obstacles(obstacles, obstacles_len);
 
-    // check for key presses: int0, key1, key2
-    if (int0_pressed == 1) {
-      // ignore if it's paused
-      if (game_state.state != PAUSED) {
-        game_state.state = PLAYING;
-      }
-      // ack
-      int0_pressed = 0;
-    }
+    // check for key presses: key1, key2
     if (key1_pressed == 1) {
-      if (game_state.state != READY) {
-        if (game_state.state == PLAYING) game_state.state = PAUSED;
-        else if (game_state.state == PAUSED) game_state.state = PLAYING;
-      }
+      // flips game state (PAUSED, PLAYING)
+      game_state.state = !game_state.state;
       // ack
       key1_pressed = 0;
     }
 
-    // if game in ready state, skip after drawing
-    if (game_state.state == READY || game_state.state == PAUSED) {
-      continue;
+    // if game in PAUSED state, skip after drawing
+    if (game_state.state == PAUSED) {
+      continue; 
     }
 
     if (key2_pressed == 1) {
@@ -133,7 +123,3 @@ int main(void)
   }
 
 }
-
-/*********************************************************************************************************
-      END FILE
-*********************************************************************************************************/
