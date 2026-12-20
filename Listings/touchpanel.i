@@ -8,14 +8,12 @@
 # 24 "Source/TouchPanel/TouchPanel.c"
 # 1 "./Source/GLCD\\GLCD.h" 1
 # 26 "./Source/GLCD\\GLCD.h"
-# 1 "C:/Users/danie/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\LPC17xx.h" 1
-# 41 "C:/Users/danie/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\LPC17xx.h"
+# 1 "./Source\\LPC17xx.h" 1
+# 34 "./Source\\LPC17xx.h"
 typedef enum IRQn
 {
 
-  Reset_IRQn = -15,
   NonMaskableInt_IRQn = -14,
-  HardFault_IRQn = -13,
   MemoryManagement_IRQn = -12,
   BusFault_IRQn = -11,
   UsageFault_IRQn = -10,
@@ -45,6 +43,7 @@ typedef enum IRQn
   RTC_IRQn = 17,
   EINT0_IRQn = 18,
   EINT1_IRQn = 19,
+
   EINT2_IRQn = 20,
   EINT3_IRQn = 21,
   ADC_IRQn = 22,
@@ -61,7 +60,7 @@ typedef enum IRQn
   USBActivity_IRQn = 33,
   CANActivity_IRQn = 34,
 } IRQn_Type;
-# 106 "C:/Users/danie/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\LPC17xx.h"
+# 98 "./Source\\LPC17xx.h"
 # 1 "./Source/CMSIS_core\\core_cm3.h" 1
 # 29 "./Source/CMSIS_core\\core_cm3.h" 3
 
@@ -69,8 +68,8 @@ typedef enum IRQn
 
 
 
-# 1 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdint.h" 1 3
-# 56 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdint.h" 3
+# 1 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdint.h" 1 3
+# 56 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdint.h" 3
 typedef signed char int8_t;
 typedef signed short int int16_t;
 typedef signed int int32_t;
@@ -971,9 +970,9 @@ static __inline int32_t ITM_CheckChar (void)
     return (1);
   }
 }
-# 107 "C:/Users/danie/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\LPC17xx.h" 2
-# 1 "C:/Users/danie/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\system_LPC17xx.h" 1
-# 49 "C:/Users/danie/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\system_LPC17xx.h"
+# 99 "./Source\\LPC17xx.h" 2
+# 1 "C:/Users/shahe/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\system_LPC17xx.h" 1
+# 49 "C:/Users/shahe/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\system_LPC17xx.h"
 extern uint32_t SystemCoreClock;
 
 
@@ -990,8 +989,8 @@ extern void SystemInit (void);
 
 
 extern void SystemCoreClockUpdate (void);
-# 108 "C:/Users/danie/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\LPC17xx.h" 2
-# 120 "C:/Users/danie/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\LPC17xx.h"
+# 100 "./Source\\LPC17xx.h" 2
+# 112 "./Source\\LPC17xx.h"
 typedef struct
 {
   volatile uint32_t FLASHCFG;
@@ -1033,7 +1032,6 @@ typedef struct
  } LPC_SC_TypeDef;
 
 
-
 typedef struct
 {
   volatile uint32_t PINSEL0;
@@ -1065,7 +1063,6 @@ typedef struct
   volatile uint32_t PINMODE_OD4;
   volatile uint32_t I2CPADCFG;
 } LPC_PINCON_TypeDef;
-
 
 
 typedef struct
@@ -1106,6 +1103,7 @@ typedef struct
     struct {
       volatile uint8_t FIOPIN0;
       volatile uint8_t FIOPIN1;
+
       volatile uint8_t FIOPIN2;
       volatile uint8_t FIOPIN3;
     };
@@ -1138,13 +1136,13 @@ typedef struct
   };
 } LPC_GPIO_TypeDef;
 
-
 typedef struct
 {
   volatile const uint32_t IntStatus;
   volatile const uint32_t IO0IntStatR;
   volatile const uint32_t IO0IntStatF;
   volatile uint32_t IO0IntClr;
+
   volatile uint32_t IO0IntEnR;
   volatile uint32_t IO0IntEnF;
        uint32_t RESERVED0[3];
@@ -1154,7 +1152,6 @@ typedef struct
   volatile uint32_t IO2IntEnR;
   volatile uint32_t IO2IntEnF;
 } LPC_GPIOINT_TypeDef;
-
 
 
 typedef struct
@@ -1172,6 +1169,7 @@ typedef struct
   volatile uint32_t CCR;
   volatile const uint32_t CR0;
   volatile const uint32_t CR1;
+
        uint32_t RESERVED0[2];
   volatile uint32_t EMR;
        uint32_t RESERVED1[12];
@@ -1208,6 +1206,38 @@ typedef struct
 } LPC_PWM_TypeDef;
 
 
+typedef struct
+{
+  union {
+  volatile const uint8_t RBR;
+  volatile uint8_t THR;
+  volatile uint8_t DLL;
+       uint32_t RESERVED0;
+  };
+  union {
+  volatile uint8_t DLM;
+  volatile uint32_t IER;
+  };
+  union {
+  volatile const uint32_t IIR;
+  volatile uint8_t FCR;
+  };
+  volatile uint8_t LCR;
+       uint8_t RESERVED1[7];
+  volatile const uint8_t LSR;
+       uint8_t RESERVED2[7];
+  volatile uint8_t SCR;
+       uint8_t RESERVED3[3];
+  volatile uint32_t ACR;
+  volatile uint8_t ICR;
+       uint8_t RESERVED4[3];
+  volatile uint8_t FDR;
+       uint8_t RESERVED5[7];
+  volatile uint8_t TER;
+       uint8_t RESERVED6[39];
+  volatile uint32_t FIFOLVL;
+
+} LPC_UART_TypeDef;
 
 typedef struct
 {
@@ -1237,9 +1267,9 @@ typedef struct
   volatile uint8_t FDR;
        uint8_t RESERVED5[7];
   volatile uint8_t TER;
-       uint8_t RESERVED6[3];
-} LPC_UART_TypeDef;
-
+       uint8_t RESERVED6[39];
+  volatile uint32_t FIFOLVL;
+} LPC_UART0_TypeDef;
 
 typedef struct
 {
@@ -1251,7 +1281,6 @@ typedef struct
   };
   union {
   volatile uint8_t DLM;
-       uint8_t RESERVED1[3];
   volatile uint32_t IER;
   };
   union {
@@ -1259,29 +1288,31 @@ typedef struct
   volatile uint8_t FCR;
   };
   volatile uint8_t LCR;
-       uint8_t RESERVED2[3];
+       uint8_t RESERVED1[3];
   volatile uint8_t MCR;
-       uint8_t RESERVED3[3];
-  volatile const uint8_t LSR;
-       uint8_t RESERVED4[3];
-  volatile const uint8_t MSR;
-       uint8_t RESERVED5[3];
-  volatile uint8_t SCR;
-       uint8_t RESERVED6[3];
-  volatile uint32_t ACR;
-       uint32_t RESERVED7;
-  volatile uint32_t FDR;
-       uint32_t RESERVED8;
-  volatile uint8_t TER;
-       uint8_t RESERVED9[27];
-  volatile uint8_t RS485CTRL;
-       uint8_t RESERVED10[3];
-  volatile uint8_t ADRMATCH;
-       uint8_t RESERVED11[3];
-  volatile uint8_t RS485DLY;
-       uint8_t RESERVED12[3];
-} LPC_UART1_TypeDef;
+       uint8_t RESERVED2[3];
 
+  volatile const uint8_t LSR;
+       uint8_t RESERVED3[3];
+  volatile const uint8_t MSR;
+       uint8_t RESERVED4[3];
+  volatile uint8_t SCR;
+
+       uint8_t RESERVED5[3];
+  volatile uint32_t ACR;
+       uint32_t RESERVED6;
+  volatile uint32_t FDR;
+       uint32_t RESERVED7;
+  volatile uint8_t TER;
+       uint8_t RESERVED8[27];
+  volatile uint8_t RS485CTRL;
+       uint8_t RESERVED9[3];
+  volatile uint8_t ADRMATCH;
+       uint8_t RESERVED10[3];
+  volatile uint8_t RS485DLY;
+       uint8_t RESERVED11[3];
+  volatile uint32_t FIFOLVL;
+} LPC_UART1_TypeDef;
 
 
 typedef struct
@@ -1295,7 +1326,6 @@ typedef struct
 } LPC_SPI_TypeDef;
 
 
-
 typedef struct
 {
   volatile uint32_t CR0;
@@ -1306,10 +1336,10 @@ typedef struct
   volatile uint32_t IMSC;
   volatile uint32_t RIS;
   volatile uint32_t MIS;
+
   volatile uint32_t ICR;
   volatile uint32_t DMACR;
 } LPC_SSP_TypeDef;
-
 
 
 typedef struct
@@ -1320,6 +1350,7 @@ typedef struct
   volatile uint32_t I2ADR0;
   volatile uint32_t I2SCLH;
   volatile uint32_t I2SCLL;
+
   volatile uint32_t I2CONCLR;
   volatile uint32_t MMCTRL;
   volatile uint32_t I2ADR1;
@@ -1331,7 +1362,6 @@ typedef struct
   volatile uint32_t I2MASK2;
   volatile uint32_t I2MASK3;
 } LPC_I2C_TypeDef;
-
 
 
 typedef struct
@@ -1353,7 +1383,6 @@ typedef struct
 } LPC_I2S_TypeDef;
 
 
-
 typedef struct
 {
   volatile uint32_t RICOMPVAL;
@@ -1362,7 +1391,6 @@ typedef struct
        uint8_t RESERVED0[3];
   volatile uint32_t RICOUNTER;
 } LPC_RIT_TypeDef;
-
 
 
 typedef struct
@@ -1396,11 +1424,13 @@ typedef struct
        uint16_t RESERVED11;
   volatile uint32_t CALIBRATION;
   volatile uint32_t GPREG0;
+
   volatile uint32_t GPREG1;
   volatile uint32_t GPREG2;
   volatile uint32_t GPREG3;
   volatile uint32_t GPREG4;
   volatile uint8_t RTC_AUXEN;
+
        uint8_t RESERVED12[3];
   volatile uint8_t RTC_AUX;
        uint8_t RESERVED13[3];
@@ -1417,11 +1447,11 @@ typedef struct
   volatile uint16_t ALDOY;
        uint16_t RESERVED19;
   volatile uint8_t ALMON;
+
        uint8_t RESERVED20[3];
   volatile uint16_t ALYEAR;
        uint16_t RESERVED21;
 } LPC_RTC_TypeDef;
-
 
 
 typedef struct
@@ -1434,7 +1464,6 @@ typedef struct
   volatile const uint32_t WDTV;
   volatile uint32_t WDCLKSEL;
 } LPC_WDT_TypeDef;
-
 
 
 typedef struct
@@ -1456,15 +1485,12 @@ typedef struct
 } LPC_ADC_TypeDef;
 
 
-
 typedef struct
 {
   volatile uint32_t DACR;
   volatile uint32_t DACCTRL;
   volatile uint16_t DACCNTVAL;
-       uint16_t RESERVED;
 } LPC_DAC_TypeDef;
-
 
 
 typedef struct
@@ -1502,7 +1528,6 @@ typedef struct
 } LPC_MCPWM_TypeDef;
 
 
-
 typedef struct
 {
   volatile uint32_t QEICON;
@@ -1531,7 +1556,6 @@ typedef struct
 } LPC_QEI_TypeDef;
 
 
-
 typedef struct
 {
   volatile uint32_t mask[512];
@@ -1553,14 +1577,12 @@ typedef struct
   volatile uint32_t FCANIC1;
 } LPC_CANAF_TypeDef;
 
-
 typedef struct
 {
   volatile const uint32_t CANTxSR;
   volatile const uint32_t CANRxSR;
   volatile const uint32_t CANMSR;
 } LPC_CANCR_TypeDef;
-
 
 typedef struct
 {
@@ -1580,6 +1602,7 @@ typedef struct
   volatile uint32_t TID1;
   volatile uint32_t TDA1;
   volatile uint32_t TDB1;
+
   volatile uint32_t TFI2;
   volatile uint32_t TID2;
   volatile uint32_t TDA2;
@@ -1589,7 +1612,6 @@ typedef struct
   volatile uint32_t TDA3;
   volatile uint32_t TDB3;
 } LPC_CAN_TypeDef;
-
 
 
 typedef struct
@@ -1610,7 +1632,6 @@ typedef struct
   volatile uint32_t DMACSync;
 } LPC_GPDMA_TypeDef;
 
-
 typedef struct
 {
   volatile uint32_t DMACCSrcAddr;
@@ -1619,7 +1640,6 @@ typedef struct
   volatile uint32_t DMACCControl;
   volatile uint32_t DMACCConfig;
 } LPC_GPDMACH_TypeDef;
-
 
 
 typedef struct
@@ -1660,8 +1680,10 @@ typedef struct
 
   volatile const uint32_t USBDevIntSt;
   volatile uint32_t USBDevIntEn;
+
   volatile uint32_t USBDevIntClr;
   volatile uint32_t USBDevIntSet;
+
 
   volatile uint32_t USBCmdCode;
   volatile const uint32_t USBCmdData;
@@ -1724,7 +1746,6 @@ typedef struct
   volatile const uint32_t OTGClkSt;
   };
 } LPC_USB_TypeDef;
-
 
 
 typedef struct
@@ -1883,7 +1904,7 @@ static void ADS7843_SPI_Init(void)
 void TP_Init(void)
 {
   ((LPC_GPIO_TypeDef *) ((0x2009C000UL) + 0x00000) )->FIODIR |= (1<<6);
-  ((LPC_GPIO_TypeDef *) ((0x2009C000UL) + 0x00040) )->FIODIR |= (0<<13);
+  ((LPC_GPIO_TypeDef *) ((0x2009C000UL) + 0x00040) )->FIODIR &= ~(1<<13);
   if (1) ((LPC_GPIO_TypeDef *) ((0x2009C000UL) + 0x00000) )->FIOSET = (1<<6); else ((LPC_GPIO_TypeDef *) ((0x2009C000UL) + 0x00000) )->FIOCLR = (1<<6);
   ADS7843_SPI_Init();
 }

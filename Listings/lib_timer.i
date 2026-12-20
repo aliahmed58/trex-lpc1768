@@ -5,70 +5,8 @@
 # 1 "<command line>" 1
 # 1 "<built-in>" 2
 # 1 "Source/timer/lib_timer.c" 2
-# 10 "Source/timer/lib_timer.c"
-# 1 "C:/Users/danie/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\LPC17xx.h" 1
-# 41 "C:/Users/danie/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\LPC17xx.h"
-typedef enum IRQn
-{
-
-  Reset_IRQn = -15,
-  NonMaskableInt_IRQn = -14,
-  HardFault_IRQn = -13,
-  MemoryManagement_IRQn = -12,
-  BusFault_IRQn = -11,
-  UsageFault_IRQn = -10,
-  SVCall_IRQn = -5,
-  DebugMonitor_IRQn = -4,
-  PendSV_IRQn = -2,
-  SysTick_IRQn = -1,
-
-
-  WDT_IRQn = 0,
-  TIMER0_IRQn = 1,
-  TIMER1_IRQn = 2,
-  TIMER2_IRQn = 3,
-  TIMER3_IRQn = 4,
-  UART0_IRQn = 5,
-  UART1_IRQn = 6,
-  UART2_IRQn = 7,
-  UART3_IRQn = 8,
-  PWM1_IRQn = 9,
-  I2C0_IRQn = 10,
-  I2C1_IRQn = 11,
-  I2C2_IRQn = 12,
-  SPI_IRQn = 13,
-  SSP0_IRQn = 14,
-  SSP1_IRQn = 15,
-  PLL0_IRQn = 16,
-  RTC_IRQn = 17,
-  EINT0_IRQn = 18,
-  EINT1_IRQn = 19,
-  EINT2_IRQn = 20,
-  EINT3_IRQn = 21,
-  ADC_IRQn = 22,
-  BOD_IRQn = 23,
-  USB_IRQn = 24,
-  CAN_IRQn = 25,
-  DMA_IRQn = 26,
-  I2S_IRQn = 27,
-  ENET_IRQn = 28,
-  RIT_IRQn = 29,
-  MCPWM_IRQn = 30,
-  QEI_IRQn = 31,
-  PLL1_IRQn = 32,
-  USBActivity_IRQn = 33,
-  CANActivity_IRQn = 34,
-} IRQn_Type;
-# 106 "C:/Users/danie/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\LPC17xx.h"
-# 1 "./Source/CMSIS_core\\core_cm3.h" 1
-# 29 "./Source/CMSIS_core\\core_cm3.h" 3
-
-
-
-
-
-# 1 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdint.h" 1 3
-# 56 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdint.h" 3
+# 1 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdint.h" 1 3
+# 56 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdint.h" 3
 typedef signed char int8_t;
 typedef signed short int int16_t;
 typedef signed int int32_t;
@@ -121,7 +59,65 @@ typedef unsigned int uintptr_t;
 
 typedef signed long long intmax_t;
 typedef unsigned long long uintmax_t;
-# 35 "./Source/CMSIS_core\\core_cm3.h" 2 3
+# 2 "Source/timer/lib_timer.c" 2
+# 1 "Source/timer\\timer.h" 1
+
+
+# 1 "./Source\\LPC17xx.h" 1
+# 34 "./Source\\LPC17xx.h"
+typedef enum IRQn
+{
+
+  NonMaskableInt_IRQn = -14,
+  MemoryManagement_IRQn = -12,
+  BusFault_IRQn = -11,
+  UsageFault_IRQn = -10,
+  SVCall_IRQn = -5,
+  DebugMonitor_IRQn = -4,
+  PendSV_IRQn = -2,
+  SysTick_IRQn = -1,
+
+
+  WDT_IRQn = 0,
+  TIMER0_IRQn = 1,
+  TIMER1_IRQn = 2,
+  TIMER2_IRQn = 3,
+  TIMER3_IRQn = 4,
+  UART0_IRQn = 5,
+  UART1_IRQn = 6,
+  UART2_IRQn = 7,
+  UART3_IRQn = 8,
+  PWM1_IRQn = 9,
+  I2C0_IRQn = 10,
+  I2C1_IRQn = 11,
+  I2C2_IRQn = 12,
+  SPI_IRQn = 13,
+  SSP0_IRQn = 14,
+  SSP1_IRQn = 15,
+  PLL0_IRQn = 16,
+  RTC_IRQn = 17,
+  EINT0_IRQn = 18,
+  EINT1_IRQn = 19,
+
+  EINT2_IRQn = 20,
+  EINT3_IRQn = 21,
+  ADC_IRQn = 22,
+  BOD_IRQn = 23,
+  USB_IRQn = 24,
+  CAN_IRQn = 25,
+  DMA_IRQn = 26,
+  I2S_IRQn = 27,
+  ENET_IRQn = 28,
+  RIT_IRQn = 29,
+  MCPWM_IRQn = 30,
+  QEI_IRQn = 31,
+  PLL1_IRQn = 32,
+  USBActivity_IRQn = 33,
+  CANActivity_IRQn = 34,
+} IRQn_Type;
+# 98 "./Source\\LPC17xx.h"
+# 1 "./Source/CMSIS_core\\core_cm3.h" 1
+# 29 "./Source/CMSIS_core\\core_cm3.h" 3
 # 63 "./Source/CMSIS_core\\core_cm3.h" 3
 # 1 "./Source/CMSIS_core\\cmsis_version.h" 1 3
 # 29 "./Source/CMSIS_core\\cmsis_version.h" 3
@@ -969,9 +965,9 @@ static __inline int32_t ITM_CheckChar (void)
     return (1);
   }
 }
-# 107 "C:/Users/danie/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\LPC17xx.h" 2
-# 1 "C:/Users/danie/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\system_LPC17xx.h" 1
-# 49 "C:/Users/danie/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\system_LPC17xx.h"
+# 99 "./Source\\LPC17xx.h" 2
+# 1 "C:/Users/shahe/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\system_LPC17xx.h" 1
+# 49 "C:/Users/shahe/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\system_LPC17xx.h"
 extern uint32_t SystemCoreClock;
 
 
@@ -988,8 +984,8 @@ extern void SystemInit (void);
 
 
 extern void SystemCoreClockUpdate (void);
-# 108 "C:/Users/danie/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\LPC17xx.h" 2
-# 120 "C:/Users/danie/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\LPC17xx.h"
+# 100 "./Source\\LPC17xx.h" 2
+# 112 "./Source\\LPC17xx.h"
 typedef struct
 {
   volatile uint32_t FLASHCFG;
@@ -1031,7 +1027,6 @@ typedef struct
  } LPC_SC_TypeDef;
 
 
-
 typedef struct
 {
   volatile uint32_t PINSEL0;
@@ -1063,7 +1058,6 @@ typedef struct
   volatile uint32_t PINMODE_OD4;
   volatile uint32_t I2CPADCFG;
 } LPC_PINCON_TypeDef;
-
 
 
 typedef struct
@@ -1104,6 +1098,7 @@ typedef struct
     struct {
       volatile uint8_t FIOPIN0;
       volatile uint8_t FIOPIN1;
+
       volatile uint8_t FIOPIN2;
       volatile uint8_t FIOPIN3;
     };
@@ -1136,13 +1131,13 @@ typedef struct
   };
 } LPC_GPIO_TypeDef;
 
-
 typedef struct
 {
   volatile const uint32_t IntStatus;
   volatile const uint32_t IO0IntStatR;
   volatile const uint32_t IO0IntStatF;
   volatile uint32_t IO0IntClr;
+
   volatile uint32_t IO0IntEnR;
   volatile uint32_t IO0IntEnF;
        uint32_t RESERVED0[3];
@@ -1152,7 +1147,6 @@ typedef struct
   volatile uint32_t IO2IntEnR;
   volatile uint32_t IO2IntEnF;
 } LPC_GPIOINT_TypeDef;
-
 
 
 typedef struct
@@ -1170,6 +1164,7 @@ typedef struct
   volatile uint32_t CCR;
   volatile const uint32_t CR0;
   volatile const uint32_t CR1;
+
        uint32_t RESERVED0[2];
   volatile uint32_t EMR;
        uint32_t RESERVED1[12];
@@ -1206,6 +1201,38 @@ typedef struct
 } LPC_PWM_TypeDef;
 
 
+typedef struct
+{
+  union {
+  volatile const uint8_t RBR;
+  volatile uint8_t THR;
+  volatile uint8_t DLL;
+       uint32_t RESERVED0;
+  };
+  union {
+  volatile uint8_t DLM;
+  volatile uint32_t IER;
+  };
+  union {
+  volatile const uint32_t IIR;
+  volatile uint8_t FCR;
+  };
+  volatile uint8_t LCR;
+       uint8_t RESERVED1[7];
+  volatile const uint8_t LSR;
+       uint8_t RESERVED2[7];
+  volatile uint8_t SCR;
+       uint8_t RESERVED3[3];
+  volatile uint32_t ACR;
+  volatile uint8_t ICR;
+       uint8_t RESERVED4[3];
+  volatile uint8_t FDR;
+       uint8_t RESERVED5[7];
+  volatile uint8_t TER;
+       uint8_t RESERVED6[39];
+  volatile uint32_t FIFOLVL;
+
+} LPC_UART_TypeDef;
 
 typedef struct
 {
@@ -1235,9 +1262,9 @@ typedef struct
   volatile uint8_t FDR;
        uint8_t RESERVED5[7];
   volatile uint8_t TER;
-       uint8_t RESERVED6[3];
-} LPC_UART_TypeDef;
-
+       uint8_t RESERVED6[39];
+  volatile uint32_t FIFOLVL;
+} LPC_UART0_TypeDef;
 
 typedef struct
 {
@@ -1249,7 +1276,6 @@ typedef struct
   };
   union {
   volatile uint8_t DLM;
-       uint8_t RESERVED1[3];
   volatile uint32_t IER;
   };
   union {
@@ -1257,29 +1283,31 @@ typedef struct
   volatile uint8_t FCR;
   };
   volatile uint8_t LCR;
-       uint8_t RESERVED2[3];
+       uint8_t RESERVED1[3];
   volatile uint8_t MCR;
-       uint8_t RESERVED3[3];
-  volatile const uint8_t LSR;
-       uint8_t RESERVED4[3];
-  volatile const uint8_t MSR;
-       uint8_t RESERVED5[3];
-  volatile uint8_t SCR;
-       uint8_t RESERVED6[3];
-  volatile uint32_t ACR;
-       uint32_t RESERVED7;
-  volatile uint32_t FDR;
-       uint32_t RESERVED8;
-  volatile uint8_t TER;
-       uint8_t RESERVED9[27];
-  volatile uint8_t RS485CTRL;
-       uint8_t RESERVED10[3];
-  volatile uint8_t ADRMATCH;
-       uint8_t RESERVED11[3];
-  volatile uint8_t RS485DLY;
-       uint8_t RESERVED12[3];
-} LPC_UART1_TypeDef;
+       uint8_t RESERVED2[3];
 
+  volatile const uint8_t LSR;
+       uint8_t RESERVED3[3];
+  volatile const uint8_t MSR;
+       uint8_t RESERVED4[3];
+  volatile uint8_t SCR;
+
+       uint8_t RESERVED5[3];
+  volatile uint32_t ACR;
+       uint32_t RESERVED6;
+  volatile uint32_t FDR;
+       uint32_t RESERVED7;
+  volatile uint8_t TER;
+       uint8_t RESERVED8[27];
+  volatile uint8_t RS485CTRL;
+       uint8_t RESERVED9[3];
+  volatile uint8_t ADRMATCH;
+       uint8_t RESERVED10[3];
+  volatile uint8_t RS485DLY;
+       uint8_t RESERVED11[3];
+  volatile uint32_t FIFOLVL;
+} LPC_UART1_TypeDef;
 
 
 typedef struct
@@ -1293,7 +1321,6 @@ typedef struct
 } LPC_SPI_TypeDef;
 
 
-
 typedef struct
 {
   volatile uint32_t CR0;
@@ -1304,10 +1331,10 @@ typedef struct
   volatile uint32_t IMSC;
   volatile uint32_t RIS;
   volatile uint32_t MIS;
+
   volatile uint32_t ICR;
   volatile uint32_t DMACR;
 } LPC_SSP_TypeDef;
-
 
 
 typedef struct
@@ -1318,6 +1345,7 @@ typedef struct
   volatile uint32_t I2ADR0;
   volatile uint32_t I2SCLH;
   volatile uint32_t I2SCLL;
+
   volatile uint32_t I2CONCLR;
   volatile uint32_t MMCTRL;
   volatile uint32_t I2ADR1;
@@ -1329,7 +1357,6 @@ typedef struct
   volatile uint32_t I2MASK2;
   volatile uint32_t I2MASK3;
 } LPC_I2C_TypeDef;
-
 
 
 typedef struct
@@ -1351,7 +1378,6 @@ typedef struct
 } LPC_I2S_TypeDef;
 
 
-
 typedef struct
 {
   volatile uint32_t RICOMPVAL;
@@ -1360,7 +1386,6 @@ typedef struct
        uint8_t RESERVED0[3];
   volatile uint32_t RICOUNTER;
 } LPC_RIT_TypeDef;
-
 
 
 typedef struct
@@ -1394,11 +1419,13 @@ typedef struct
        uint16_t RESERVED11;
   volatile uint32_t CALIBRATION;
   volatile uint32_t GPREG0;
+
   volatile uint32_t GPREG1;
   volatile uint32_t GPREG2;
   volatile uint32_t GPREG3;
   volatile uint32_t GPREG4;
   volatile uint8_t RTC_AUXEN;
+
        uint8_t RESERVED12[3];
   volatile uint8_t RTC_AUX;
        uint8_t RESERVED13[3];
@@ -1415,11 +1442,11 @@ typedef struct
   volatile uint16_t ALDOY;
        uint16_t RESERVED19;
   volatile uint8_t ALMON;
+
        uint8_t RESERVED20[3];
   volatile uint16_t ALYEAR;
        uint16_t RESERVED21;
 } LPC_RTC_TypeDef;
-
 
 
 typedef struct
@@ -1432,7 +1459,6 @@ typedef struct
   volatile const uint32_t WDTV;
   volatile uint32_t WDCLKSEL;
 } LPC_WDT_TypeDef;
-
 
 
 typedef struct
@@ -1454,15 +1480,12 @@ typedef struct
 } LPC_ADC_TypeDef;
 
 
-
 typedef struct
 {
   volatile uint32_t DACR;
   volatile uint32_t DACCTRL;
   volatile uint16_t DACCNTVAL;
-       uint16_t RESERVED;
 } LPC_DAC_TypeDef;
-
 
 
 typedef struct
@@ -1500,7 +1523,6 @@ typedef struct
 } LPC_MCPWM_TypeDef;
 
 
-
 typedef struct
 {
   volatile uint32_t QEICON;
@@ -1529,7 +1551,6 @@ typedef struct
 } LPC_QEI_TypeDef;
 
 
-
 typedef struct
 {
   volatile uint32_t mask[512];
@@ -1551,14 +1572,12 @@ typedef struct
   volatile uint32_t FCANIC1;
 } LPC_CANAF_TypeDef;
 
-
 typedef struct
 {
   volatile const uint32_t CANTxSR;
   volatile const uint32_t CANRxSR;
   volatile const uint32_t CANMSR;
 } LPC_CANCR_TypeDef;
-
 
 typedef struct
 {
@@ -1578,6 +1597,7 @@ typedef struct
   volatile uint32_t TID1;
   volatile uint32_t TDA1;
   volatile uint32_t TDB1;
+
   volatile uint32_t TFI2;
   volatile uint32_t TID2;
   volatile uint32_t TDA2;
@@ -1587,7 +1607,6 @@ typedef struct
   volatile uint32_t TDA3;
   volatile uint32_t TDB3;
 } LPC_CAN_TypeDef;
-
 
 
 typedef struct
@@ -1608,7 +1627,6 @@ typedef struct
   volatile uint32_t DMACSync;
 } LPC_GPDMA_TypeDef;
 
-
 typedef struct
 {
   volatile uint32_t DMACCSrcAddr;
@@ -1617,7 +1635,6 @@ typedef struct
   volatile uint32_t DMACCControl;
   volatile uint32_t DMACCConfig;
 } LPC_GPDMACH_TypeDef;
-
 
 
 typedef struct
@@ -1658,8 +1675,10 @@ typedef struct
 
   volatile const uint32_t USBDevIntSt;
   volatile uint32_t USBDevIntEn;
+
   volatile uint32_t USBDevIntClr;
   volatile uint32_t USBDevIntSet;
+
 
   volatile uint32_t USBCmdCode;
   volatile const uint32_t USBCmdData;
@@ -1724,7 +1743,6 @@ typedef struct
 } LPC_USB_TypeDef;
 
 
-
 typedef struct
 {
   volatile uint32_t MAC1;
@@ -1782,133 +1800,160 @@ typedef struct
        uint32_t RESERVED8;
   volatile uint32_t Module_ID;
 } LPC_EMAC_TypeDef;
-# 11 "Source/timer/lib_timer.c" 2
-# 1 "Source/timer\\timer.h" 1
-# 14 "Source/timer\\timer.h"
-extern uint32_t init_timer( uint8_t timer_num, uint32_t timerInterval );
-extern void enable_timer( uint8_t timer_num );
-extern void disable_timer( uint8_t timer_num );
-extern void reset_timer( uint8_t timer_num );
+# 4 "Source/timer\\timer.h" 2
+
+
+// timer struct so i can init any timer
+typedef struct {
+    LPC_TIM_TypeDef *timer; // pointer to the timer like lpc_tim1
+    uint32_t mr0; // mr0 value to set
+    uint32_t mr1; // mr1 value to set
+    uint32_t mcr; // the interrupts to set
+    uint32_t pclk;
+} TimerSt;
+
+extern void init_timer(TimerSt *t);
+extern void reset_timer(LPC_TIM_TypeDef *timer);
+extern void disable_timer(LPC_TIM_TypeDef *timer);
+extern void enable_timer(LPC_TIM_TypeDef *timer);
+
 
 extern void TIMER0_IRQHandler (void);
 extern void TIMER1_IRQHandler (void);
-# 12 "Source/timer/lib_timer.c" 2
-# 22 "Source/timer/lib_timer.c"
-void enable_timer( uint8_t timer_num )
-{
-  if ( timer_num == 0 )
-  {
- ((LPC_TIM_TypeDef *) ((0x40000000UL) + 0x04000) )->TCR = 1;
-  }
-  else
-  {
- ((LPC_TIM_TypeDef *) ((0x40000000UL) + 0x08000) )->TCR = 1;
-  }
-  return;
+# 3 "Source/timer/lib_timer.c" 2
+# 1 "./Source/util\\util.h" 1
+
+
+
+// button configuraitons
+# 20 "./Source/util\\util.h"
+// timer configuration
+// power control pin for timers
+
+
+
+
+
+// clock setup for timers
+// PCLK_SEL0
+
+
+
+
+// PCLK_SEL1
+
+
+
+
+
+// peripheral priorities, only applicable when peripherals are initalized
+// TIMERs
+
+
+
+
+
+// buttons EINT0, EINT1, EINT2
+
+
+
+
+// joystick is polled, so we just enable disable functionality from here
+
+
+// tick time in miliseconds using the systick timer
+
+
+// ************************** helper functions **************************
+# 4 "Source/timer/lib_timer.c" 2
+
+
+void enable_timer(LPC_TIM_TypeDef *timer) {
+
+  timer->TCR = 1;
 }
-# 44 "Source/timer/lib_timer.c"
-void disable_timer( uint8_t timer_num )
-{
-  if ( timer_num == 0 )
-  {
- ((LPC_TIM_TypeDef *) ((0x40000000UL) + 0x04000) )->TCR = 0;
-  }
-  else
-  {
- ((LPC_TIM_TypeDef *) ((0x40000000UL) + 0x08000) )->TCR = 0;
-  }
-  return;
-}
-# 66 "Source/timer/lib_timer.c"
-void reset_timer( uint8_t timer_num )
-{
-  uint32_t regVal;
 
-  if ( timer_num == 0 )
-  {
- regVal = ((LPC_TIM_TypeDef *) ((0x40000000UL) + 0x04000) )->TCR;
- regVal |= 0x02;
- ((LPC_TIM_TypeDef *) ((0x40000000UL) + 0x04000) )->TCR = regVal;
-  }
-  else
-  {
- regVal = ((LPC_TIM_TypeDef *) ((0x40000000UL) + 0x08000) )->TCR;
- regVal |= 0x02;
- ((LPC_TIM_TypeDef *) ((0x40000000UL) + 0x08000) )->TCR = regVal;
-  }
-  return;
+void disable_timer(LPC_TIM_TypeDef *timer) {
+  timer->TCR = 0;
 }
 
-uint32_t init_timer ( uint8_t timer_num, uint32_t TimerInterval )
-{
-  if ( timer_num == 0 )
-  {
- ((LPC_TIM_TypeDef *) ((0x40000000UL) + 0x04000) )->MR0 = TimerInterval;
+void reset_timer(LPC_TIM_TypeDef *timer) {
+  timer->TCR |= (1U << 1);
+  timer->TCR &= ~(1U << 1);
+}
 
-// <<< Use Configuration Wizard in Context Menu >>>
-// <h> timer0 MCR
-// <e.0> MR0I
-// <i> 1 Interrupt on MR0: an interrupt is generated when MR0 matches the value in the TC. 0
-// <i> 0 This interrupt is disabled
-// </e>
-// <e.1> MR0R
-// <i> 1 Reset on MR0: the TC will be reset if MR0 matches it.
-// <i> 0 Feature disabled.
-// </e>
-// <e.2> MR0S
-// <i> 1 Stop on MR0: the TC and PC will be stopped and TCR[0] will be set to 0 if MR0 matches the TC
-// <i> 0 Feature disabled.
-// </e>
-// <e.3> MR1I
-// <i> 1 Interrupt on MR1: an interrupt is generated when MR0 matches the value in the TC. 0
-// <i> 0 This interrupt is disabled
-// </e>
-// <e.4> MR1R
-// <i> 1 Reset on MR1: the TC will be reset if MR0 matches it.
-// <i> 0 Feature disabled.
-// </e>
-// <e.5> MR1S
-// <i> 1 Stop on MR1: the TC and PC will be stopped and TCR[1] will be set to 0 if MR1 matches the TC
-// <i> 0 Feature disabled.
-// </e>
-// <e.6> MR2I
-// <i> 1 Interrupt on MR2: an interrupt is generated when MR2 matches the value in the TC.
-// <i> 0 This interrupt is disabled
-// </e>
-// <e.7> MR2R
-// <i> 1 Reset on MR2: the TC will be reset if MR2 matches it.
-// <i> 0 Feature disabled.
-// </e>
-// <e.8> MR2S
-// <i> 1 Stop on MR2: the TC and PC will be stopped and TCR[2] will be set to 0 if MR2 matches the TC
-// <i> 0 Feature disabled.
-// </e>
-// <e.9> MR3I
-// <i> 1 Interrupt on MR3: an interrupt is generated when MR3 matches the value in the TC.
-// <i> 0 This interrupt is disabled
-// </e>
-// <e.10> MR3R
-// <i> 1 Reset on MR3: the TC will be reset if MR3 matches it.
-// <i> 0 Feature disabled.
-// </e>
-// <e.11> MR3S
-// <i> 1 Stop on MR3: the TC and PC will be stopped and TCR[3] will be set to 0 if MR3 matches the TC
-// <i> 0 Feature disabled.
-// </e>
- ((LPC_TIM_TypeDef *) ((0x40000000UL) + 0x04000) )->MCR = 3;
-// </h>
-// <<< end of configuration section >>>
+// enable PCONP bit based on timer pointer
+static void enable_pconp(LPC_TIM_TypeDef* timer) {
+  uint32_t or_val = 0;
 
- __NVIC_EnableIRQ(TIMER0_IRQn);
- return (1);
+  if (timer == ((LPC_TIM_TypeDef *) ((0x40000000UL) + 0x04000) )) {
+    or_val = (1U << 1);
   }
-  else if ( timer_num == 1 )
-  {
- ((LPC_TIM_TypeDef *) ((0x40000000UL) + 0x08000) )->MR0 = TimerInterval;
- ((LPC_TIM_TypeDef *) ((0x40000000UL) + 0x08000) )->MCR = 3;
-
- __NVIC_EnableIRQ(TIMER1_IRQn);
- return (1);
+  else if (timer == ((LPC_TIM_TypeDef *) ((0x40000000UL) + 0x08000) )) {
+    or_val = (1U << 2);
   }
-  return (0);
+  else if (timer == ((LPC_TIM_TypeDef *) ((0x40080000UL) + 0x10000) )) {
+    or_val = (1U << 22);
+  }
+  else if (timer == ((LPC_TIM_TypeDef *) ((0x40080000UL) + 0x14000) )) {
+    or_val = (1U << 23);
+  }
+  ((LPC_SC_TypeDef *) ((0x40080000UL) + 0x7C000) )->PCONP |= or_val;
+}
+
+static void set_pclk(LPC_TIM_TypeDef *timer, uint32_t mask) {
+  const uint32_t val = mask & 0x3U;
+
+  // 1. clear bits 2. set bits
+  if (timer == ((LPC_TIM_TypeDef *) ((0x40000000UL) + 0x04000) )) {
+    // clear
+    ((LPC_SC_TypeDef *) ((0x40080000UL) + 0x7C000) )->PCLKSEL0 &= ~((3U << 2U));
+    ((LPC_SC_TypeDef *) ((0x40080000UL) + 0x7C000) )->PCLKSEL0 |= (val << 2U);
+  }
+  else if (timer == ((LPC_TIM_TypeDef *) ((0x40000000UL) + 0x08000) )) {
+    ((LPC_SC_TypeDef *) ((0x40080000UL) + 0x7C000) )->PCLKSEL0 &= ~((3U << 4U));
+    ((LPC_SC_TypeDef *) ((0x40080000UL) + 0x7C000) )->PCLKSEL0 |= (val << 4U);
+  }
+  else if (timer == ((LPC_TIM_TypeDef *) ((0x40080000UL) + 0x10000) )) {
+    ((LPC_SC_TypeDef *) ((0x40080000UL) + 0x7C000) )->PCLKSEL1 &= ~((3U << 12U));
+    ((LPC_SC_TypeDef *) ((0x40080000UL) + 0x7C000) )->PCLKSEL1 |= (val << 12U);
+  }
+  else if (timer == ((LPC_TIM_TypeDef *) ((0x40080000UL) + 0x14000) )) {
+    ((LPC_SC_TypeDef *) ((0x40080000UL) + 0x7C000) )->PCLKSEL1 &= ~((3U << 14U));
+    ((LPC_SC_TypeDef *) ((0x40080000UL) + 0x7C000) )->PCLKSEL1 |= (val << 14U);
+  }
+}
+
+// sets priority based on the defined values in util.h
+static void set_nvic(LPC_TIM_TypeDef *timer) {
+  if (timer == ((LPC_TIM_TypeDef *) ((0x40000000UL) + 0x04000) )) {
+    __NVIC_SetPriority(TIMER0_IRQn, 4);
+    __NVIC_EnableIRQ(TIMER0_IRQn);
+  }
+  else if (timer == ((LPC_TIM_TypeDef *) ((0x40000000UL) + 0x08000) )) {
+    __NVIC_SetPriority(TIMER1_IRQn, 5);
+    __NVIC_EnableIRQ(TIMER1_IRQn);
+  }
+  else if (timer == ((LPC_TIM_TypeDef *) ((0x40080000UL) + 0x10000) )) {
+    __NVIC_SetPriority(TIMER2_IRQn, 6);
+    __NVIC_EnableIRQ(TIMER2_IRQn);
+  }
+  else if (timer == ((LPC_TIM_TypeDef *) ((0x40080000UL) + 0x14000) )) {
+    __NVIC_SetPriority(TIMER3_IRQn, 7);
+    __NVIC_EnableIRQ(TIMER3_IRQn);
+  }
+}
+
+void init_timer(TimerSt *t) {
+  // Power: In the PCONP register (Table 46), set bits PCTIM0/1/2/3.
+  enable_pconp(t->timer);
+  // set clock divider
+  set_pclk(t->timer, t->pclk);
+
+  // set mr0 and mr1
+  t->timer->MR0 = t->mr0;
+  t->timer->MR1 = t->mr1;
+  t->timer->MCR = t->mcr;
+  // set priority for timer and enable interrupts
+  set_nvic(t->timer);
 }

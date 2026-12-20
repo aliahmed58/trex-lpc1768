@@ -24,18 +24,15 @@
 #include "LPC17xx.h"
 #include "GLCD.h" 
 #include "TouchPanel.h"
-#include "game/game.h"
+#include "game.h"
 #include "systick.h"
 #include "timer.h"
 #include "util.h"
 #include <stddef.h>
 
-
 #ifdef SIMULATOR
 extern uint8_t ScaleFlag; // <- ScaleFlag needs to visible in order for the emulator to find the symbol (can be placed also inside system_LPC17xx.h but since it is RO, it needs more work)
 #endif
-
-extern volatile uint8_t frame_pending;
 
 int main(void)
 {
@@ -44,10 +41,9 @@ int main(void)
   LCD_Initialization();
 	
   TP_Init();
-	TouchPanel_Calibrate();
+	// TouchPanel_Calibrate();
 	
-	LCD_Clear(Black);
-	GUI_Text(0, 280, (uint8_t *) " touch here : 1 sec to clear  ", Red, White);
+	LCD_Clear(White);
 	//LCD_DrawLine(0, 0, 200, 200, White);
 	//init_timer(0, 0x1312D0 ); 						/* 50ms * 25MHz = 1.25*10^6 = 0x1312D0 */
 	//init_timer(0, 0x6108 ); 						  /* 1ms * 25MHz = 25*10^3 = 0x6108 */
@@ -80,7 +76,7 @@ int main(void)
 
   TrexState trex_state = {
     .x_pos = 0,
-    .y_pos = 0,
+    .y_pos = (MAX_Y - 20) - (DINO_H * SCALE),
     .jumps = 0,
   };
 
@@ -90,7 +86,9 @@ int main(void)
   };
 
   size_t obstacles_len = sizeof(obstacles) / sizeof(obstacles[0]);
-
+	
+	draw_background();
+	draw_player(&trex_state);
   while (1) {
     if (!frame_pending) {
       __asm ("wfi");
@@ -102,7 +100,7 @@ int main(void)
     // drawing stuff
     draw_background();
     draw_player(&trex_state);
-    draw_obstacles(obstacles, obstacles_len);
+    //draw_obstacles(obstacles, obstacles_len);
 
     // check for key presses: int0, key1, key2
     if (int0_pressed == 1) {

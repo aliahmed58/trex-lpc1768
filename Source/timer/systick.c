@@ -1,12 +1,14 @@
 #include "systick.h"
 #include "LPC17xx.h"
+#include "game.h"
 #include "system_LPC17xx.h"
 
+#define CLOCK_SPEED 100000000
+
 static volatile uint32_t ticks = 0;
-volatile uint8_t frame_pending = 0;
 
 void init_systick_timer(uint32_t time_ms) {
-  uint32_t reload_val = ((SystemCoreClock * time_ms) / 1000U) - 1;
+  uint32_t reload_val = ((CLOCK_SPEED * time_ms) / 1000U) - 1;
   SysTick->LOAD = reload_val;
   SysTick->VAL = 0;
   SysTick->CTRL = SysTick_CTRL_ENABLE_Msk | SysTick_CTRL_CLKSOURCE_Msk |

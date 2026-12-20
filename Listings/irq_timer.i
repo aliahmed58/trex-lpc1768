@@ -5,146 +5,13 @@
 # 1 "<command line>" 1
 # 1 "<built-in>" 2
 # 1 "Source/timer/IRQ_timer.c" 2
-# 10 "Source/timer/IRQ_timer.c"
-# 1 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\string.h" 1 3
-# 51 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\string.h" 3
-    typedef unsigned int size_t;
-
-
-
-
-
-
-extern __attribute__((__nothrow__)) void *memcpy(void * __restrict ,
-                    const void * __restrict , size_t ) __attribute__((__nonnull__(1,2)));
-
-
-
-
-
-
-extern __attribute__((__nothrow__)) void *memmove(void * ,
-                    const void * , size_t ) __attribute__((__nonnull__(1,2)));
-# 77 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\string.h" 3
-extern __attribute__((__nothrow__)) char *strcpy(char * __restrict , const char * __restrict ) __attribute__((__nonnull__(1,2)));
-
-
-
-
-
-
-extern __attribute__((__nothrow__)) char *strncpy(char * __restrict , const char * __restrict , size_t ) __attribute__((__nonnull__(1,2)));
-# 93 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\string.h" 3
-extern __attribute__((__nothrow__)) char *strcat(char * __restrict , const char * __restrict ) __attribute__((__nonnull__(1,2)));
-
-
-
-
-
-
-extern __attribute__((__nothrow__)) char *strncat(char * __restrict , const char * __restrict , size_t ) __attribute__((__nonnull__(1,2)));
-# 117 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\string.h" 3
-extern __attribute__((__nothrow__)) int memcmp(const void * , const void * , size_t ) __attribute__((__nonnull__(1,2)));
-
-
-
-
-
-
-
-extern __attribute__((__nothrow__)) int strcmp(const char * , const char * ) __attribute__((__nonnull__(1,2)));
-
-
-
-
-
-
-extern __attribute__((__nothrow__)) int strncmp(const char * , const char * , size_t ) __attribute__((__nonnull__(1,2)));
-# 141 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\string.h" 3
-extern __attribute__((__nothrow__)) int strcasecmp(const char * , const char * ) __attribute__((__nonnull__(1,2)));
-
-
-
-
-
-
-
-extern __attribute__((__nothrow__)) int strncasecmp(const char * , const char * , size_t ) __attribute__((__nonnull__(1,2)));
-# 158 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\string.h" 3
-extern __attribute__((__nothrow__)) int strcoll(const char * , const char * ) __attribute__((__nonnull__(1,2)));
-# 169 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\string.h" 3
-extern __attribute__((__nothrow__)) size_t strxfrm(char * __restrict , const char * __restrict , size_t ) __attribute__((__nonnull__(2)));
-# 193 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\string.h" 3
-extern __attribute__((__nothrow__)) void *memchr(const void * , int , size_t ) __attribute__((__nonnull__(1)));
-# 209 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\string.h" 3
-extern __attribute__((__nothrow__)) char *strchr(const char * , int ) __attribute__((__nonnull__(1)));
-# 218 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\string.h" 3
-extern __attribute__((__nothrow__)) size_t strcspn(const char * , const char * ) __attribute__((__nonnull__(1,2)));
-# 232 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\string.h" 3
-extern __attribute__((__nothrow__)) char *strpbrk(const char * , const char * ) __attribute__((__nonnull__(1,2)));
-# 247 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\string.h" 3
-extern __attribute__((__nothrow__)) char *strrchr(const char * , int ) __attribute__((__nonnull__(1)));
-# 257 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\string.h" 3
-extern __attribute__((__nothrow__)) size_t strspn(const char * , const char * ) __attribute__((__nonnull__(1,2)));
-# 270 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\string.h" 3
-extern __attribute__((__nothrow__)) char *strstr(const char * , const char * ) __attribute__((__nonnull__(1,2)));
-# 280 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\string.h" 3
-extern __attribute__((__nothrow__)) char *strtok(char * __restrict , const char * __restrict ) __attribute__((__nonnull__(2)));
-extern __attribute__((__nothrow__)) char *_strtok_r(char * , const char * , char ** ) __attribute__((__nonnull__(2,3)));
-# 321 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\string.h" 3
-extern __attribute__((__nothrow__)) void *memset(void * , int , size_t ) __attribute__((__nonnull__(1)));
-
-
-
-
-
-extern __attribute__((__nothrow__)) char *strerror(int );
-
-
-
-
-
-
-
-extern __attribute__((__nothrow__)) size_t strlen(const char * ) __attribute__((__nonnull__(1)));
-
-
-
-
-
-extern __attribute__((__nothrow__)) size_t strnlen(const char * , size_t ) __attribute__((__nonnull__(1)));
-
-
-
-
-
-
-
-extern __attribute__((__nothrow__)) size_t strlcpy(char * , const char * , size_t ) __attribute__((__nonnull__(1,2)));
-# 369 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\string.h" 3
-extern __attribute__((__nothrow__)) size_t strlcat(char * , const char * , size_t ) __attribute__((__nonnull__(1,2)));
-# 395 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\string.h" 3
-extern __attribute__((__nothrow__)) void _membitcpybl(void * , const void * , int , int , size_t ) __attribute__((__nonnull__(1,2)));
-extern __attribute__((__nothrow__)) void _membitcpybb(void * , const void * , int , int , size_t ) __attribute__((__nonnull__(1,2)));
-extern __attribute__((__nothrow__)) void _membitcpyhl(void * , const void * , int , int , size_t ) __attribute__((__nonnull__(1,2)));
-extern __attribute__((__nothrow__)) void _membitcpyhb(void * , const void * , int , int , size_t ) __attribute__((__nonnull__(1,2)));
-extern __attribute__((__nothrow__)) void _membitcpywl(void * , const void * , int , int , size_t ) __attribute__((__nonnull__(1,2)));
-extern __attribute__((__nothrow__)) void _membitcpywb(void * , const void * , int , int , size_t ) __attribute__((__nonnull__(1,2)));
-extern __attribute__((__nothrow__)) void _membitmovebl(void * , const void * , int , int , size_t ) __attribute__((__nonnull__(1,2)));
-extern __attribute__((__nothrow__)) void _membitmovebb(void * , const void * , int , int , size_t ) __attribute__((__nonnull__(1,2)));
-extern __attribute__((__nothrow__)) void _membitmovehl(void * , const void * , int , int , size_t ) __attribute__((__nonnull__(1,2)));
-extern __attribute__((__nothrow__)) void _membitmovehb(void * , const void * , int , int , size_t ) __attribute__((__nonnull__(1,2)));
-extern __attribute__((__nothrow__)) void _membitmovewl(void * , const void * , int , int , size_t ) __attribute__((__nonnull__(1,2)));
-extern __attribute__((__nothrow__)) void _membitmovewb(void * , const void * , int , int , size_t ) __attribute__((__nonnull__(1,2)));
-# 11 "Source/timer/IRQ_timer.c" 2
-# 1 "C:/Users/danie/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\LPC17xx.h" 1
-# 41 "C:/Users/danie/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\LPC17xx.h"
+# 11 "Source/timer/IRQ_timer.c"
+# 1 "./Source\\LPC17xx.h" 1
+# 34 "./Source\\LPC17xx.h"
 typedef enum IRQn
 {
 
-  Reset_IRQn = -15,
   NonMaskableInt_IRQn = -14,
-  HardFault_IRQn = -13,
   MemoryManagement_IRQn = -12,
   BusFault_IRQn = -11,
   UsageFault_IRQn = -10,
@@ -174,6 +41,7 @@ typedef enum IRQn
   RTC_IRQn = 17,
   EINT0_IRQn = 18,
   EINT1_IRQn = 19,
+
   EINT2_IRQn = 20,
   EINT3_IRQn = 21,
   ADC_IRQn = 22,
@@ -190,7 +58,7 @@ typedef enum IRQn
   USBActivity_IRQn = 33,
   CANActivity_IRQn = 34,
 } IRQn_Type;
-# 106 "C:/Users/danie/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\LPC17xx.h"
+# 98 "./Source\\LPC17xx.h"
 # 1 "./Source/CMSIS_core\\core_cm3.h" 1
 # 29 "./Source/CMSIS_core\\core_cm3.h" 3
 
@@ -198,8 +66,8 @@ typedef enum IRQn
 
 
 
-# 1 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdint.h" 1 3
-# 56 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdint.h" 3
+# 1 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdint.h" 1 3
+# 56 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdint.h" 3
 typedef signed char int8_t;
 typedef signed short int int16_t;
 typedef signed int int32_t;
@@ -1100,9 +968,9 @@ static __inline int32_t ITM_CheckChar (void)
     return (1);
   }
 }
-# 107 "C:/Users/danie/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\LPC17xx.h" 2
-# 1 "C:/Users/danie/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\system_LPC17xx.h" 1
-# 49 "C:/Users/danie/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\system_LPC17xx.h"
+# 99 "./Source\\LPC17xx.h" 2
+# 1 "C:/Users/shahe/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\system_LPC17xx.h" 1
+# 49 "C:/Users/shahe/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\system_LPC17xx.h"
 extern uint32_t SystemCoreClock;
 
 
@@ -1119,8 +987,8 @@ extern void SystemInit (void);
 
 
 extern void SystemCoreClockUpdate (void);
-# 108 "C:/Users/danie/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\LPC17xx.h" 2
-# 120 "C:/Users/danie/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\LPC17xx.h"
+# 100 "./Source\\LPC17xx.h" 2
+# 112 "./Source\\LPC17xx.h"
 typedef struct
 {
   volatile uint32_t FLASHCFG;
@@ -1162,7 +1030,6 @@ typedef struct
  } LPC_SC_TypeDef;
 
 
-
 typedef struct
 {
   volatile uint32_t PINSEL0;
@@ -1194,7 +1061,6 @@ typedef struct
   volatile uint32_t PINMODE_OD4;
   volatile uint32_t I2CPADCFG;
 } LPC_PINCON_TypeDef;
-
 
 
 typedef struct
@@ -1235,6 +1101,7 @@ typedef struct
     struct {
       volatile uint8_t FIOPIN0;
       volatile uint8_t FIOPIN1;
+
       volatile uint8_t FIOPIN2;
       volatile uint8_t FIOPIN3;
     };
@@ -1267,13 +1134,13 @@ typedef struct
   };
 } LPC_GPIO_TypeDef;
 
-
 typedef struct
 {
   volatile const uint32_t IntStatus;
   volatile const uint32_t IO0IntStatR;
   volatile const uint32_t IO0IntStatF;
   volatile uint32_t IO0IntClr;
+
   volatile uint32_t IO0IntEnR;
   volatile uint32_t IO0IntEnF;
        uint32_t RESERVED0[3];
@@ -1283,7 +1150,6 @@ typedef struct
   volatile uint32_t IO2IntEnR;
   volatile uint32_t IO2IntEnF;
 } LPC_GPIOINT_TypeDef;
-
 
 
 typedef struct
@@ -1301,6 +1167,7 @@ typedef struct
   volatile uint32_t CCR;
   volatile const uint32_t CR0;
   volatile const uint32_t CR1;
+
        uint32_t RESERVED0[2];
   volatile uint32_t EMR;
        uint32_t RESERVED1[12];
@@ -1337,6 +1204,38 @@ typedef struct
 } LPC_PWM_TypeDef;
 
 
+typedef struct
+{
+  union {
+  volatile const uint8_t RBR;
+  volatile uint8_t THR;
+  volatile uint8_t DLL;
+       uint32_t RESERVED0;
+  };
+  union {
+  volatile uint8_t DLM;
+  volatile uint32_t IER;
+  };
+  union {
+  volatile const uint32_t IIR;
+  volatile uint8_t FCR;
+  };
+  volatile uint8_t LCR;
+       uint8_t RESERVED1[7];
+  volatile const uint8_t LSR;
+       uint8_t RESERVED2[7];
+  volatile uint8_t SCR;
+       uint8_t RESERVED3[3];
+  volatile uint32_t ACR;
+  volatile uint8_t ICR;
+       uint8_t RESERVED4[3];
+  volatile uint8_t FDR;
+       uint8_t RESERVED5[7];
+  volatile uint8_t TER;
+       uint8_t RESERVED6[39];
+  volatile uint32_t FIFOLVL;
+
+} LPC_UART_TypeDef;
 
 typedef struct
 {
@@ -1366,9 +1265,9 @@ typedef struct
   volatile uint8_t FDR;
        uint8_t RESERVED5[7];
   volatile uint8_t TER;
-       uint8_t RESERVED6[3];
-} LPC_UART_TypeDef;
-
+       uint8_t RESERVED6[39];
+  volatile uint32_t FIFOLVL;
+} LPC_UART0_TypeDef;
 
 typedef struct
 {
@@ -1380,7 +1279,6 @@ typedef struct
   };
   union {
   volatile uint8_t DLM;
-       uint8_t RESERVED1[3];
   volatile uint32_t IER;
   };
   union {
@@ -1388,29 +1286,31 @@ typedef struct
   volatile uint8_t FCR;
   };
   volatile uint8_t LCR;
-       uint8_t RESERVED2[3];
+       uint8_t RESERVED1[3];
   volatile uint8_t MCR;
-       uint8_t RESERVED3[3];
-  volatile const uint8_t LSR;
-       uint8_t RESERVED4[3];
-  volatile const uint8_t MSR;
-       uint8_t RESERVED5[3];
-  volatile uint8_t SCR;
-       uint8_t RESERVED6[3];
-  volatile uint32_t ACR;
-       uint32_t RESERVED7;
-  volatile uint32_t FDR;
-       uint32_t RESERVED8;
-  volatile uint8_t TER;
-       uint8_t RESERVED9[27];
-  volatile uint8_t RS485CTRL;
-       uint8_t RESERVED10[3];
-  volatile uint8_t ADRMATCH;
-       uint8_t RESERVED11[3];
-  volatile uint8_t RS485DLY;
-       uint8_t RESERVED12[3];
-} LPC_UART1_TypeDef;
+       uint8_t RESERVED2[3];
 
+  volatile const uint8_t LSR;
+       uint8_t RESERVED3[3];
+  volatile const uint8_t MSR;
+       uint8_t RESERVED4[3];
+  volatile uint8_t SCR;
+
+       uint8_t RESERVED5[3];
+  volatile uint32_t ACR;
+       uint32_t RESERVED6;
+  volatile uint32_t FDR;
+       uint32_t RESERVED7;
+  volatile uint8_t TER;
+       uint8_t RESERVED8[27];
+  volatile uint8_t RS485CTRL;
+       uint8_t RESERVED9[3];
+  volatile uint8_t ADRMATCH;
+       uint8_t RESERVED10[3];
+  volatile uint8_t RS485DLY;
+       uint8_t RESERVED11[3];
+  volatile uint32_t FIFOLVL;
+} LPC_UART1_TypeDef;
 
 
 typedef struct
@@ -1424,7 +1324,6 @@ typedef struct
 } LPC_SPI_TypeDef;
 
 
-
 typedef struct
 {
   volatile uint32_t CR0;
@@ -1435,10 +1334,10 @@ typedef struct
   volatile uint32_t IMSC;
   volatile uint32_t RIS;
   volatile uint32_t MIS;
+
   volatile uint32_t ICR;
   volatile uint32_t DMACR;
 } LPC_SSP_TypeDef;
-
 
 
 typedef struct
@@ -1449,6 +1348,7 @@ typedef struct
   volatile uint32_t I2ADR0;
   volatile uint32_t I2SCLH;
   volatile uint32_t I2SCLL;
+
   volatile uint32_t I2CONCLR;
   volatile uint32_t MMCTRL;
   volatile uint32_t I2ADR1;
@@ -1460,7 +1360,6 @@ typedef struct
   volatile uint32_t I2MASK2;
   volatile uint32_t I2MASK3;
 } LPC_I2C_TypeDef;
-
 
 
 typedef struct
@@ -1482,7 +1381,6 @@ typedef struct
 } LPC_I2S_TypeDef;
 
 
-
 typedef struct
 {
   volatile uint32_t RICOMPVAL;
@@ -1491,7 +1389,6 @@ typedef struct
        uint8_t RESERVED0[3];
   volatile uint32_t RICOUNTER;
 } LPC_RIT_TypeDef;
-
 
 
 typedef struct
@@ -1525,11 +1422,13 @@ typedef struct
        uint16_t RESERVED11;
   volatile uint32_t CALIBRATION;
   volatile uint32_t GPREG0;
+
   volatile uint32_t GPREG1;
   volatile uint32_t GPREG2;
   volatile uint32_t GPREG3;
   volatile uint32_t GPREG4;
   volatile uint8_t RTC_AUXEN;
+
        uint8_t RESERVED12[3];
   volatile uint8_t RTC_AUX;
        uint8_t RESERVED13[3];
@@ -1546,11 +1445,11 @@ typedef struct
   volatile uint16_t ALDOY;
        uint16_t RESERVED19;
   volatile uint8_t ALMON;
+
        uint8_t RESERVED20[3];
   volatile uint16_t ALYEAR;
        uint16_t RESERVED21;
 } LPC_RTC_TypeDef;
-
 
 
 typedef struct
@@ -1563,7 +1462,6 @@ typedef struct
   volatile const uint32_t WDTV;
   volatile uint32_t WDCLKSEL;
 } LPC_WDT_TypeDef;
-
 
 
 typedef struct
@@ -1585,15 +1483,12 @@ typedef struct
 } LPC_ADC_TypeDef;
 
 
-
 typedef struct
 {
   volatile uint32_t DACR;
   volatile uint32_t DACCTRL;
   volatile uint16_t DACCNTVAL;
-       uint16_t RESERVED;
 } LPC_DAC_TypeDef;
-
 
 
 typedef struct
@@ -1631,7 +1526,6 @@ typedef struct
 } LPC_MCPWM_TypeDef;
 
 
-
 typedef struct
 {
   volatile uint32_t QEICON;
@@ -1660,7 +1554,6 @@ typedef struct
 } LPC_QEI_TypeDef;
 
 
-
 typedef struct
 {
   volatile uint32_t mask[512];
@@ -1682,14 +1575,12 @@ typedef struct
   volatile uint32_t FCANIC1;
 } LPC_CANAF_TypeDef;
 
-
 typedef struct
 {
   volatile const uint32_t CANTxSR;
   volatile const uint32_t CANRxSR;
   volatile const uint32_t CANMSR;
 } LPC_CANCR_TypeDef;
-
 
 typedef struct
 {
@@ -1709,6 +1600,7 @@ typedef struct
   volatile uint32_t TID1;
   volatile uint32_t TDA1;
   volatile uint32_t TDB1;
+
   volatile uint32_t TFI2;
   volatile uint32_t TID2;
   volatile uint32_t TDA2;
@@ -1718,7 +1610,6 @@ typedef struct
   volatile uint32_t TDA3;
   volatile uint32_t TDB3;
 } LPC_CAN_TypeDef;
-
 
 
 typedef struct
@@ -1739,7 +1630,6 @@ typedef struct
   volatile uint32_t DMACSync;
 } LPC_GPDMA_TypeDef;
 
-
 typedef struct
 {
   volatile uint32_t DMACCSrcAddr;
@@ -1748,7 +1638,6 @@ typedef struct
   volatile uint32_t DMACCControl;
   volatile uint32_t DMACCConfig;
 } LPC_GPDMACH_TypeDef;
-
 
 
 typedef struct
@@ -1789,8 +1678,10 @@ typedef struct
 
   volatile const uint32_t USBDevIntSt;
   volatile uint32_t USBDevIntEn;
+
   volatile uint32_t USBDevIntClr;
   volatile uint32_t USBDevIntSet;
+
 
   volatile uint32_t USBCmdCode;
   volatile const uint32_t USBCmdData;
@@ -1855,7 +1746,6 @@ typedef struct
 } LPC_USB_TypeDef;
 
 
-
 typedef struct
 {
   volatile uint32_t MAC1;
@@ -1915,401 +1805,103 @@ typedef struct
 } LPC_EMAC_TypeDef;
 # 12 "Source/timer/IRQ_timer.c" 2
 # 1 "Source/timer\\timer.h" 1
-# 14 "Source/timer\\timer.h"
-extern uint32_t init_timer( uint8_t timer_num, uint32_t timerInterval );
-extern void enable_timer( uint8_t timer_num );
-extern void disable_timer( uint8_t timer_num );
-extern void reset_timer( uint8_t timer_num );
+
+
+
+
+
+// timer struct so i can init any timer
+typedef struct {
+    LPC_TIM_TypeDef *timer; // pointer to the timer like lpc_tim1
+    uint32_t mr0; // mr0 value to set
+    uint32_t mr1; // mr1 value to set
+    uint32_t mcr; // the interrupts to set
+    uint32_t pclk;
+} TimerSt;
+
+extern void init_timer(TimerSt *t);
+extern void reset_timer(LPC_TIM_TypeDef *timer);
+extern void disable_timer(LPC_TIM_TypeDef *timer);
+extern void enable_timer(LPC_TIM_TypeDef *timer);
+
 
 extern void TIMER0_IRQHandler (void);
 extern void TIMER1_IRQHandler (void);
 # 13 "Source/timer/IRQ_timer.c" 2
-# 1 "./Source/GLCD\\GLCD.h" 1
-# 90 "./Source/GLCD\\GLCD.h"
-void LCD_Initialization(void);
-void LCD_Clear(uint16_t Color);
-uint16_t LCD_GetPoint(uint16_t Xpos,uint16_t Ypos);
-void LCD_SetPoint(uint16_t Xpos,uint16_t Ypos,uint16_t point);
-void LCD_DrawLine( uint16_t x0, uint16_t y0, uint16_t x1, uint16_t y1 , uint16_t color );
-void PutChar( uint16_t Xpos, uint16_t Ypos, uint8_t ASCI, uint16_t charColor, uint16_t bkColor );
-void GUI_Text(uint16_t Xpos, uint16_t Ypos, uint8_t *str,uint16_t Color, uint16_t bkColor);
+# 1 "./Source/game\\game.h" 1
+# 15 "./Source/game\\game.h"
+typedef enum {
+  READY,
+  PLAYING,
+  PAUSED,
+} STATE;
+
+typedef enum {
+  UP,
+  DOWN,
+  LEFT,
+  RIGHT,
+  NONE,
+} JOYSTICK;
+
+typedef struct {
+  STATE state; // game state
+  uint32_t score; // player score
+  uint32_t game_time; // game time max 10s
+  uint32_t running_speed;
+  uint8_t multiplier; // multiplier, default x1, max x3
+  uint8_t joystick_bonus_active;
+  JOYSTICK curr_joystick;
+} GameState;
+
+typedef struct {
+  uint16_t x_pos;
+  uint16_t y_pos;
+  uint8_t jumps; // no. of consecutive jumps | max 2
+} TrexState;
+
+typedef enum {
+  LOW,
+  HIGH,
+} Obstacle_TYPE;
+
+typedef struct {
+  uint16_t x_pos;
+  uint16_t y_pos;
+  Obstacle_TYPE type;
+
+} Obstacle;
+
+// control variables that handlers will update so we can do our logic
+// disable everything except key1
+extern volatile uint32_t int0_pressed;
+extern volatile uint32_t key1_pressed;
+extern volatile uint32_t key2_pressed;
+// timer will update this value
+extern volatile uint32_t game_time_s;
+extern volatile uint32_t frame_pending;
+
+// util functions for setting up the main loop
+// clears screen
+void clear_screen(void);
+// draw background, and line
+void draw_background(void);
+// draw status bar
+void draw_status_bar(const GameState *state);
+// draw player
+void draw_player(const TrexState *trex);
+// draw Obstacles, array of them probably 2 at a time
+void draw_obstacles(const Obstacle obstacles[], uint32_t len);
 # 14 "Source/timer/IRQ_timer.c" 2
-# 1 "./Source/TouchPanel\\TouchPanel.h" 1
-# 30 "./Source/TouchPanel\\TouchPanel.h"
-typedef struct POINT
-{
-   uint16_t x;
-   uint16_t y;
-}Coordinate;
-
-
-typedef struct Matrix
-{
-long double An,
-            Bn,
-            Cn,
-            Dn,
-            En,
-            Fn,
-            Divider ;
-} Matrix ;
-
-
-extern Coordinate ScreenSample[3];
-extern Coordinate DisplaySample[3];
-extern Matrix matrix ;
-extern Coordinate display ;
-# 76 "./Source/TouchPanel\\TouchPanel.h"
-void TP_Init(void);
-Coordinate *Read_Ads7846(void);
-void TouchPanel_Calibrate(void);
-void DrawCross(uint16_t Xpos,uint16_t Ypos);
-void TP_DrawPoint(uint16_t Xpos,uint16_t Ypos);
-uint8_t setCalibrationMatrix( Coordinate * displayPtr,Coordinate * screenPtr,Matrix * matrixPtr);
-uint8_t getDisplayPoint(Coordinate * displayPtr,Coordinate * screenPtr,Matrix * matrixPtr );
-# 15 "Source/timer/IRQ_timer.c" 2
-# 1 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 1 3
-# 68 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
-    typedef __builtin_va_list __va_list;
-# 87 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
-typedef struct __fpos_t_struct {
-    unsigned long long int __pos;
-
-
-
-
-
-    struct {
-        unsigned int __state1, __state2;
-    } __mbstate;
-} fpos_t;
-# 108 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
-typedef struct __FILE FILE;
-# 119 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
-struct __FILE {
-    union {
-        long __FILE_alignment;
-
-
-
-        char __FILE_size[84];
-
-    } __FILE_opaque;
-};
-# 138 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
-extern FILE __stdin, __stdout, __stderr;
-extern FILE *__aeabi_stdin, *__aeabi_stdout, *__aeabi_stderr;
-# 224 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
-extern __attribute__((__nothrow__)) int remove(const char * ) __attribute__((__nonnull__(1)));
-
-
-
-
-
-
-
-extern __attribute__((__nothrow__)) int rename(const char * , const char * ) __attribute__((__nonnull__(1,2)));
-# 243 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
-extern __attribute__((__nothrow__)) FILE *tmpfile(void);
-
-
-
-
-
-
-extern __attribute__((__nothrow__)) char *tmpnam(char * );
-# 265 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
-extern __attribute__((__nothrow__)) int fclose(FILE * ) __attribute__((__nonnull__(1)));
-# 275 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
-extern __attribute__((__nothrow__)) int fflush(FILE * );
-# 285 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
-extern __attribute__((__nothrow__)) FILE *fopen(const char * __restrict ,
-                           const char * __restrict ) __attribute__((__nonnull__(1,2)));
-# 329 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
-extern __attribute__((__nothrow__)) FILE *freopen(const char * __restrict ,
-                    const char * __restrict ,
-                    FILE * __restrict ) __attribute__((__nonnull__(2,3)));
-# 342 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
-extern __attribute__((__nothrow__)) void setbuf(FILE * __restrict ,
-                    char * __restrict ) __attribute__((__nonnull__(1)));
-
-
-
-
-
-
-extern __attribute__((__nothrow__)) int setvbuf(FILE * __restrict ,
-                   char * __restrict ,
-                   int , size_t ) __attribute__((__nonnull__(1)));
-# 370 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
-#pragma __printf_args
-extern __attribute__((__nothrow__)) int fprintf(FILE * __restrict ,
-                    const char * __restrict , ...) __attribute__((__nonnull__(1,2)));
-# 393 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
-#pragma __printf_args
-extern __attribute__((__nothrow__)) int _fprintf(FILE * __restrict ,
-                     const char * __restrict , ...) __attribute__((__nonnull__(1,2)));
-
-
-
-
-
-#pragma __printf_args
-extern __attribute__((__nothrow__)) int printf(const char * __restrict , ...) __attribute__((__nonnull__(1)));
-
-
-
-
-
-
-#pragma __printf_args
-extern __attribute__((__nothrow__)) int _printf(const char * __restrict , ...) __attribute__((__nonnull__(1)));
-
-
-
-
-
-#pragma __printf_args
-extern __attribute__((__nothrow__)) int sprintf(char * __restrict , const char * __restrict , ...) __attribute__((__nonnull__(1,2)));
-
-
-
-
-
-
-
-
-#pragma __printf_args
-extern __attribute__((__nothrow__)) int _sprintf(char * __restrict , const char * __restrict , ...) __attribute__((__nonnull__(1,2)));
-
-
-
-
-
-
-#pragma __printf_args
-extern __attribute__((__nothrow__)) int __ARM_snprintf(char * __restrict , size_t ,
-                     const char * __restrict , ...) __attribute__((__nonnull__(3)));
-# 460 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
-#pragma __printf_args
-extern __attribute__((__nothrow__)) int _snprintf(char * __restrict , size_t ,
-                      const char * __restrict , ...) __attribute__((__nonnull__(3)));
-
-
-
-
-
-#pragma __scanf_args
-extern __attribute__((__nothrow__)) int fscanf(FILE * __restrict ,
-                    const char * __restrict , ...) __attribute__((__nonnull__(1,2)));
-# 503 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
-#pragma __scanf_args
-extern __attribute__((__nothrow__)) int _fscanf(FILE * __restrict ,
-                     const char * __restrict , ...) __attribute__((__nonnull__(1,2)));
-
-
-
-
-
-#pragma __scanf_args
-extern __attribute__((__nothrow__)) int scanf(const char * __restrict , ...) __attribute__((__nonnull__(1)));
-
-
-
-
-
-
-
-
-#pragma __scanf_args
-extern __attribute__((__nothrow__)) int _scanf(const char * __restrict , ...) __attribute__((__nonnull__(1)));
-
-
-
-
-
-#pragma __scanf_args
-extern __attribute__((__nothrow__)) int sscanf(const char * __restrict ,
-                    const char * __restrict , ...) __attribute__((__nonnull__(1,2)));
-# 541 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
-#pragma __scanf_args
-extern __attribute__((__nothrow__)) int _sscanf(const char * __restrict ,
-                     const char * __restrict , ...) __attribute__((__nonnull__(1,2)));
-# 555 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
-extern __attribute__((__nothrow__)) int _vfscanf(FILE * __restrict , const char * __restrict , __va_list) __attribute__((__nonnull__(1,2)));
-extern __attribute__((__nothrow__)) int _vscanf(const char * __restrict , __va_list) __attribute__((__nonnull__(1)));
-extern __attribute__((__nothrow__)) int _vsscanf(const char * __restrict , const char * __restrict , __va_list) __attribute__((__nonnull__(1,2)));
-extern __attribute__((__nothrow__)) int __ARM_vsscanf(const char * __restrict , const char * __restrict , __va_list) __attribute__((__nonnull__(1,2)));
-
-extern __attribute__((__nothrow__)) int vprintf(const char * __restrict , __va_list ) __attribute__((__nonnull__(1)));
-
-
-
-
-
-
-
-extern __attribute__((__nothrow__)) int _vprintf(const char * __restrict , __va_list ) __attribute__((__nonnull__(1)));
-
-
-
-
-
-extern __attribute__((__nothrow__)) int vfprintf(FILE * __restrict ,
-                    const char * __restrict , __va_list ) __attribute__((__nonnull__(1,2)));
-# 584 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
-extern __attribute__((__nothrow__)) int vsprintf(char * __restrict ,
-                     const char * __restrict , __va_list ) __attribute__((__nonnull__(1,2)));
-# 594 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
-extern __attribute__((__nothrow__)) int __ARM_vsnprintf(char * __restrict , size_t ,
-                     const char * __restrict , __va_list ) __attribute__((__nonnull__(3)));
-# 609 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
-extern __attribute__((__nothrow__)) int _vsprintf(char * __restrict ,
-                      const char * __restrict , __va_list ) __attribute__((__nonnull__(1,2)));
-
-
-
-
-
-extern __attribute__((__nothrow__)) int _vfprintf(FILE * __restrict ,
-                     const char * __restrict , __va_list ) __attribute__((__nonnull__(1,2)));
-
-
-
-
-
-extern __attribute__((__nothrow__)) int _vsnprintf(char * __restrict , size_t ,
-                      const char * __restrict , __va_list ) __attribute__((__nonnull__(3)));
-# 635 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
-#pragma __printf_args
-extern __attribute__((__nothrow__)) int __ARM_asprintf(char ** , const char * __restrict , ...) __attribute__((__nonnull__(2)));
-extern __attribute__((__nothrow__)) int __ARM_vasprintf(char ** , const char * __restrict , __va_list ) __attribute__((__nonnull__(2)));
-# 649 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
-extern __attribute__((__nothrow__)) int fgetc(FILE * ) __attribute__((__nonnull__(1)));
-# 659 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
-extern __attribute__((__nothrow__)) char *fgets(char * __restrict , int ,
-                    FILE * __restrict ) __attribute__((__nonnull__(1,3)));
-# 673 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
-extern __attribute__((__nothrow__)) int fputc(int , FILE * ) __attribute__((__nonnull__(2)));
-# 683 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
-extern __attribute__((__nothrow__)) int fputs(const char * __restrict , FILE * __restrict ) __attribute__((__nonnull__(1,2)));
-
-
-
-
-
-
-extern __attribute__((__nothrow__)) int getc(FILE * ) __attribute__((__nonnull__(1)));
-# 704 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
-    extern __attribute__((__nothrow__)) int (getchar)(void);
-# 713 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
-extern __attribute__((__nothrow__)) char *gets(char * ) __attribute__((__nonnull__(1)));
-# 725 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
-extern __attribute__((__nothrow__)) int putc(int , FILE * ) __attribute__((__nonnull__(2)));
-# 737 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
-    extern __attribute__((__nothrow__)) int (putchar)(int );
-
-
-
-
-
-
-extern __attribute__((__nothrow__)) int puts(const char * ) __attribute__((__nonnull__(1)));
-
-
-
-
-
-
-
-extern __attribute__((__nothrow__)) int ungetc(int , FILE * ) __attribute__((__nonnull__(2)));
-# 778 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
-extern __attribute__((__nothrow__)) size_t fread(void * __restrict ,
-                    size_t , size_t , FILE * __restrict ) __attribute__((__nonnull__(1,4)));
-# 794 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
-extern __attribute__((__nothrow__)) size_t __fread_bytes_avail(void * __restrict ,
-                    size_t , FILE * __restrict ) __attribute__((__nonnull__(1,3)));
-# 810 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
-extern __attribute__((__nothrow__)) size_t fwrite(const void * __restrict ,
-                    size_t , size_t , FILE * __restrict ) __attribute__((__nonnull__(1,4)));
-# 822 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
-extern __attribute__((__nothrow__)) int fgetpos(FILE * __restrict , fpos_t * __restrict ) __attribute__((__nonnull__(1,2)));
-# 833 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
-extern __attribute__((__nothrow__)) int fseek(FILE * , long int , int ) __attribute__((__nonnull__(1)));
-# 850 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
-extern __attribute__((__nothrow__)) int fsetpos(FILE * __restrict , const fpos_t * __restrict ) __attribute__((__nonnull__(1,2)));
-# 863 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
-extern __attribute__((__nothrow__)) long int ftell(FILE * ) __attribute__((__nonnull__(1)));
-# 877 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
-extern __attribute__((__nothrow__)) void rewind(FILE * ) __attribute__((__nonnull__(1)));
-# 886 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
-extern __attribute__((__nothrow__)) void clearerr(FILE * ) __attribute__((__nonnull__(1)));
-
-
-
-
-
-
-
-extern __attribute__((__nothrow__)) int feof(FILE * ) __attribute__((__nonnull__(1)));
-
-
-
-
-extern __attribute__((__nothrow__)) int ferror(FILE * ) __attribute__((__nonnull__(1)));
-
-
-
-
-extern __attribute__((__nothrow__)) void perror(const char * );
-# 917 "C:\\Users\\danie\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
-extern __attribute__((__nothrow__)) int _fisatty(FILE * ) __attribute__((__nonnull__(1)));
-
-
-
-extern __attribute__((__nothrow__)) void __use_no_semihosting_swi(void);
-extern __attribute__((__nothrow__)) void __use_no_semihosting(void);
-# 16 "Source/timer/IRQ_timer.c" 2
-# 27 "Source/timer/IRQ_timer.c"
-void TIMER0_IRQHandler (void)
-{
- static int clear = 0;
- char time_in_char[5] = "";
- int mosse[6][2]={{1,1},{-1,-1},{1,0},{-1,0},{0,1},{0,-1}};
- int i=0;
-
-  if(getDisplayPoint(&display, Read_Ads7846(), &matrix )){
-  if(display.y < 280){
-   for(i=0;i<6;i++)
-    TP_DrawPoint(display.x+mosse[i][0],display.y+mosse[i][1]);
-   TP_DrawPoint(display.x,display.y);
-   GUI_Text(200, 0, (uint8_t *) "     ", 0x001F, 0x001F);
-   clear = 0;
-  }
-  else{
-   if(display.y <= 0x13E){
-    clear++;
-    if(clear%20 == 0){
-     sprintf(time_in_char,"%4d",clear/20);
-     GUI_Text(200, 0, (uint8_t *) time_in_char, 0xFFFF, 0x001F);
-     if(clear == 200){
-      LCD_Clear(0x0000);
-      GUI_Text(0, 280, (uint8_t *) " touch here : 1 sec to clear ", 0x001F, 0xFFFF);
-      clear = 0;
-     }
-    }
-   }
-  }
- }
- else{
-  //do nothing if touch returns values out of bounds
- }
+# 25 "Source/timer/IRQ_timer.c"
+void TIMER0_IRQHandler(void) {
+  // ack match register too
+  game_time_s += 1;
   ((LPC_TIM_TypeDef *) ((0x40000000UL) + 0x04000) )->IR = 1;
   return;
 }
-# 74 "Source/timer/IRQ_timer.c"
-void TIMER1_IRQHandler (void)
-{
+# 41 "Source/timer/IRQ_timer.c"
+void TIMER1_IRQHandler(void) {
   ((LPC_TIM_TypeDef *) ((0x40000000UL) + 0x08000) )->IR = 1;
   return;
 }

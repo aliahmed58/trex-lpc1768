@@ -7,6 +7,7 @@
 
 #define DINO_W 20
 #define DINO_H 22
+#define SCALE 1.5
 
 #define SCREEN_WIDTH 100
 #define SCREEN_HEIGHT 100
@@ -60,6 +61,7 @@ extern volatile uint32_t key1_pressed;
 extern volatile uint32_t key2_pressed;
 // timer will update this value
 extern volatile uint32_t game_time_s;
+extern volatile uint32_t frame_pending;
 
 // util functions for setting up the main loop
 // clears screen
