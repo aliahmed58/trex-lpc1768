@@ -51,6 +51,9 @@
 // joystick is polled, so we just enable disable functionality from here
 #define JOYSTICK_ENABLED 0
 
+// tick time in miliseconds using the systick timer
+#define TICK_MS (1000U / 60)
+
 // ************************** helper functions **************************
 
 #endif

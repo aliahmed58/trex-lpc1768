@@ -1,6 +1,7 @@
 #include "rit.h"
 #include "LPC17xx.h"
 #include "util.h"
+#include "game.h"
 
 void enable_rit(void) {
   LPC_RIT->RICTRL |= (1 << 3);
@@ -104,6 +105,7 @@ void RIT_IRQHandler(void) {
       down_INT0++;
       if (down_INT0 == 2) {
         // action for INT0 here
+        int0_pressed = 1;
       }
     } else {
       down_INT0 = 0;
@@ -119,6 +121,7 @@ void RIT_IRQHandler(void) {
     if ((LPC_GPIO2->FIOPIN & (1 << 11)) == 0) { // Still pressed (active-low)
       down_KEY1++;
       if (down_KEY1 == 2) { // Confirmed after 50 ms
+        key1_pressed = 1;
       }
     } else { // Button released
       down_KEY1 = 0;
@@ -133,6 +136,7 @@ void RIT_IRQHandler(void) {
     if ((LPC_GPIO2->FIOPIN & (1U << 12)) == 0) { // Still pressed (active-low)
       down_KEY2++;
       if (down_KEY2 == 2) { // Confirmed after 50 ms
+        key2_pressed = 1;
       }
     } else { // Button released
       down_KEY2 = 0;

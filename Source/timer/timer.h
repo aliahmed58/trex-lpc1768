@@ -10,9 +10,9 @@ typedef struct {
     uint32_t        mr1; // mr1 value to set
     uint32_t        mcr; // the interrupts to set
     uint32_t        pclk;
-} timer_st;
+} TimerSt;
 
-extern void init_timer(timer_st *t);
+extern void init_timer(TimerSt *t);
 extern void reset_timer(LPC_TIM_TypeDef *timer);
 extern void disable_timer(LPC_TIM_TypeDef *timer);
 extern void enable_timer(LPC_TIM_TypeDef *timer);

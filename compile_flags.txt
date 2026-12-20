@@ -10,6 +10,7 @@
 -ISource/TouchPanel
 -I/Users/ali/.cache/arm/packs/Keil/LPC1700_DFP/2.7.2/Device/Include
 -ISource/util
+-ISource/game
 
 -isystem/Applications/ArmGNUToolchain/15.3.rel2/arm-none-eabi/lib/gcc/arm-none-eabi/15.3.1/include
 -isystem/Applications/ArmGNUToolchain/15.3.rel2/arm-none-eabi/lib/gcc/arm-none-eabi/15.3.1/include-fixed

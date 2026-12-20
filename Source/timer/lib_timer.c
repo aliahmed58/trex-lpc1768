@@ -79,7 +79,7 @@ static void set_nvic(LPC_TIM_TypeDef *timer) {
   }
 }
 
-void init_timer(timer_st *t) {
+void init_timer(TimerSt *t) {
   // Power: In the PCONP register (Table 46), set bits PCTIM0/1/2/3.
   enable_pconp(t->timer);
   // set clock divider 
