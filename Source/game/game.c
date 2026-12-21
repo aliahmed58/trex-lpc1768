@@ -71,24 +71,11 @@ static void draw_background(void) {
 }
 
 static void draw_status_bar(const GameState *state) {
-  uint32_t starting_xpos = 10;
-  char buffer[15] = "";
-  const uint32_t buffer_size = sizeof(buffer);
-
-  int s = sprintf(buffer, "score: %d", state->score);
-  GUI_Text(10, 20, (uint8_t*) buffer, Black, White);
-  starting_xpos += buffer_size * s;
-
-  sprintf(buffer, "bonus: %d", state->multiplier);
-  GUI_Text(starting_xpos, 20, (uint8_t*)buffer, Black, White);
-
-  starting_xpos = 10;
-  sprintf(buffer, "time: %d", state->game_time);
-  GUI_Text(starting_xpos, 40, (uint8_t*)buffer, Black, White);
-  starting_xpos += buffer_size * s;
-
-  sprintf(buffer, "best: %d", state->best_score);
-  GUI_Text(starting_xpos, 40, (uint8_t*)buffer, Black, White);
+  char buffer[48]; 
+  sprintf(buffer, "score:%-5d bonus:%d", state->score, state->multiplier); 
+  LCD_BlitString(10, 20, buffer);
+  sprintf(buffer, "time:%-6d best:%d", state->game_time, state->best_score); 
+  LCD_BlitString(10, 40, buffer);
 }
 
 static void draw_player(const TrexState *trex) {

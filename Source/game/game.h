@@ -5,12 +5,26 @@
 
 #define BACKGROUND_COLOR 0xF444
 
-#define DINO_W 20
-#define DINO_H 22
+#define DINO_W 21
+#define DINO_H 21
+#define DINO_RUN 0
+#define DINO_IDLE 2
 #define SCALE 1.5
 
-#define SCREEN_WIDTH 100
-#define SCREEN_HEIGHT 100
+#define CHAR_H 8
+#define CHAR_W 8
+#define MAX_SPRITE_W 30
+
+#define SCREEN_WIDTH 260
+#define SCREEN_HEIGHT 300
+
+// offsets and w, h of sprite
+typedef struct {
+  uint16_t x;
+  uint16_t y;
+  uint16_t w;
+  uint16_t h;
+} SpriteRect;
 
 typedef enum {
   PLAYING = 0,

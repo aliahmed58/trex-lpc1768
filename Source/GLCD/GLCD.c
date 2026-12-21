@@ -1,27 +1,9 @@
-/****************************************Copyright (c)**************************************************                         
-**
-**                                 http://www.powermcu.com
-**
-**--------------File Info-------------------------------------------------------------------------------
-** File name:			GLCD.c
-** Descriptions:		Has been tested SSD1289、ILI9320、R61505U、SSD1298、ST7781、SPFD5408B、ILI9325、ILI9328、
-**						HX8346A、HX8347A
-**------------------------------------------------------------------------------------------------------
-** Created by:			AVRman
-** Created date:		2012-3-10
-** Version:					1.3
-** Descriptions:		The original version
-**
-**------------------------------------------------------------------------------------------------------
-** Modified by:			Paolo Bernardi
-** Modified date:		03/01/2020
-** Version:					2.0
-** Descriptions:		simple arrangement for screen usage
-********************************************************************************************************/
-
 /* Includes ------------------------------------------------------------------*/
 #include "GLCD.h" 
 #include "AsciiLib.h"
+#include "game.h"
+#include "sprite.h"
+#include <stdint.h>
 
 /* Private variables ---------------------------------------------------------*/
 static uint8_t LCD_Code;
@@ -501,6 +483,89 @@ void LCD_SetPoint(uint16_t Xpos,uint16_t Ypos,uint16_t point)
 	LCD_SetCursor(Xpos,Ypos);
 	LCD_WriteReg(0x0022,point);
 }
+
+void LCD_WriteRow(uint16_t x0, uint16_t y0, uint16_t len, uint16_t *buffer) {
+  uint16_t i;
+  LCD_SetCursor(x0, y0);
+  LCD_WriteIndex(0x0022);
+  for (i = 0; i < len; i ++) {
+    LCD_WriteData(buffer[i]);
+  }
+}
+
+void LCD_BlitSprite(uint16_t x, uint16_t y, SpriteRect *sprite_rect, uint16_t mask) {
+  // load sprite pixels in a buffer
+  static uint16_t row_buffer[MAX_SPRITE_W];
+  if (!sprite_rect || sprite_rect->w == 0 || sprite_rect->h == 0) return;
+  if (sprite_rect->w > MAX_SPRITE_W) return;
+  if (x >= SCREEN_WIDTH || y >= SCREEN_HEIGHT) return;
+
+  uint32_t row, col, i;
+  for (row = 0; row < sprite_rect->h; row ++) {
+    i = 0;
+    uint32_t src_row = SPRITE_SHEET_WIDTH * (row + sprite_rect->y) + sprite_rect->x;
+    for (col = 0; col < sprite_rect->w; col ++) {
+      uint16_t pixel = (mask == SPRITE_SHEET_CHROMA_KEY) ? White : sprite_sheet[src_row + col];
+      if (pixel == SPRITE_SHEET_CHROMA_KEY) {
+        row_buffer[i++] = White;
+      } else {
+        row_buffer[i++] = sprite_sheet[src_row + col];
+      }
+    }
+    LCD_WriteRow(x, (uint16_t)(y + row), sprite_rect->w, row_buffer);
+  }
+}
+
+void LCD_BlitChar(uint16_t x, uint16_t y, char a) {
+  if (x >= SCREEN_WIDTH || y > SCREEN_HEIGHT) {
+    return;
+  }
+  // get char offset 0-26 on our sprite
+  // A-Z
+  uint32_t y_offset;
+  uint32_t x_offset;
+  if (a >= 'A' && a <= 'Z') {
+    x_offset = (uint32_t)(a - 'A');  
+  } 
+  // a-z
+  else if (a >= 'a' && a <= 'z') {
+    x_offset = (uint32_t)(a - 'a');
+  } 
+  else if (a >= '0' && a <= '9') {
+    x_offset = (uint32_t)(a - '0');
+    y_offset = 1;
+  }
+  SpriteRect rect = {
+    .w = CHAR_W,
+    .h = CHAR_H,
+    .x = x_offset * CHAR_W,
+    .y = y_offset * (CHAR_H + 1)
+  };
+  
+  LCD_BlitSprite(x, y, &rect, 0xFFFF);
+}
+
+void LCD_BlitString(uint16_t x, uint16_t y, const char *str) {
+  if (x >= SCREEN_WIDTH || y >= SCREEN_HEIGHT) {
+    return;
+  }
+
+  if (!str) {
+    return;
+  }
+
+  uint16_t x_offset = 0;
+
+  while (*str != '\0') {
+    if (x_offset + x >= SCREEN_WIDTH) {
+      break;
+    }
+    LCD_BlitChar(x_offset + x, y, *str);
+    x_offset += CHAR_W;
+    str ++;
+  }
+}
+
 
 /******************************************************************************
 * Function Name  : LCD_DrawLine
