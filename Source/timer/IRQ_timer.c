@@ -24,8 +24,11 @@
 
 void TIMER0_IRQHandler(void) {
   // ack match register too
-  game_time_s -= 1;
-  LPC_TIM0->IR = 1; /* clear interrupt flag */
+  if (game_time_s > 0) {
+    game_time_s -= 1;
+  }
+  // have only set it for MR0 yet
+  LPC_TIM0->IR = (1u << 0); /* clear interrupt flag */
   return;
 }
 

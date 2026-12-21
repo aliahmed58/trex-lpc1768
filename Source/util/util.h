@@ -54,6 +54,8 @@
 // tick time in miliseconds using the systick timer
 #define TICK_MS (1000U / 60)
 
+#define MHz(x) ((uint32_t)(x) * 1000000u)
+
 // ************************** helper functions **************************
 // init all timers needed
 void init_timers(void);

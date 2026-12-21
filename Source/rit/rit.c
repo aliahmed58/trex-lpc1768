@@ -146,9 +146,8 @@ void RIT_IRQHandler(void) {
       NVIC_EnableIRQ(EINT2_IRQn);
     }
   }
-  // Only disable/reset RIT when no other button is actively debouncing
+
   if ((down_INT0 == 0) && (down_KEY1 == 0) && (down_KEY2 == 0)) {
-    disable_rit();
     reset_rit();
   }
 
