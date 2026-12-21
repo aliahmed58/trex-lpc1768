@@ -516,16 +516,6 @@
               <FileType>5</FileType>
               <FilePath>.\Source\GLCD\GLCD.h</FilePath>
             </File>
-            <File>
-              <FileName>HzLib.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\GLCD\HzLib.c</FilePath>
-            </File>
-            <File>
-              <FileName>HzLib.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\Source\GLCD\HzLib.h</FilePath>
-            </File>
           </Files>
         </Group>
         <Group>
@@ -666,6 +656,11 @@
               <FileName>util.h</FileName>
               <FileType>5</FileType>
               <FilePath>.\Source\util\util.h</FilePath>
+            </File>
+            <File>
+              <FileName>sprite.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\util\sprite.h</FilePath>
             </File>
           </Files>
         </Group>
@@ -1165,16 +1160,6 @@
               <FileType>5</FileType>
               <FilePath>.\Source\GLCD\GLCD.h</FilePath>
             </File>
-            <File>
-              <FileName>HzLib.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\GLCD\HzLib.c</FilePath>
-            </File>
-            <File>
-              <FileName>HzLib.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\Source\GLCD\HzLib.h</FilePath>
-            </File>
           </Files>
         </Group>
         <Group>
@@ -1315,6 +1300,11 @@
               <FileName>util.h</FileName>
               <FileType>5</FileType>
               <FilePath>.\Source\util\util.h</FilePath>
+            </File>
+            <File>
+              <FileName>sprite.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\util\sprite.h</FilePath>
             </File>
           </Files>
         </Group>
