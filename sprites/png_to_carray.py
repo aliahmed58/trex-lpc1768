@@ -32,9 +32,8 @@ def png_to_c_array(
         values.append(val)
 
     lines = [
-        "#ifndef _SPRITESHEET_H"
-        "",
-        "#define _SPRITESHEET_H"
+        "#ifndef _SPRITESHEET_H",
+        "#define _SPRITESHEET_H",
         "",
         "#include <stdint.h>",
         "",

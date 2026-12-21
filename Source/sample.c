@@ -60,9 +60,14 @@ int main(void)
   };
 
   TrexState trex_state = {
-    .x_pos = 0,
-    .y_pos = (MAX_Y - 20) - (DINO_H * SCALE),
     .jumps = 0,
+    .entity = {
+      .old_x_pos = 0,
+      .old_y_pos = (MAX_Y - 20) * (DINO_H),
+      .x_pos = 0,
+      .y_pos = (MAX_Y - 20) * (DINO_H),
+      .rect = trex_idle,
+    }
   };
 
   Obstacle obstacles[] = {
@@ -77,6 +82,7 @@ int main(void)
   // only enable INT0 after drawing initial frame at ready state to start game logic 
   draw_frame(&game_state, &trex_state, obstacles, obstacles_len);
   init_int0();
+  init_timers();
 
   while (game_state.state == READY) {
     __asm ("wfi");
@@ -119,9 +125,15 @@ int main(void)
 
     // if game in PAUSED state, disable timer0, skip after drawing
     if (game_state.state == PAUSED) {
+      // make trex idle
+      trex_state.entity.rect = trex_idle;
       disable_timer(LPC_TIM0);
       continue; 
     }
+
+    // otherwise animate trex
+    trex_state.entity.rect = trex_anims[trex_state.anim_ctr & 1];
+    trex_state.anim_ctr += 1;
 
     if (key2_pressed == 1) {
       key2_pressed = 0;

@@ -493,7 +493,7 @@ void LCD_WriteRow(uint16_t x0, uint16_t y0, uint16_t len, uint16_t *buffer) {
   }
 }
 
-void LCD_BlitSprite(uint16_t x, uint16_t y, SpriteRect *sprite_rect, uint16_t mask) {
+void LCD_BlitSprite(uint16_t x, uint16_t y, const SpriteRect *sprite_rect, uint16_t mask) {
   // load sprite pixels in a buffer
   static uint16_t row_buffer[MAX_SPRITE_W];
   if (!sprite_rect || sprite_rect->w == 0 || sprite_rect->h == 0) return;
@@ -509,7 +509,7 @@ void LCD_BlitSprite(uint16_t x, uint16_t y, SpriteRect *sprite_rect, uint16_t ma
       if (pixel == SPRITE_SHEET_CHROMA_KEY) {
         row_buffer[i++] = White;
       } else {
-        row_buffer[i++] = sprite_sheet[src_row + col];
+        row_buffer[i++] = pixel;
       }
     }
     LCD_WriteRow(x, (uint16_t)(y + row), sprite_rect->w, row_buffer);
@@ -522,23 +522,25 @@ void LCD_BlitChar(uint16_t x, uint16_t y, char a) {
   }
   // get char offset 0-26 on our sprite
   // A-Z
-  uint32_t y_offset;
-  uint32_t x_offset;
+  uint16_t y_offset = 0;
+  uint16_t x_offset;
   if (a >= 'A' && a <= 'Z') {
-    x_offset = (uint32_t)(a - 'A');  
+    x_offset = (uint16_t)(a - 'A');  
   } 
   // a-z
   else if (a >= 'a' && a <= 'z') {
-    x_offset = (uint32_t)(a - 'a');
+    x_offset = (uint16_t)(a - 'a');
   } 
   else if (a >= '0' && a <= '9') {
-    x_offset = (uint32_t)(a - '0');
+    x_offset = (uint16_t)(a - '0');
     y_offset = 1;
+  } else {
+    return;
   }
   SpriteRect rect = {
     .w = CHAR_W,
     .h = CHAR_H,
-    .x = x_offset * CHAR_W,
+    .x = x_offset * (CHAR_W + 1),
     .y = y_offset * (CHAR_H + 1)
   };
   
@@ -560,7 +562,9 @@ void LCD_BlitString(uint16_t x, uint16_t y, const char *str) {
     if (x_offset + x >= SCREEN_WIDTH) {
       break;
     }
-    LCD_BlitChar(x_offset + x, y, *str);
+    if (*str != ' ') {
+      LCD_BlitChar(x_offset + x, y, *str);
+    }
     x_offset += CHAR_W;
     str ++;
   }
