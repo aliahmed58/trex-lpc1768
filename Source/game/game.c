@@ -72,21 +72,20 @@ static void draw_background(void) {
 
 static void draw_status_bar(const GameState *state) {
   uint32_t starting_xpos = 10;
-  char buffer[12] = "";
+  char buffer[15] = "";
   const uint32_t buffer_size = sizeof(buffer);
 
-  sprintf(buffer, "score: %d", state->score);
+  int s = sprintf(buffer, "score: %d", state->score);
   GUI_Text(10, 20, (uint8_t*) buffer, Black, White);
-  starting_xpos += buffer_size;
+  starting_xpos += buffer_size * s;
 
   sprintf(buffer, "bonus: %d", state->multiplier);
   GUI_Text(starting_xpos, 20, (uint8_t*)buffer, Black, White);
-  starting_xpos += buffer_size;
 
   starting_xpos = 10;
   sprintf(buffer, "time: %d", state->game_time);
   GUI_Text(starting_xpos, 40, (uint8_t*)buffer, Black, White);
-  starting_xpos += buffer_size;
+  starting_xpos += buffer_size * s;
 
   sprintf(buffer, "best: %d", state->best_score);
   GUI_Text(starting_xpos, 40, (uint8_t*)buffer, Black, White);

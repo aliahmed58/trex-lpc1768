@@ -26,6 +26,7 @@
 #include "TouchPanel.h"
 #include "button.h"
 #include "game.h"
+#include "rit/rit.h"
 #include "systick.h"
 #include "timer.h"
 #include "util.h"
@@ -49,13 +50,13 @@ int main(void)
 	// SCB->SCR |= 0x2;											/* set SLEEPONEXIT */
   
   GameState game_state = {
-    .game_time = 0,
+    .game_time = 10,
     .state = READY,
     .curr_joystick = NONE,
     .multiplier = 1,
     .running_speed = 1,
     .joystick_bonus_active = 0,
-    .score = 0,
+    .score = 99999,
   };
 
   TrexState trex_state = {
@@ -69,6 +70,9 @@ int main(void)
     {0, 0, LOW},
   };
   size_t obstacles_len = sizeof(obstacles) / sizeof(obstacles[0]);
+
+  init_rit(0x004C4B40);
+  enable_rit();
 
   // only enable INT0 after drawing initial frame at ready state to start game logic 
   draw_frame(&game_state, &trex_state, obstacles, obstacles_len);
@@ -106,12 +110,16 @@ int main(void)
     if (key1_pressed == 1) {
       // flips game state (PAUSED, PLAYING)
       game_state.state = !game_state.state;
+      if (game_state.state == PLAYING) {
+        enable_timer(LPC_TIM0);
+      }
       // ack
       key1_pressed = 0;
     }
 
-    // if game in PAUSED state, skip after drawing
+    // if game in PAUSED state, disable timer0, skip after drawing
     if (game_state.state == PAUSED) {
+      disable_timer(LPC_TIM0);
       continue; 
     }
 
