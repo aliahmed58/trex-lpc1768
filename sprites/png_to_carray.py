@@ -1,9 +1,9 @@
 from pathlib import Path
 from PIL import Image
 
-WIDTH = 260
+WIDTH = 264
 HEIGHT = 56
-ROW_BYTES = (WIDTH + 7) // 8  # 33 bytes per row (264 bits; last 4 bits of row are padding)
+ROW_BYTES = WIDTH // 8  # 33 bytes per row (264 bits, no padding)
 
 
 def png_to_c_array(
@@ -28,13 +28,12 @@ def png_to_c_array(
             byte_val = 0
             for bit in range(8):
                 x = byte_idx * 8 + bit
-                if x < WIDTH:
-                    # 1 for black (dark) pixel, 0 for white (bright) pixel
-                    is_black = 1 if pixels[row_start + x] < luma_threshold else 0
-                    if msb_first:
-                        byte_val |= is_black << (7 - bit)
-                    else:
-                        byte_val |= is_black << bit
+                # 1 for black (dark) pixel, 0 for white (bright) pixel
+                is_black = 1 if pixels[row_start + x] < luma_threshold else 0
+                if msb_first:
+                    byte_val |= is_black << (7 - bit)
+                else:
+                    byte_val |= is_black << bit
             packed.append(byte_val)
 
     lines = [
