@@ -8,11 +8,14 @@
 #define FG_COLOR			0x0000
 #define LINE_COLOR 0x001F
 
+#define CAT_W 32
+#define CAT_H 22
+
 #define DINO_W 31
 #define DINO_H 32
 
-#define CHAR_H 9
-#define CHAR_W 9
+#define CHAR_H 8
+#define CHAR_W 8
 #define MAX_SPRITE_W 50
 
 #define SCREEN_WIDTH MAX_X
@@ -82,12 +85,15 @@ typedef struct {
 } Obstacle;
 
 // sprite sheet clippings
-extern const SpriteRect trex_run1;
-extern const SpriteRect trex_run2;
-extern const SpriteRect trex_idle;
+extern const SpriteRect cat_run1;
+extern const SpriteRect cat_run2;
+extern const SpriteRect cat_run3;
+extern const SpriteRect cat_run4;
+extern const SpriteRect cat_idle1;
+extern const SpriteRect cat_idle2;
 extern const SpriteRect obstacle_high;
 extern const SpriteRect obstacle_low;
-extern const SpriteRect trex_anims[2];
+extern const SpriteRect cat_anims[4];
 
 // control variables that handlers will update so we can do our logic
 // disable everything except key1

@@ -55,6 +55,7 @@
 #define TICK_MS (1000U / 60)
 
 #define MHz(x) ((uint32_t)(x) * 1000000u)
+#define CEIL_DIV(x, y) (((x) + (y) - 1) / (y))
 
 // ************************** helper functions **************************
 // init all timers needed

@@ -1,6 +1,5 @@
 #include "game.h"
 #include "lcd.h"
-#include "sprite.h"
 #include <stdint.h>
 #include <stdio.h>
 
@@ -14,26 +13,19 @@ volatile uint32_t frame_pending = 0;
 volatile uint32_t all_time_best = 0;
 
 // spritesheet clippings
-const SpriteRect trex_run1 = {.w = DINO_W, .h = DINO_H, .x = 101, .y = 10};
+const SpriteRect cat_run1 = {.w = CAT_W, .h = CAT_H, .x = 0, .y = 18};
+const SpriteRect cat_run2 = {.w = CAT_W, .h = CAT_H, .x = 33, .y = 18};
+const SpriteRect cat_run3 = {.w = CAT_W, .h = CAT_H, .x = 66, .y = 18};
+const SpriteRect cat_run4 = {.w = CAT_W, .h = CAT_H, .x = 66, .y = 41};
 
-const SpriteRect trex_run2 = {.w = DINO_W, .h = DINO_H, .x = 133, .y = 10};
+const SpriteRect cat_idle1 = {.w = CAT_W, .h = CAT_H, .x = 0, .y = 41};
+const SpriteRect cat_idle2 = {.w = CAT_W, .h = CAT_H, .x = 33, .y = 41};
 
-const SpriteRect trex_idle = {.w = DINO_W, .h = DINO_H, .x = 165, .y = 10};
-
-const SpriteRect trex_anims[2] = {trex_run1, trex_run2};
-
-const SpriteRect obstacle_high = {
-    .w = 15,
-    .h = 33,
-    .x = 198,
-    .y = 10,
-};
-
-const SpriteRect obstacle_low = {
-    .w = 23,
-    .h = 46,
-    .x = 214,
-    .y = 10,
+const SpriteRect cat_anims[4] = {
+    cat_run1,
+    cat_run2,
+    cat_run3,
+    cat_run4,
 };
 
 static void clear_screen(void) { LCD_Clear(White); }
@@ -52,10 +44,9 @@ static void draw_status_bar(const GameState *state) {
 
 static void draw_entity(const Entity *entity) {
   // remove from old pos
-  LCD_BlitSprite(entity->old_x_pos, entity->old_y_pos, &entity->rect,
-                 SPRITE_SHEET_CHROMA_KEY);
+  LCD_BlitSprite(entity->old_x_pos, entity->old_y_pos, &entity->rect, 0xFFFF);
   // blit on new pos
-  LCD_BlitSprite(entity->x_pos, entity->y_pos, &entity->rect, 0xFFFF);
+  LCD_BlitSprite(entity->x_pos, entity->y_pos, &entity->rect, 0);
 }
 
 void draw_frame(const GameState *state, const TrexState *trex,
@@ -93,6 +84,6 @@ void trex_movement(TrexState *trex) {
 void trex_jump(TrexState *trex) {
   if (trex->jumps < 2) {
     trex->entity.y_vel -= 5;
-    trex->jumps ++;
+    trex->jumps++;
   }
 }

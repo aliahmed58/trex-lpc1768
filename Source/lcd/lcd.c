@@ -5,6 +5,7 @@
 #include <stdint.h>
 
 #include "lcd.h"
+#include "util.h"
 #include <stddef.h>
 
 // Mask for LCD data
@@ -296,33 +297,59 @@ void LCD_BlitHorizontalLine(uint16_t start_x, uint16_t end_x, uint16_t y) {
 
 void LCD_BlitSprite(int x, int y, const SpriteRect *sprite_rect,
                     uint16_t mask) {
-    if (!sprite_rect || sprite_rect->w <= 0 || sprite_rect->h <= 0) return;
+  
+  int src_x_off = 0;
+  int src_y_off = 0;
+  int draw_w = sprite_rect->w;
+  int draw_h = sprite_rect->h;
 
-    static uint16_t row_buffer[MAX_SPRITE_W];
-    int draw_w = sprite_rect->w;
-    if (draw_w > MAX_SPRITE_W) draw_w = MAX_SPRITE_W;
-		int row, col;
-		const int actual_stride = (int)(sizeof(sprite_sheet) / SPRITE_SHEET_HEIGHT);
-											
-    for (row = 0; row < sprite_rect->h; row++) {
-        int src_y = sprite_rect->y + row;
-			
-        int src_row = (SPRITE_SHEET_WIDTH) * src_y;
+  if (x < 0) {
+    src_x_off = -x;
+    draw_w += x; /* x is negative, so this shrinks draw_w */
+    x = 0;
+  }
+  if (y < 0) {
+    src_y_off = -y;
+    draw_h += y; /* y is negative, so this shrinks draw_h */
+    y = 0;
+  }
+  if (x + draw_w > SCREEN_WIDTH) {
+    draw_w = SCREEN_WIDTH - x;
+  }
+  if (y + draw_h > SCREEN_HEIGHT) {
+    draw_h = SCREEN_HEIGHT - y;
+  }
+  if (draw_w <= 0 || draw_h <= 0) {
+    return;
+  }
 
-        for (col = 0; col < draw_w; col++) {
-            uint16_t pixel_val = (uint16_t) (sprite_sheet[src_row + sprite_rect->x + col]);
-						if ((y + row) == GROUND_Y) {
-							pixel_val = FG_COLOR;
-							row_buffer[col] = pixel_val;
-							continue;
-						}
-						else {
-							row_buffer[col] = pixel_val ? BACKGROUND_COLOR : FG_COLOR;
-						}
-        }
+  uint16_t buffer[MAX_SPRITE_W];
+  uint32_t stride = SPRITE_SHEET_WIDTH / SPRITE_PIXELS_PER_BYTE;
+  int clear_mode = (mask == 0xFFFF);
 
-        LCD_WriteRow(x, y + row, draw_w, row_buffer);
+  int byte_w = CEIL_DIV(sprite_rect->w, SPRITE_PIXELS_PER_BYTE);
+  int row, col, i;
+  for (row = 0; row < draw_h; row ++) {
+    uint32_t src_y = (uint32_t)(sprite_rect->y + row + src_y_off);
+    uint32_t src_row = src_y * stride;
+
+    for (col = 0; col < draw_w; col ++) {
+      uint16_t color;
+      if (clear_mode) {
+        color = BG_COLOR;
+      } else {
+        uint32_t src_x = (uint32_t)(sprite_rect->x + src_x_off + col);
+        uint8_t byte4pixel = sprite_data[src_row + (src_x >> 2)];
+        uint8_t code = (byte4pixel >> ((src_x & 3) * SPRITE_BITS_PER_PIXEL)) & 0x03U;
+        color = sprite_palette[code];
+      }
+      if (src_y == GROUND_Y) {
+        color = LINE_COLOR;
+      }
+      buffer[col] = color;
     }
+    LCD_WriteRow(x, row + y, draw_w, buffer);
+  }
 }
 
 void LCD_BlitChar(uint16_t x, uint16_t y, char a) {

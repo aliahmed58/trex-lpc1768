@@ -30,6 +30,7 @@
 #include "systick.h"
 #include "timer.h"
 #include "util.h"
+#include "sprite.h"
 #include <stddef.h>
 
 #ifdef SIMULATOR
@@ -41,7 +42,7 @@ int main(void)
   SystemInit();  												/* System Initialization (i.e., PLL)  */
 	
   LCD_Initialization();
-	LCD_Clear(White);
+	LCD_Clear(BG_COLOR);
   TP_Init();
 	// TouchPanel_Calibrate();
 	
@@ -66,7 +67,7 @@ int main(void)
       .old_y_pos = (GROUND_Y - DINO_H),
       .x_pos = 0,
       .y_pos = (GROUND_Y - DINO_H),
-      .rect = trex_idle,
+      .rect = cat_idle1,
     }
   };
   Obstacle obstacles[] = {
@@ -119,7 +120,7 @@ int main(void)
         break;
 
       case PAUSED:
-        trex_state.entity.rect = trex_idle;
+        trex_state.entity.rect = cat_idle1;
         if (key1_pressed == 1) {
           game_state.state = PLAYING; 
           enable_timer(LPC_TIM0);
@@ -139,7 +140,7 @@ int main(void)
         }
 
         // animate trex
-        trex_state.entity.rect = trex_anims[(trex_state.anim_ctr >> 3) & 1];
+        trex_state.entity.rect = cat_anims[(trex_state.anim_ctr >> 3) & 3];
         trex_state.anim_ctr ++;
 
         trex_movement(&trex_state);
