@@ -527,18 +527,19 @@ void LCD_BlitSprite(int x, int y, const SpriteRect *sprite_rect,
       break;
 
     uint16_t dst_y = (uint16_t)dst_y_i;
-    uint32_t src_row =
-        (uint32_t)SPRITE_SHEET_WIDTH * (sprite_rect->y + row) + sprite_rect->x;
+    uint32_t src_row = (uint32_t)SPRITE_SHEET_ROW_BYTES * (sprite_rect->y + row);
 
     for (uint16_t col = 0; col < draw_w; col++) {
-      uint16_t src_col = (uint16_t)(skip_x + col);
-      uint16_t pixel = sprite_sheet[src_row + src_col];
+      uint16_t src_x = (uint16_t)(sprite_rect->x + skip_x + col);
+      uint8_t byte_val = sprite_sheet[src_row + (src_x >> 3)];
+      /* MSB-first packing: bit 7 is x%8 == 0; swap to (src_x & 7) if LSB-first */
+      uint8_t bit = (byte_val >> (7 - (src_x & 7))) & 1u;
       uint16_t bg = (dst_y == GROUND_Y) ? Black : BACKGROUND_COLOR;
 
-      if (erase_mode || pixel == SPRITE_SHEET_CHROMA_KEY) {
+      if (erase_mode || bit == SPRITE_SHEET_CHROMA_KEY) {
         row_buffer[col] = bg;
       } else {
-        row_buffer[col] = pixel;
+        row_buffer[col] = (bit != 0u) ? Black : White;
       }
     }
 
