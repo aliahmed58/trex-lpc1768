@@ -5,30 +5,29 @@ WIDTH = 260
 HEIGHT = 56
 
 
-def rgb_to_rgb565(r: int, g: int, b: int) -> int:
-    return ((r & 0xF8) << 8) | ((g & 0xFC) << 3) | (b >> 3)
-
-
 def png_to_c_array(
     src_path: str,
     out_header: str = "sprite.h",
     symbol: str = "sprite_sheet",
-    key_rgb565: int = 0x07C3,
+    key_u8: int = 0xA0,
     alpha_threshold: int = 128,
-    swap_bytes: bool = False,
 ) -> None:
     img = Image.open(src_path).convert("RGBA")
     if img.size != (WIDTH, HEIGHT):
         img = img.resize((WIDTH, HEIGHT), Image.NEAREST)
 
+    # Convert to grayscale/8-bit luminance if needed, or read single-channel values
+    # Assumes the source pixels already sit within 0..255 (excluding the chroma key).
+    gray = img.convert("L")
+    alphas = [a for _, _, _, a in img.get_flattened_data()]
+    luma = list(gray.get_flattened_data())
+
     values = []
-    for r, g, b, a in img.get_flattened_data():
+    for px, a in zip(luma, alphas):
         if a < alpha_threshold:
-            val = key_rgb565
+            val = key_u8 & 0xFF
         else:
-            val = rgb_to_rgb565(r, g, b)
-        if swap_bytes:
-            val = ((val & 0x00FF) << 8) | ((val & 0xFF00) >> 8)
+            val = px & 0xFF
         values.append(val)
 
     lines = [
@@ -39,13 +38,13 @@ def png_to_c_array(
         "",
         f"#define {symbol.upper()}_WIDTH  {WIDTH}",
         f"#define {symbol.upper()}_HEIGHT {HEIGHT}",
-        f"#define {symbol.upper()}_CHROMA_KEY    0x{key_rgb565:04X}",
+        f"#define {symbol.upper()}_CHROMA_KEY    0x{key_u8:02X}",
         "",
-        f"static const uint16_t {symbol}[{WIDTH * HEIGHT}] = {{",
+        f"static const uint8_t {symbol}[{WIDTH * HEIGHT}] = {{",
     ]
 
-    for i in range(0, len(values), 12):
-        row = ", ".join(f"0x{v:04X}" for v in values[i : i + 12])
+    for i in range(0, len(values), 16):
+        row = ", ".join(f"0x{v:02X}" for v in values[i : i + 16])
         lines.append(f"    {row},")
 
     lines.append("};")
