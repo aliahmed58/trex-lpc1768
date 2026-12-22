@@ -5,6 +5,7 @@
 
 // colors
 #define BACKGROUND_COLOR 0xFFFF
+#define FG_COLOR			0x0000
 #define LINE_COLOR 0x001F
 
 #define DINO_W 31

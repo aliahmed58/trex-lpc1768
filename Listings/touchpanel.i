@@ -1792,7 +1792,7 @@ typedef struct
 
 
 // colors
-# 23 "./Source/game\\game.h"
+# 24 "./Source/game\\game.h"
 // offsets and w, h of sprite on spritesheet
 typedef struct {
   uint16_t x;

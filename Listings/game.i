@@ -66,7 +66,7 @@ typedef unsigned long long uintmax_t;
 # 5 "Source/game\\game.h" 2
 
 // colors
-# 23 "Source/game\\game.h"
+# 24 "Source/game\\game.h"
 // offsets and w, h of sprite on spritesheet
 typedef struct {
   uint16_t x;
@@ -1883,7 +1883,7 @@ void LCD_BlitHorizontalLine(uint16_t start_x, uint16_t end_x, uint16_t y);
 # 3 "Source/game/game.c" 2
 # 1 "./Source/util\\sprite.h" 1
 # 11 "./Source/util\\sprite.h"
-extern const uint8_t sprite_sheet[];
+extern const uint8_t sprite_sheet[14784];
 # 4 "Source/game/game.c" 2
 
 # 1 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 1 3

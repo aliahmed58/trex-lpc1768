@@ -289,65 +289,40 @@ void LCD_BlitHorizontalLine(uint16_t start_x, uint16_t end_x, uint16_t y) {
   static uint16_t grnd_buffer[SCREEN_WIDTH];
   uint32_t        i;
   for (i = 0; i < SCREEN_WIDTH; i++) {
-    grnd_buffer[i] = LINE_COLOR;
+    grnd_buffer[i] = FG_COLOR;
   }
   LCD_WriteRow(start_x, y, (uint16_t)(end_x - start_x + 1), grnd_buffer);
 }
 
 void LCD_BlitSprite(int x, int y, const SpriteRect *sprite_rect,
                     uint16_t mask) {
-							
-  static uint16_t row_buffer[MAX_SPRITE_W];
-  if (!sprite_rect || sprite_rect->w == 0 || sprite_rect->h == 0)
-    return;
-  if (sprite_rect->w > MAX_SPRITE_W)
-    return;
-  if (x >= SCREEN_WIDTH || y >= SCREEN_HEIGHT)
-    return;
-  if (x + (int)sprite_rect->w <= 0 || y + (int)sprite_rect->h <= 0)
-    return;
+    if (!sprite_rect || sprite_rect->w <= 0 || sprite_rect->h <= 0) return;
 
-  if ((uint32_t)sprite_rect->x + sprite_rect->w > SPRITE_SHEET_WIDTH ||
-      (uint32_t)sprite_rect->y + sprite_rect->h > SPRITE_SHEET_HEIGHT) {
-    return;
-  }
+    static uint16_t row_buffer[MAX_SPRITE_W];
+    int draw_w = sprite_rect->w;
+    if (draw_w > MAX_SPRITE_W) draw_w = MAX_SPRITE_W;
+		int row, col;
+		const int actual_stride = (int)(sizeof(sprite_sheet) / SPRITE_SHEET_HEIGHT);
+											
+    for (row = 0; row < sprite_rect->h; row++) {
+        int src_y = sprite_rect->y + row;
+			
+        int src_row = (SPRITE_SHEET_WIDTH) * src_y;
 
-  uint16_t dst_x = (x < 0) ? 0 : (uint16_t)x;
-  uint16_t skip_x = (x < 0) ? (uint16_t)(-x) : 0;
-  uint16_t draw_w = sprite_rect->w - skip_x;
-  if (dst_x + draw_w > SCREEN_WIDTH) {
-    draw_w = (uint16_t)(SCREEN_WIDTH - dst_x);
-  }
+        for (col = 0; col < draw_w; col++) {
+            uint16_t pixel_val = (uint16_t) (sprite_sheet[src_row + sprite_rect->x + col]);
+						if ((y + row) == GROUND_Y) {
+							pixel_val = FG_COLOR;
+							row_buffer[col] = pixel_val;
+							continue;
+						}
+						else {
+							row_buffer[col] = pixel_val ? BACKGROUND_COLOR : FG_COLOR;
+						}
+        }
 
-  uint8_t erase_mode = (mask == SPRITE_SHEET_CHROMA_KEY);
-	uint16_t row;
-  for (row = 0; row < sprite_rect->h; row++) {
-    int dst_y_i = y + (int)row;
-    if (dst_y_i < 0)
-      continue;
-    if (dst_y_i >= SCREEN_HEIGHT)
-      break;
-
-    uint16_t dst_y = (uint16_t)dst_y_i;
-    uint32_t src_row = (uint32_t)SPRITE_SHEET_ROW_BYTES * (sprite_rect->y + row);
-	
-		uint16_t col;
-    for (col = 0; col < draw_w; col++) {
-      uint16_t src_x = (uint16_t)(sprite_rect->x + skip_x + col);
-      uint8_t byte_val = sprite_sheet[src_row + (src_x >> 3)];
-      /* MSB-first packing: bit 7 is x%8 == 0; swap to (src_x & 7) if LSB-first */
-      uint8_t bit = (byte_val >> (7 - (src_x & 7))) & 1u;
-      uint16_t bg = (dst_y == GROUND_Y) ? Black : BACKGROUND_COLOR;
-
-      if (erase_mode || bit == SPRITE_SHEET_CHROMA_KEY) {
-        row_buffer[col] = bg;
-      } else {
-        row_buffer[col] = (bit != 0u) ? Black : White;
-      }
+        LCD_WriteRow(x, y + row, draw_w, row_buffer);
     }
-
-    LCD_WriteRow(dst_x, dst_y, draw_w, row_buffer);
-  }
 }
 
 void LCD_BlitChar(uint16_t x, uint16_t y, char a) {
