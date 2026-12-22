@@ -3,20 +3,22 @@
 
 #include <stdint.h>
 
+// colors
 #define BACKGROUND_COLOR 0xF444
+#define LINE_COLOR 0x001F
 
 #define DINO_W 31
 #define DINO_H 32
-#define DINO_RUN 0
-#define DINO_IDLE 2
-#define SCALE 1.5
 
-#define CHAR_H 8
-#define CHAR_W 8
-#define MAX_SPRITE_W 30
+#define CHAR_H 9
+#define CHAR_W 9
+#define MAX_SPRITE_W 50
 
-#define SCREEN_WIDTH 260
-#define SCREEN_HEIGHT 300
+#define SCREEN_WIDTH MAX_X
+#define SCREEN_HEIGHT MAX_Y
+
+#define GRAVITY 1.2
+#define GROUND_Y (SCREEN_HEIGHT - 20)
 
 // offsets and w, h of sprite on spritesheet
 typedef struct {
@@ -29,10 +31,12 @@ typedef struct {
 // every drawable entity
 typedef struct {
   SpriteRect rect;
-  uint16_t x_pos;
-  uint16_t y_pos;
-  uint16_t old_x_pos;
-  uint16_t old_y_pos;
+  int        x_pos;
+  int        y_pos;
+  int        old_x_pos;
+  int        old_y_pos;
+  int        x_vel;
+  int        y_vel;
 } Entity;
 
 typedef enum {
@@ -61,7 +65,7 @@ typedef struct {
 } GameState;
 
 typedef struct {
-  Entity entity;
+  Entity   entity;
   uint32_t anim_ctr;
   uint8_t  jumps; // no. of consecutive jumps | max 2
 } TrexState;
@@ -72,7 +76,7 @@ typedef enum {
 } Obstacle_TYPE;
 
 typedef struct {
-  Entity entity;
+  Entity        entity;
   Obstacle_TYPE type;
 } Obstacle;
 
@@ -93,8 +97,13 @@ extern volatile uint32_t key2_pressed;
 extern volatile uint32_t game_time_s;
 extern volatile uint32_t frame_pending;
 
+extern volatile uint32_t all_time_best;
+
 // draw frame
 void draw_frame(const GameState *state, const TrexState *trex,
                 const Obstacle obstacles[], uint32_t obstacles_len);
+
+void trex_movement(TrexState *trex);
+void trex_jump(TrexState *trex);
 
 #endif

@@ -25,6 +25,7 @@
 /* Includes ------------------------------------------------------------------*/
 #include "LPC17xx.h"
 #include "game.h"
+#include <stdint.h>
 
 /* Private define ------------------------------------------------------------*/
 
@@ -96,9 +97,10 @@ void LCD_DrawLine( uint16_t x0, uint16_t y0, uint16_t x1, uint16_t y1 , uint16_t
 void PutChar( uint16_t Xpos, uint16_t Ypos, uint8_t ASCI, uint16_t charColor, uint16_t bkColor );
 void GUI_Text(uint16_t Xpos, uint16_t Ypos, uint8_t *str,uint16_t Color, uint16_t bkColor);
 
-void LCD_BlitSprite(uint16_t x, uint16_t y, const SpriteRect *sprite_rect, uint16_t mask);
+void LCD_BlitSprite(int x, int y, const SpriteRect *sprite_rect, uint16_t mask);
 void LCD_BlitChar(uint16_t x, uint16_t y, char a);
 void LCD_BlitString(uint16_t x, uint16_t y, const char* str);
+void LCD_BlitHorizontalLine(uint16_t start_x, uint16_t end_x, uint16_t y);
 
 #endif 
 

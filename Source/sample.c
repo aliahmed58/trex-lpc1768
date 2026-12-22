@@ -50,7 +50,7 @@ int main(void)
 	// SCB->SCR |= 0x2;											/* set SLEEPONEXIT */
   
   GameState game_state = {
-    .game_time = 10,
+    .game_time = game_time_s,
     .state = READY,
     .curr_joystick = NONE,
     .multiplier = 1,
@@ -63,9 +63,9 @@ int main(void)
     .jumps = 0,
     .entity = {
       .old_x_pos = 0,
-      .old_y_pos = (MAX_Y - 20) * (DINO_H),
+      .old_y_pos = (GROUND_Y - DINO_H),
       .x_pos = 0,
-      .y_pos = (MAX_Y - 20) * (DINO_H),
+      .y_pos = (GROUND_Y - DINO_H),
       .rect = trex_idle,
     }
   };
@@ -91,55 +91,71 @@ int main(void)
       int0_pressed = 0;
     }
   }
-
-  // enable timer 0 for game time countdown
-  enable_timer(LPC_TIM0);
   // systick timer for frames 16ms
   init_systick_timer(16);
-  // enable interrupts on key1 and key2
-  init_key1();
-  init_key2();
   
   while (1) {
     if (!frame_pending) {
       __asm ("wfi");
     } 
     frame_pending = 0;
-    // update game time at every cycle that the handler updates
+
+    draw_frame(&game_state, &trex_state, obstacles, obstacles_len);
     game_state.game_time = game_time_s;
 
-    // drawing stuff
-    draw_frame(&game_state, &trex_state, obstacles, obstacles_len);
-    //draw_obstacles(obstacles, obstacles_len);
+    switch (game_state.state) {
 
-    // check for key presses: key1, key2
-    if (key1_pressed == 1) {
-      // flips game state (PAUSED, PLAYING)
-      game_state.state = !game_state.state;
-      if (game_state.state == PLAYING) {
-        enable_timer(LPC_TIM0);
-      }
-      // ack
-      key1_pressed = 0;
+      case READY:
+        while (int0_pressed == 0) {
+          __asm("wfi");
+        }
+        if (int0_pressed == 1) {
+          game_state.state = PLAYING;
+          enable_timer(LPC_TIM0);
+          int0_pressed = 0;
+          // enable interrupts on key1 and key2
+          init_key1();
+          init_key2();
+        }
+        break;
+
+      case PAUSED:
+        trex_state.entity.rect = trex_idle;
+        if (key1_pressed == 1) {
+          game_state.state = PLAYING; 
+          enable_timer(LPC_TIM0);
+          key1_pressed = 0;
+        }
+        break;
+
+      case PLAYING:
+        if (key1_pressed == 1) {
+          game_state.state = PAUSED;
+          disable_timer(LPC_TIM0);
+          key1_pressed = 0;
+        }
+
+        if (key2_pressed == 1) {
+          trex_jump(&trex_state);
+        }
+
+        // animate trex
+        trex_state.entity.rect = trex_anims[trex_state.anim_ctr & 1];
+        trex_state.anim_ctr ++;
+
+        trex_movement(&trex_state);
+
+        // loss based on time
+        if (game_state.game_time <= 0) {
+          game_state.state = READY;
+          disable_timer(LPC_TIM0);
+        }
+
+        break;
+
+      default:
+        break;
     }
-
-    // if game in PAUSED state, disable timer0, skip after drawing
-    if (game_state.state == PAUSED) {
-      // make trex idle
-      trex_state.entity.rect = trex_idle;
-      disable_timer(LPC_TIM0);
-      continue; 
-    }
-
-    // otherwise animate trex
-    trex_state.entity.rect = trex_anims[trex_state.anim_ctr & 1];
-    trex_state.anim_ctr += 1;
-
-    if (key2_pressed == 1) {
-      key2_pressed = 0;
-    }
-    
-    // player movement updates in 
   }
 
 }
