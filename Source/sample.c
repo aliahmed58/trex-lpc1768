@@ -22,8 +22,8 @@
 
 /* Includes ------------------------------------------------------------------*/
 #include "LPC17xx.h"
-#include "GLCD.h" 
-#include "TouchPanel.h"
+#include "lcd.h"
+#include "touchpanel.h"
 #include "button.h"
 #include "game.h"
 #include "rit/rit.h"
@@ -41,7 +41,7 @@ int main(void)
   SystemInit();  												/* System Initialization (i.e., PLL)  */
 	
   LCD_Initialization();
-
+	LCD_Clear(White);
   TP_Init();
 	// TouchPanel_Calibrate();
 	
@@ -69,7 +69,6 @@ int main(void)
       .rect = trex_idle,
     }
   };
-
   Obstacle obstacles[] = {
     {0, 0, HIGH},
     {0, 0, LOW},
@@ -140,7 +139,7 @@ int main(void)
         }
 
         // animate trex
-        trex_state.entity.rect = trex_anims[trex_state.anim_ctr & 1];
+        trex_state.entity.rect = trex_anims[(trex_state.anim_ctr >> 3) & 1];
         trex_state.anim_ctr ++;
 
         trex_movement(&trex_state);

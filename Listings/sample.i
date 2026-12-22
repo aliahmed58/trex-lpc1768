@@ -1,17 +1,19 @@
 # 1 "Source/sample.c"
 # 1 "<built-in>" 1
 # 1 "<built-in>" 3
-# 404 "<built-in>" 3
+# 393 "<built-in>" 3
 # 1 "<command line>" 1
 # 1 "<built-in>" 2
 # 1 "Source/sample.c" 2
 # 24 "Source/sample.c"
-# 1 "Source\\LPC17xx.h" 1
-# 34 "Source\\LPC17xx.h"
+# 1 "C:/Keil_v5/ARM/PACK/Keil/LPC1700_DFP/2.7.1/Device/Include\\LPC17xx.h" 1
+# 41 "C:/Keil_v5/ARM/PACK/Keil/LPC1700_DFP/2.7.1/Device/Include\\LPC17xx.h"
 typedef enum IRQn
 {
 
+  Reset_IRQn = -15,
   NonMaskableInt_IRQn = -14,
+  HardFault_IRQn = -13,
   MemoryManagement_IRQn = -12,
   BusFault_IRQn = -11,
   UsageFault_IRQn = -10,
@@ -41,7 +43,6 @@ typedef enum IRQn
   RTC_IRQn = 17,
   EINT0_IRQn = 18,
   EINT1_IRQn = 19,
-
   EINT2_IRQn = 20,
   EINT3_IRQn = 21,
   ADC_IRQn = 22,
@@ -58,7 +59,7 @@ typedef enum IRQn
   USBActivity_IRQn = 33,
   CANActivity_IRQn = 34,
 } IRQn_Type;
-# 98 "Source\\LPC17xx.h"
+# 106 "C:/Keil_v5/ARM/PACK/Keil/LPC1700_DFP/2.7.1/Device/Include\\LPC17xx.h"
 # 1 "./Source/CMSIS_core\\core_cm3.h" 1
 # 29 "./Source/CMSIS_core\\core_cm3.h" 3
 
@@ -66,8 +67,8 @@ typedef enum IRQn
 
 
 
-# 1 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdint.h" 1 3
-# 56 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdint.h" 3
+# 1 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdint.h" 1 3
+# 56 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdint.h" 3
 typedef signed char int8_t;
 typedef signed short int int16_t;
 typedef signed int int32_t;
@@ -968,9 +969,9 @@ static __inline int32_t ITM_CheckChar (void)
     return (1);
   }
 }
-# 99 "Source\\LPC17xx.h" 2
-# 1 "C:/Users/shahe/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\system_LPC17xx.h" 1
-# 49 "C:/Users/shahe/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\system_LPC17xx.h"
+# 107 "C:/Keil_v5/ARM/PACK/Keil/LPC1700_DFP/2.7.1/Device/Include\\LPC17xx.h" 2
+# 1 "C:/Keil_v5/ARM/PACK/Keil/LPC1700_DFP/2.7.1/Device/Include\\system_LPC17xx.h" 1
+# 49 "C:/Keil_v5/ARM/PACK/Keil/LPC1700_DFP/2.7.1/Device/Include\\system_LPC17xx.h"
 extern uint32_t SystemCoreClock;
 
 
@@ -987,8 +988,8 @@ extern void SystemInit (void);
 
 
 extern void SystemCoreClockUpdate (void);
-# 100 "Source\\LPC17xx.h" 2
-# 112 "Source\\LPC17xx.h"
+# 108 "C:/Keil_v5/ARM/PACK/Keil/LPC1700_DFP/2.7.1/Device/Include\\LPC17xx.h" 2
+# 120 "C:/Keil_v5/ARM/PACK/Keil/LPC1700_DFP/2.7.1/Device/Include\\LPC17xx.h"
 typedef struct
 {
   volatile uint32_t FLASHCFG;
@@ -1030,6 +1031,7 @@ typedef struct
  } LPC_SC_TypeDef;
 
 
+
 typedef struct
 {
   volatile uint32_t PINSEL0;
@@ -1061,6 +1063,7 @@ typedef struct
   volatile uint32_t PINMODE_OD4;
   volatile uint32_t I2CPADCFG;
 } LPC_PINCON_TypeDef;
+
 
 
 typedef struct
@@ -1101,7 +1104,6 @@ typedef struct
     struct {
       volatile uint8_t FIOPIN0;
       volatile uint8_t FIOPIN1;
-
       volatile uint8_t FIOPIN2;
       volatile uint8_t FIOPIN3;
     };
@@ -1134,13 +1136,13 @@ typedef struct
   };
 } LPC_GPIO_TypeDef;
 
+
 typedef struct
 {
   volatile const uint32_t IntStatus;
   volatile const uint32_t IO0IntStatR;
   volatile const uint32_t IO0IntStatF;
   volatile uint32_t IO0IntClr;
-
   volatile uint32_t IO0IntEnR;
   volatile uint32_t IO0IntEnF;
        uint32_t RESERVED0[3];
@@ -1150,6 +1152,7 @@ typedef struct
   volatile uint32_t IO2IntEnR;
   volatile uint32_t IO2IntEnF;
 } LPC_GPIOINT_TypeDef;
+
 
 
 typedef struct
@@ -1167,7 +1170,6 @@ typedef struct
   volatile uint32_t CCR;
   volatile const uint32_t CR0;
   volatile const uint32_t CR1;
-
        uint32_t RESERVED0[2];
   volatile uint32_t EMR;
        uint32_t RESERVED1[12];
@@ -1204,6 +1206,7 @@ typedef struct
 } LPC_PWM_TypeDef;
 
 
+
 typedef struct
 {
   union {
@@ -1232,42 +1235,9 @@ typedef struct
   volatile uint8_t FDR;
        uint8_t RESERVED5[7];
   volatile uint8_t TER;
-       uint8_t RESERVED6[39];
-  volatile uint32_t FIFOLVL;
-
+       uint8_t RESERVED6[3];
 } LPC_UART_TypeDef;
 
-typedef struct
-{
-  union {
-  volatile const uint8_t RBR;
-  volatile uint8_t THR;
-  volatile uint8_t DLL;
-       uint32_t RESERVED0;
-  };
-  union {
-  volatile uint8_t DLM;
-  volatile uint32_t IER;
-  };
-  union {
-  volatile const uint32_t IIR;
-  volatile uint8_t FCR;
-  };
-  volatile uint8_t LCR;
-       uint8_t RESERVED1[7];
-  volatile const uint8_t LSR;
-       uint8_t RESERVED2[7];
-  volatile uint8_t SCR;
-       uint8_t RESERVED3[3];
-  volatile uint32_t ACR;
-  volatile uint8_t ICR;
-       uint8_t RESERVED4[3];
-  volatile uint8_t FDR;
-       uint8_t RESERVED5[7];
-  volatile uint8_t TER;
-       uint8_t RESERVED6[39];
-  volatile uint32_t FIFOLVL;
-} LPC_UART0_TypeDef;
 
 typedef struct
 {
@@ -1279,38 +1249,37 @@ typedef struct
   };
   union {
   volatile uint8_t DLM;
-  volatile uint32_t IER;
-  };
-  union {
-  volatile const uint32_t IIR;
-  volatile uint8_t FCR;
-  };
-  volatile uint8_t LCR;
        uint8_t RESERVED1[3];
-  volatile uint8_t MCR;
+  volatile uint32_t IER;
+  };
+  union {
+  volatile const uint32_t IIR;
+  volatile uint8_t FCR;
+  };
+  volatile uint8_t LCR;
        uint8_t RESERVED2[3];
-
-  volatile const uint8_t LSR;
+  volatile uint8_t MCR;
        uint8_t RESERVED3[3];
-  volatile const uint8_t MSR;
+  volatile const uint8_t LSR;
        uint8_t RESERVED4[3];
-  volatile uint8_t SCR;
-
+  volatile const uint8_t MSR;
        uint8_t RESERVED5[3];
+  volatile uint8_t SCR;
+       uint8_t RESERVED6[3];
   volatile uint32_t ACR;
-       uint32_t RESERVED6;
-  volatile uint32_t FDR;
        uint32_t RESERVED7;
+  volatile uint32_t FDR;
+       uint32_t RESERVED8;
   volatile uint8_t TER;
-       uint8_t RESERVED8[27];
+       uint8_t RESERVED9[27];
   volatile uint8_t RS485CTRL;
-       uint8_t RESERVED9[3];
-  volatile uint8_t ADRMATCH;
        uint8_t RESERVED10[3];
-  volatile uint8_t RS485DLY;
+  volatile uint8_t ADRMATCH;
        uint8_t RESERVED11[3];
-  volatile uint32_t FIFOLVL;
+  volatile uint8_t RS485DLY;
+       uint8_t RESERVED12[3];
 } LPC_UART1_TypeDef;
+
 
 
 typedef struct
@@ -1324,6 +1293,7 @@ typedef struct
 } LPC_SPI_TypeDef;
 
 
+
 typedef struct
 {
   volatile uint32_t CR0;
@@ -1334,10 +1304,10 @@ typedef struct
   volatile uint32_t IMSC;
   volatile uint32_t RIS;
   volatile uint32_t MIS;
-
   volatile uint32_t ICR;
   volatile uint32_t DMACR;
 } LPC_SSP_TypeDef;
+
 
 
 typedef struct
@@ -1348,7 +1318,6 @@ typedef struct
   volatile uint32_t I2ADR0;
   volatile uint32_t I2SCLH;
   volatile uint32_t I2SCLL;
-
   volatile uint32_t I2CONCLR;
   volatile uint32_t MMCTRL;
   volatile uint32_t I2ADR1;
@@ -1360,6 +1329,7 @@ typedef struct
   volatile uint32_t I2MASK2;
   volatile uint32_t I2MASK3;
 } LPC_I2C_TypeDef;
+
 
 
 typedef struct
@@ -1381,6 +1351,7 @@ typedef struct
 } LPC_I2S_TypeDef;
 
 
+
 typedef struct
 {
   volatile uint32_t RICOMPVAL;
@@ -1389,6 +1360,7 @@ typedef struct
        uint8_t RESERVED0[3];
   volatile uint32_t RICOUNTER;
 } LPC_RIT_TypeDef;
+
 
 
 typedef struct
@@ -1422,13 +1394,11 @@ typedef struct
        uint16_t RESERVED11;
   volatile uint32_t CALIBRATION;
   volatile uint32_t GPREG0;
-
   volatile uint32_t GPREG1;
   volatile uint32_t GPREG2;
   volatile uint32_t GPREG3;
   volatile uint32_t GPREG4;
   volatile uint8_t RTC_AUXEN;
-
        uint8_t RESERVED12[3];
   volatile uint8_t RTC_AUX;
        uint8_t RESERVED13[3];
@@ -1445,11 +1415,11 @@ typedef struct
   volatile uint16_t ALDOY;
        uint16_t RESERVED19;
   volatile uint8_t ALMON;
-
        uint8_t RESERVED20[3];
   volatile uint16_t ALYEAR;
        uint16_t RESERVED21;
 } LPC_RTC_TypeDef;
+
 
 
 typedef struct
@@ -1462,6 +1432,7 @@ typedef struct
   volatile const uint32_t WDTV;
   volatile uint32_t WDCLKSEL;
 } LPC_WDT_TypeDef;
+
 
 
 typedef struct
@@ -1483,12 +1454,15 @@ typedef struct
 } LPC_ADC_TypeDef;
 
 
+
 typedef struct
 {
   volatile uint32_t DACR;
   volatile uint32_t DACCTRL;
   volatile uint16_t DACCNTVAL;
+       uint16_t RESERVED;
 } LPC_DAC_TypeDef;
+
 
 
 typedef struct
@@ -1526,6 +1500,7 @@ typedef struct
 } LPC_MCPWM_TypeDef;
 
 
+
 typedef struct
 {
   volatile uint32_t QEICON;
@@ -1554,6 +1529,7 @@ typedef struct
 } LPC_QEI_TypeDef;
 
 
+
 typedef struct
 {
   volatile uint32_t mask[512];
@@ -1575,12 +1551,14 @@ typedef struct
   volatile uint32_t FCANIC1;
 } LPC_CANAF_TypeDef;
 
+
 typedef struct
 {
   volatile const uint32_t CANTxSR;
   volatile const uint32_t CANRxSR;
   volatile const uint32_t CANMSR;
 } LPC_CANCR_TypeDef;
+
 
 typedef struct
 {
@@ -1600,7 +1578,6 @@ typedef struct
   volatile uint32_t TID1;
   volatile uint32_t TDA1;
   volatile uint32_t TDB1;
-
   volatile uint32_t TFI2;
   volatile uint32_t TID2;
   volatile uint32_t TDA2;
@@ -1610,6 +1587,7 @@ typedef struct
   volatile uint32_t TDA3;
   volatile uint32_t TDB3;
 } LPC_CAN_TypeDef;
+
 
 
 typedef struct
@@ -1630,6 +1608,7 @@ typedef struct
   volatile uint32_t DMACSync;
 } LPC_GPDMA_TypeDef;
 
+
 typedef struct
 {
   volatile uint32_t DMACCSrcAddr;
@@ -1638,6 +1617,7 @@ typedef struct
   volatile uint32_t DMACCControl;
   volatile uint32_t DMACCConfig;
 } LPC_GPDMACH_TypeDef;
+
 
 
 typedef struct
@@ -1678,10 +1658,8 @@ typedef struct
 
   volatile const uint32_t USBDevIntSt;
   volatile uint32_t USBDevIntEn;
-
   volatile uint32_t USBDevIntClr;
   volatile uint32_t USBDevIntSet;
-
 
   volatile uint32_t USBCmdCode;
   volatile const uint32_t USBCmdData;
@@ -1746,6 +1724,7 @@ typedef struct
 } LPC_USB_TypeDef;
 
 
+
 typedef struct
 {
   volatile uint32_t MAC1;
@@ -1804,18 +1783,113 @@ typedef struct
   volatile uint32_t Module_ID;
 } LPC_EMAC_TypeDef;
 # 25 "Source/sample.c" 2
-# 1 "./Source/GLCD\\GLCD.h" 1
-# 90 "./Source/GLCD\\GLCD.h"
+# 1 "./Source/lcd\\lcd.h" 1
+# 27 "./Source/lcd\\lcd.h"
+# 1 "./Source/game\\game.h" 1
+
+
+
+
+
+// colors
+# 23 "./Source/game\\game.h"
+// offsets and w, h of sprite on spritesheet
+typedef struct {
+  uint16_t x;
+  uint16_t y;
+  uint16_t w;
+  uint16_t h;
+} SpriteRect;
+
+// every drawable entity
+typedef struct {
+  SpriteRect rect;
+  int x_pos;
+  int y_pos;
+  int old_x_pos;
+  int old_y_pos;
+  int x_vel;
+  int y_vel;
+} Entity;
+
+typedef enum {
+  PLAYING = 0,
+  PAUSED = 1,
+  READY = 2,
+} STATE;
+
+typedef enum {
+  UP,
+  DOWN,
+  LEFT,
+  RIGHT,
+  NONE,
+} JOYSTICK;
+
+typedef struct {
+  STATE state; // game state
+  uint32_t score; // player score
+  uint32_t best_score;
+  uint32_t game_time; // game time max 10s
+  uint32_t running_speed;
+  uint8_t multiplier; // multiplier, default x1, max x3
+  uint8_t joystick_bonus_active;
+  JOYSTICK curr_joystick;
+} GameState;
+
+typedef struct {
+  Entity entity;
+  uint32_t anim_ctr;
+  uint8_t jumps; // no. of consecutive jumps | max 2
+} TrexState;
+
+typedef enum {
+  LOW,
+  HIGH,
+} Obstacle_TYPE;
+
+typedef struct {
+  Entity entity;
+  Obstacle_TYPE type;
+} Obstacle;
+
+// sprite sheet clippings
+extern const SpriteRect trex_run1;
+extern const SpriteRect trex_run2;
+extern const SpriteRect trex_idle;
+extern const SpriteRect obstacle_high;
+extern const SpriteRect obstacle_low;
+extern const SpriteRect trex_anims[2];
+
+// control variables that handlers will update so we can do our logic
+// disable everything except key1
+extern volatile uint32_t int0_pressed;
+extern volatile uint32_t key1_pressed;
+extern volatile uint32_t key2_pressed;
+// timer will update this value
+extern volatile uint32_t game_time_s;
+extern volatile uint32_t frame_pending;
+
+extern volatile uint32_t all_time_best;
+
+// draw frame
+void draw_frame(const GameState *state, const TrexState *trex,
+                const Obstacle obstacles[], uint32_t obstacles_len);
+
+void trex_movement(TrexState *trex);
+void trex_jump(TrexState *trex);
+# 28 "./Source/lcd\\lcd.h" 2
+# 92 "./Source/lcd\\lcd.h"
 void LCD_Initialization(void);
 void LCD_Clear(uint16_t Color);
-uint16_t LCD_GetPoint(uint16_t Xpos,uint16_t Ypos);
-void LCD_SetPoint(uint16_t Xpos,uint16_t Ypos,uint16_t point);
-void LCD_DrawLine( uint16_t x0, uint16_t y0, uint16_t x1, uint16_t y1 , uint16_t color );
-void PutChar( uint16_t Xpos, uint16_t Ypos, uint8_t ASCI, uint16_t charColor, uint16_t bkColor );
-void GUI_Text(uint16_t Xpos, uint16_t Ypos, uint8_t *str,uint16_t Color, uint16_t bkColor);
+
+void LCD_BlitSprite(int x, int y, const SpriteRect *sprite_rect, uint16_t mask);
+void LCD_BlitChar(uint16_t x, uint16_t y, char a);
+void LCD_BlitString(uint16_t x, uint16_t y, const char* str);
+void LCD_BlitHorizontalLine(uint16_t start_x, uint16_t end_x, uint16_t y);
 # 26 "Source/sample.c" 2
-# 1 "./Source/TouchPanel\\TouchPanel.h" 1
-# 30 "./Source/TouchPanel\\TouchPanel.h"
+# 1 "./Source/touchpanel\\touchpanel.h" 1
+# 30 "./Source/touchpanel\\touchpanel.h"
 typedef struct POINT
 {
    uint16_t x;
@@ -1839,80 +1913,44 @@ extern Coordinate ScreenSample[3];
 extern Coordinate DisplaySample[3];
 extern Matrix matrix ;
 extern Coordinate display ;
-# 76 "./Source/TouchPanel\\TouchPanel.h"
+# 76 "./Source/touchpanel\\touchpanel.h"
 void TP_Init(void);
 Coordinate *Read_Ads7846(void);
 void TouchPanel_Calibrate(void);
 void DrawCross(uint16_t Xpos,uint16_t Ypos);
-void TP_DrawPoint(uint16_t Xpos,uint16_t Ypos);
 uint8_t setCalibrationMatrix( Coordinate * displayPtr,Coordinate * screenPtr,Matrix * matrixPtr);
 uint8_t getDisplayPoint(Coordinate * displayPtr,Coordinate * screenPtr,Matrix * matrixPtr );
 # 27 "Source/sample.c" 2
-# 1 "./Source/game\\game.h" 1
-# 15 "./Source/game\\game.h"
-typedef enum {
-  READY,
-  PLAYING,
-  PAUSED,
-} STATE;
+# 1 "./Source/button\\button.h" 1
 
-typedef enum {
-  UP,
-  DOWN,
-  LEFT,
-  RIGHT,
-  NONE,
-} JOYSTICK;
 
-typedef struct {
-  STATE state; // game state
-  uint32_t score; // player score
-  uint32_t game_time; // game time max 10s
-  uint32_t running_speed;
-  uint8_t multiplier; // multiplier, default x1, max x3
-  uint8_t joystick_bonus_active;
-  JOYSTICK curr_joystick;
-} GameState;
 
-typedef struct {
-  uint16_t x_pos;
-  uint16_t y_pos;
-  uint8_t jumps; // no. of consecutive jumps | max 2
-} TrexState;
+// init buttons and enable irq
+// call this first before init
+void set_modes(void);
+void init_int0(void);
+void init_key1(void);
+void init_key2(void);
 
-typedef enum {
-  LOW,
-  HIGH,
-} Obstacle_TYPE;
-
-typedef struct {
-  uint16_t x_pos;
-  uint16_t y_pos;
-  Obstacle_TYPE type;
-
-} Obstacle;
-
-// control variables that handlers will update so we can do our logic
-// disable everything except key1
-extern volatile uint32_t int0_pressed;
-extern volatile uint32_t key1_pressed;
-extern volatile uint32_t key2_pressed;
-// timer will update this value
-extern volatile uint32_t game_time_s;
-extern volatile uint32_t frame_pending;
-
-// util functions for setting up the main loop
-// clears screen
-void clear_screen(void);
-// draw background, and line
-void draw_background(void);
-// draw status bar
-void draw_status_bar(const GameState *state);
-// draw player
-void draw_player(const TrexState *trex);
-// draw Obstacles, array of them probably 2 at a time
-void draw_obstacles(const Obstacle obstacles[], uint32_t len);
+// handlers
+void EINT0_IRQHandler(void);
+void EINT1_IRQHandler(void);
+void EINT2_IRQHandler(void);
 # 28 "Source/sample.c" 2
+
+# 1 "Source\\rit/rit.h" 1
+
+
+
+
+
+extern void init_rit( uint32_t RITInterval );
+extern void enable_rit( void );
+extern void disable_rit( void );
+extern void reset_rit( void );
+
+extern void RIT_IRQHandler (void);
+# 30 "Source/sample.c" 2
 # 1 "./Source/timer\\systick.h" 1
 
 
@@ -1923,7 +1961,7 @@ void init_systick_timer(uint32_t time_ms);
 void SysTick_Handler(void);
 
 uint32_t get_current_ticks(void);
-# 29 "Source/sample.c" 2
+# 31 "Source/sample.c" 2
 # 1 "./Source/timer\\timer.h" 1
 
 
@@ -1947,7 +1985,7 @@ extern void enable_timer(LPC_TIM_TypeDef *timer);
 
 extern void TIMER0_IRQHandler (void);
 extern void TIMER1_IRQHandler (void);
-# 30 "Source/sample.c" 2
+# 32 "Source/sample.c" 2
 # 1 "./Source/util\\util.h" 1
 
 
@@ -1991,19 +2029,25 @@ extern void TIMER1_IRQHandler (void);
 // tick time in miliseconds using the systick timer
 
 
+
+
 // ************************** helper functions **************************
-# 31 "Source/sample.c" 2
-# 1 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stddef.h" 1 3
-# 38 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stddef.h" 3
+// init all timers needed
+void init_timers(void);
+
+unsigned int lfsr_rand(unsigned int min_val, unsigned int max_val);
+# 33 "Source/sample.c" 2
+# 1 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stddef.h" 1 3
+# 38 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stddef.h" 3
   typedef signed int ptrdiff_t;
-# 53 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stddef.h" 3
+# 53 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stddef.h" 3
     typedef unsigned int size_t;
-# 71 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stddef.h" 3
+# 71 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stddef.h" 3
       typedef unsigned short wchar_t;
-# 32 "Source/sample.c" 2
+# 34 "Source/sample.c" 2
 
 
-extern uint8_t ScaleFlag; // <- ScaleFlag needs to visible in order for the emulator to find the symbol (can be placed also inside system_LPC17xx.h but since it is RO, it needs more work)
+
 
 
 int main(void)
@@ -2011,97 +2055,120 @@ int main(void)
   SystemInit();
 
   LCD_Initialization();
-
+ LCD_Clear(0xFFFF);
   TP_Init();
  // TouchPanel_Calibrate();
-
- LCD_Clear(0xFFFF);
- //LCD_DrawLine(0, 0, 200, 200, 0xFFFF);
- //init_timer(0, 0x1312D0 );
- //init_timer(0, 0x6108 );
- //init_timer(0, 0x4E2 );
- //init_timer(0, 0xC8 );
-
-  // 1s timer to count game time
-  TimerSt timer0 = {
-    .timer = ((LPC_TIM_TypeDef *) ((0x40000000UL) + 0x04000) ),
-    .mr0 = 100,
-    .mr1 = 100,
-    .mcr = 0x3,
-    .pclk = 0,
-  };
-  init_timer(&timer0);
 
  // ((LPC_SC_TypeDef *) ((0x40080000UL) + 0x7C000) )->PCON |= 0x1;
  // ((LPC_SC_TypeDef *) ((0x40080000UL) + 0x7C000) )->PCON &= ~(0x2);
  // ((SCB_Type *) ((0xE000E000UL) + 0x0D00UL) )->SCR |= 0x2;
 
   GameState game_state = {
-    .game_time = 0,
+    .game_time = game_time_s,
     .state = READY,
     .curr_joystick = NONE,
     .multiplier = 1,
     .running_speed = 1,
     .joystick_bonus_active = 0,
-    .score = 0,
+    .score = 99999,
   };
 
   TrexState trex_state = {
-    .x_pos = 0,
-    .y_pos = (320 - 20) - (22 * 1.5),
     .jumps = 0,
+    .entity = {
+      .old_x_pos = 0,
+      .old_y_pos = ((320 - 20) - 32),
+      .x_pos = 0,
+      .y_pos = ((320 - 20) - 32),
+      .rect = trex_idle,
+    }
   };
-
   Obstacle obstacles[] = {
     {0, 0, HIGH},
     {0, 0, LOW},
   };
-
   size_t obstacles_len = sizeof(obstacles) / sizeof(obstacles[0]);
 
- draw_background();
- draw_player(&trex_state);
+  init_rit(0x004C4B40);
+  enable_rit();
+
+  // only enable INT0 after drawing initial frame at ready state to start game logic
+  draw_frame(&game_state, &trex_state, obstacles, obstacles_len);
+  init_int0();
+  init_timers();
+
+  while (game_state.state == READY) {
+    __asm ("wfi");
+    if (int0_pressed == 1) {
+      game_state.state = PLAYING;
+      int0_pressed = 0;
+    }
+  }
+  // systick timer for frames 16ms
+  init_systick_timer(16);
+
   while (1) {
     if (!frame_pending) {
       __asm ("wfi");
     }
     frame_pending = 0;
-    // update game time at every cycle that the handler updates
+
+    draw_frame(&game_state, &trex_state, obstacles, obstacles_len);
     game_state.game_time = game_time_s;
 
-    // drawing stuff
-    draw_background();
-    draw_player(&trex_state);
-    //draw_obstacles(obstacles, obstacles_len);
+    switch (game_state.state) {
 
-    // check for key presses: int0, key1, key2
-    if (int0_pressed == 1) {
-      // ignore if it's paused
-      if (game_state.state != PAUSED) {
-        game_state.state = PLAYING;
-      }
-      // ack
-      int0_pressed = 0;
-    }
-    if (key1_pressed == 1) {
-      if (game_state.state != READY) {
-        if (game_state.state == PLAYING) game_state.state = PAUSED;
-        else if (game_state.state == PAUSED) game_state.state = PLAYING;
-      }
-      // ack
-      key1_pressed = 0;
-    }
+      case READY:
+        while (int0_pressed == 0) {
+          __asm("wfi");
+        }
+        if (int0_pressed == 1) {
+          game_state.state = PLAYING;
+          enable_timer(((LPC_TIM_TypeDef *) ((0x40000000UL) + 0x04000) ));
+          int0_pressed = 0;
+          // enable interrupts on key1 and key2
+          init_key1();
+          init_key2();
+        }
+        break;
 
-    // if game in ready state, skip after drawing
-    if (game_state.state == READY || game_state.state == PAUSED) {
-      continue;
-    }
+      case PAUSED:
+        trex_state.entity.rect = trex_idle;
+        if (key1_pressed == 1) {
+          game_state.state = PLAYING;
+          enable_timer(((LPC_TIM_TypeDef *) ((0x40000000UL) + 0x04000) ));
+          key1_pressed = 0;
+        }
+        break;
 
-    if (key2_pressed == 1) {
-      key2_pressed = 0;
-    }
+      case PLAYING:
+        if (key1_pressed == 1) {
+          game_state.state = PAUSED;
+          disable_timer(((LPC_TIM_TypeDef *) ((0x40000000UL) + 0x04000) ));
+          key1_pressed = 0;
+        }
 
-    // player movement updates in
+        if (key2_pressed == 1) {
+          trex_jump(&trex_state);
+        }
+
+        // animate trex
+        trex_state.entity.rect = trex_anims[(trex_state.anim_ctr >> 3) & 1];
+        trex_state.anim_ctr ++;
+
+        trex_movement(&trex_state);
+
+        // loss based on time
+        if (game_state.game_time <= 0) {
+          game_state.state = READY;
+          disable_timer(((LPC_TIM_TypeDef *) ((0x40000000UL) + 0x04000) ));
+        }
+
+        break;
+
+      default:
+        break;
+    }
   }
 
 }

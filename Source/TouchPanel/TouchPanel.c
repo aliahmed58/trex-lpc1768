@@ -21,7 +21,7 @@
 *********************************************************************************************************/
 
 /* Includes ------------------------------------------------------------------*/
-#include "GLCD.h"
+#include "lcd.h"
 #include "TouchPanel.h"
 
 
@@ -59,7 +59,7 @@ void LPC17xx_SPI_SetSpeed (uint8_t speed)
 
 /*******************************************************************************
 * Function Name  : ADS7843_SPI_Init
-* Description    : ADS7843 SPI 初始化
+* Description    : ADS7843 SPI ???
 * Input          : None
 * Output         : None
 * Return         : None
@@ -97,7 +97,7 @@ static void ADS7843_SPI_Init(void)
 
 /*******************************************************************************
 * Function Name  : TP_Init
-* Description    : ADS7843端口初始化
+* Description    : ADS7843?????
 * Input          : None
 * Output         : None
 * Return         : None
@@ -113,19 +113,19 @@ void TP_Init(void)
 
 /*******************************************************************************
 * Function Name  : DelayUS
-* Description    : 延时1us
-* Input          : - cnt: 延时值
+* Description    : ??1us
+* Input          : - cnt: ???
 * Output         : None
 * Return         : None
 * Attention		 : None
 *******************************************************************************/
-static void DelayUS(uint32_t cnt)
+static void DelayUS(volatile uint32_t cnt)
 {
-  uint32_t i;
+  volatile uint32_t i;
   for(i = 0;i<cnt;i++)
   {
-     uint8_t us = 12; /* 设置值为12，大约延1微秒 */    
-     while (us--)     /* 延1微秒	*/
+     uint8_t us = 12; /* ????12,???1?? */    
+     while (us--)     /* ?1??	*/
      {
        ;   
      }
@@ -135,8 +135,8 @@ static void DelayUS(uint32_t cnt)
 
 /*******************************************************************************
 * Function Name  : WR_CMD
-* Description    : 向 ADS7843写数据
-* Input          : - cmd: 传输的数据
+* Description    : ? ADS7843???
+* Input          : - cmd: ?????
 * Output         : None
 * Return         : None
 * Attention		 : None
@@ -158,10 +158,10 @@ static uint8_t WR_CMD (uint8_t cmd)
 
 /*******************************************************************************
 * Function Name  : RD_AD
-* Description    : 读取ADC值
+* Description    : ??ADC?
 * Input          : None
 * Output         : None
-* Return         : ADS7843返回二字节数据
+* Return         : ADS7843???????
 * Attention		 : None
 *******************************************************************************/
 static int RD_AD(void)  
@@ -181,10 +181,10 @@ static int RD_AD(void)
 
 /*******************************************************************************
 * Function Name  : Read_X
-* Description    : 读取ADS7843通道X+的ADC值 
+* Description    : ??ADS7843??X+?ADC? 
 * Input          : None
 * Output         : None
-* Return         : ADS7843返回通道X+的ADC值
+* Return         : ADS7843????X+?ADC?
 * Attention		 : None
 *******************************************************************************/
 int Read_X(void)  
@@ -201,10 +201,10 @@ int Read_X(void)
 
 /*******************************************************************************
 * Function Name  : Read_Y
-* Description    : 读取ADS7843通道Y+的ADC值
+* Description    : ??ADS7843??Y+?ADC?
 * Input          : None
 * Output         : None
-* Return         : ADS7843返回通道Y+的ADC值
+* Return         : ADS7843????Y+?ADC?
 * Attention		 : None
 *******************************************************************************/
 int Read_Y(void)  
@@ -222,10 +222,10 @@ int Read_Y(void)
 
 /*******************************************************************************
 * Function Name  : TP_GetAdXY
-* Description    : 读取ADS7843 通道X+ 通道Y+的ADC值
+* Description    : ??ADS7843 ??X+ ??Y+?ADC?
 * Input          : None
 * Output         : None
-* Return         : ADS7843返回 通道X+ 通道Y+的ADC值 
+* Return         : ADS7843?? ??X+ ??Y+?ADC? 
 * Attention		 : None
 *******************************************************************************/
 void TP_GetAdXY(int *x,int *y)  
@@ -239,83 +239,11 @@ void TP_GetAdXY(int *x,int *y)
 } 
 
 /*******************************************************************************
-* Function Name  : TP_DrawPoint
-* Description    : 在指定座标画点
-* Input          : - Xpos: Row Coordinate
-*                  - Ypos: Line Coordinate 
-* Output         : None
-* Return         : None
-* Attention		 : None
-*******************************************************************************/
-void TP_DrawPoint(uint16_t Xpos,uint16_t Ypos)
-{
-  LCD_SetPoint(Xpos,Ypos,White);  
-}	
-
-/*******************************************************************************
-* Function Name  : DrawCross
-* Description    : 在指定座标画十字准星
-* Input          : - Xpos: Row Coordinate
-*                  - Ypos: Line Coordinate 
-* Output         : None
-* Return         : None
-* Attention		 : None
-*******************************************************************************/
-void DrawCross(uint16_t Xpos,uint16_t Ypos)
-{
-  LCD_DrawLine(Xpos-15,Ypos,Xpos-2,Ypos,0xffff);
-  LCD_DrawLine(Xpos+2,Ypos,Xpos+15,Ypos,0xffff);
-  LCD_DrawLine(Xpos,Ypos-15,Xpos,Ypos-2,0xffff);
-  LCD_DrawLine(Xpos,Ypos+2,Xpos,Ypos+15,0xffff);
-  
-  LCD_DrawLine(Xpos-15,Ypos+15,Xpos-7,Ypos+15,RGB565CONVERT(184,158,131));
-  LCD_DrawLine(Xpos-15,Ypos+7,Xpos-15,Ypos+15,RGB565CONVERT(184,158,131));
-
-  LCD_DrawLine(Xpos-15,Ypos-15,Xpos-7,Ypos-15,RGB565CONVERT(184,158,131));
-  LCD_DrawLine(Xpos-15,Ypos-7,Xpos-15,Ypos-15,RGB565CONVERT(184,158,131));
-
-  LCD_DrawLine(Xpos+7,Ypos+15,Xpos+15,Ypos+15,RGB565CONVERT(184,158,131));
-  LCD_DrawLine(Xpos+15,Ypos+7,Xpos+15,Ypos+15,RGB565CONVERT(184,158,131));
-
-  LCD_DrawLine(Xpos+7,Ypos-15,Xpos+15,Ypos-15,RGB565CONVERT(184,158,131));
-  LCD_DrawLine(Xpos+15,Ypos-15,Xpos+15,Ypos-7,RGB565CONVERT(184,158,131));	  	
-}
-
-/*******************************************************************************
-* Function Name  : DrawCross
-* Description    : 在指定座标画十字准星
-* Input          : - Xpos: Row Coordinate
-*                  - Ypos: Line Coordinate 
-* Output         : None
-* Return         : None
-* Attention		 : None
-*******************************************************************************/
-void DeleteCross(uint16_t Xpos,uint16_t Ypos)
-{
-  LCD_DrawLine(Xpos-15,Ypos,Xpos-2,Ypos,0x0000);
-  LCD_DrawLine(Xpos+2,Ypos,Xpos+15,Ypos,0x0000);
-  LCD_DrawLine(Xpos,Ypos-15,Xpos,Ypos-2,0x0000);
-  LCD_DrawLine(Xpos,Ypos+2,Xpos,Ypos+15,0x0000);
-  
-  LCD_DrawLine(Xpos-15,Ypos+15,Xpos-7,Ypos+15,RGB565CONVERT(0,0,0));
-  LCD_DrawLine(Xpos-15,Ypos+7,Xpos-15,Ypos+15,RGB565CONVERT(0,0,0));
-
-  LCD_DrawLine(Xpos-15,Ypos-15,Xpos-7,Ypos-15,RGB565CONVERT(0,0,0));
-  LCD_DrawLine(Xpos-15,Ypos-7,Xpos-15,Ypos-15,RGB565CONVERT(0,0,0));
-
-  LCD_DrawLine(Xpos+7,Ypos+15,Xpos+15,Ypos+15,RGB565CONVERT(0,0,0));
-  LCD_DrawLine(Xpos+15,Ypos+7,Xpos+15,Ypos+15,RGB565CONVERT(0,0,0));
-
-  LCD_DrawLine(Xpos+7,Ypos-15,Xpos+15,Ypos-15,RGB565CONVERT(0,0,0));
-  LCD_DrawLine(Xpos+15,Ypos-15,Xpos+15,Ypos-7,RGB565CONVERT(0,0,0));	  	
-}
-
-/*******************************************************************************
 * Function Name  : Read_Ads7846
-* Description    : 得到滤波之后的X Y
+* Description    : ???????X Y
 * Input          : None
 * Output         : None
-* Return         : Coordinate结构体地址
+* Return         : Coordinate?????
 * Attention		 : None
 *******************************************************************************/
 Coordinate *Read_Ads7846(void)
@@ -430,7 +358,7 @@ uint8_t setCalibrationMatrix( Coordinate * displayPtr,
 * Description    : using K A B C D E F 
 * Input          : None
 * Output         : None
-* Return         : 返回1表示成功 0失败
+* Return         : ??1???? 0??
 * Attention		 : None
 *******************************************************************************/
 uint8_t getDisplayPoint(Coordinate * displayPtr,
@@ -466,7 +394,7 @@ uint8_t getDisplayPoint(Coordinate * displayPtr,
 
 /*******************************************************************************
 * Function Name  : TouchPanel_Calibrate
-* Description    : 校准触摸屏
+* Description    : ?????
 * Input          : None
 * Output         : None
 * Return         : None
@@ -480,8 +408,7 @@ void TouchPanel_Calibrate(void)
   Coordinate * Ptr;
 
 	LCD_Clear(Black);
-  GUI_Text(10,10, (unsigned char*) "Touch crosshair to calibrate",0xffff,Black); 
-	
+
   for(i=0;i<3;i++)
   {     
    #ifndef SIMULATOR
@@ -489,16 +416,16 @@ void TouchPanel_Calibrate(void)
 	 #else
 	 DelayUS(1000 * 50);
 	 #endif	
-   DrawCross(DisplaySample[i].x,DisplaySample[i].y);
+   // DrawCross(DisplaySample[i].x,DisplaySample[i].y);
    do
    {
    Ptr = Read_Ads7846();
    }
    while( Ptr == (void*)0 );
    ScreenSample[i].x = Ptr->x; ScreenSample[i].y = Ptr->y;
-	 DeleteCross(DisplaySample[i].x,DisplaySample[i].y);
+	 //DeleteCross(DisplaySample[i].x,DisplaySample[i].y);
   }
-  setCalibrationMatrix( &DisplaySample[0],&ScreenSample[0],&matrix ) ;  /* 送入值得到参数 */	   
+  setCalibrationMatrix( &DisplaySample[0],&ScreenSample[0],&matrix ) ;  /* ??????? */	   
 
 } 
 

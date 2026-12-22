@@ -155,4 +155,3 @@ void RIT_IRQHandler(void) {
 
   return;
 }
-

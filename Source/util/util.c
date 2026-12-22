@@ -35,7 +35,8 @@ static unsigned int lfsr_range(unsigned char *state, unsigned int min_val, unsig
 
     // Collect enough bits for ranges larger than 1 byte
     unsigned int value = 0;
-    for (int i = 0; i < 8; i++) {
+		int i;
+    for (i = 0; i < 8; i++) {
         *state = lfsr_step(*state, &bit);
         value = (value << 1) | (unsigned int)bit;
     }

@@ -10,15 +10,14 @@
       <TargetName>LandTiger_LPC1768 (release)</TargetName>
       <ToolsetNumber>0x4</ToolsetNumber>
       <ToolsetName>ARM-ADS</ToolsetName>
-      <pArmCC>6240000::V6.24::ARMCLANG</pArmCC>
-      <pCCUsed>6240000::V6.24::ARMCLANG</pCCUsed>
+      <pCCUsed>6220000::V6.22::ARMCLANG</pCCUsed>
       <uAC6>1</uAC6>
       <TargetOption>
         <TargetCommonOption>
           <Device>LPC1768</Device>
           <Vendor>NXP</Vendor>
-          <PackID>Keil.LPC1700_DFP.2.7.2</PackID>
-          <PackURL>https://www.keil.com/pack/</PackURL>
+          <PackID>Keil.LPC1700_DFP.2.7.1</PackID>
+          <PackURL>http://www.keil.com/pack/</PackURL>
           <Cpu>IRAM(0x10000000,0x8000) IRAM2(0x2007C000,0x8000) IROM(0x00000000,0x80000) CPUTYPE("Cortex-M3") CLOCK(12000000) ELITTLE</Cpu>
           <FlashUtilSpec></FlashUtilSpec>
           <StartupFile></StartupFile>
@@ -50,7 +49,7 @@
             <InvalidFlash>1</InvalidFlash>
           </TargetStatus>
           <OutputDirectory>.\Objects\</OutputDirectory>
-          <OutputName>sample_GLCD_TP</OutputName>
+          <OutputName>sample_BUTTON_LED</OutputName>
           <CreateExecutable>1</CreateExecutable>
           <CreateLib>0</CreateLib>
           <CreateHexFile>0</CreateHexFile>
@@ -173,7 +172,7 @@
             <AdsLsun>1</AdsLsun>
             <AdsLven>1</AdsLven>
             <AdsLsxf>1</AdsLsxf>
-            <RvctClst>0</RvctClst>
+            <RvctClst>1</RvctClst>
             <GenPPlst>1</GenPPlst>
             <AdsCpuType>"Cortex-M3"</AdsCpuType>
             <RvctDeviceName></RvctDeviceName>
@@ -191,7 +190,7 @@
             <hadIRAM2>1</hadIRAM2>
             <hadIROM2>0</hadIROM2>
             <StupSel>8</StupSel>
-            <useUlib>0</useUlib>
+            <useUlib>1</useUlib>
             <EndSel>0</EndSel>
             <uLtcg>0</uLtcg>
             <nSecure>0</nSecure>
@@ -315,16 +314,16 @@
           </ArmAdsMisc>
           <Cads>
             <interw>1</interw>
-            <Optim>2</Optim>
+            <Optim>3</Optim>
             <oTime>0</oTime>
             <SplitLS>0</SplitLS>
-            <OneElfS>0</OneElfS>
+            <OneElfS>1</OneElfS>
             <Strict>0</Strict>
             <EnumInt>0</EnumInt>
             <PlainCh>0</PlainCh>
             <Ropi>0</Ropi>
             <Rwpi>0</Rwpi>
-            <wLevel>0</wLevel>
+            <wLevel>3</wLevel>
             <uThumb>0</uThumb>
             <uSurpInc>0</uSurpInc>
             <uC99>0</uC99>
@@ -341,7 +340,7 @@
               <MiscControls></MiscControls>
               <Define></Define>
               <Undefine></Undefine>
-              <IncludePath>.\Source;.\Source\CMSIS_core;.\Source\GLCD;.\Source\timer;.\Source\button_EXINT;.\Source\TouchPanel;.\Source\game;.\Source\util;.\Source\joystick;.\Source\rit</IncludePath>
+              <IncludePath>.\Source;.\Source\button;.\Source\led;.\Source\CMSIS_core;.\Source\util;.\Source\game;.\Source\rit;.\Source\lcd;.\Source\touchpanel;.\Source\timer;.\Source\joystick</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -359,7 +358,7 @@
               <MiscControls></MiscControls>
               <Define></Define>
               <Undefine></Undefine>
-              <IncludePath>.\Source;.\Source\CMSIS_core;.\Source\GLCD;.\Source\timer;.\Source\button_EXINT;.\Source\TouchPanel</IncludePath>
+              <IncludePath>.\Source;.\Source\led;.\Source\button;.\Source\CMSIS_core;.\Source\util;.\Source\timer;.\Source\game;.\Source\rit</IncludePath>
             </VariousControls>
           </Aads>
           <LDads>
@@ -375,7 +374,7 @@
             <ScatterFile>sample.sct</ScatterFile>
             <IncludeLibs></IncludeLibs>
             <IncludeLibsPath></IncludeLibsPath>
-            <Misc></Misc>
+            <Misc>--info=sizes,totals</Misc>
             <LinkerInputFile></LinkerInputFile>
             <DisabledWarnings></DisabledWarnings>
           </LDads>
@@ -413,174 +412,17 @@
           </Files>
         </Group>
         <Group>
-          <GroupName>timer</GroupName>
+          <GroupName>button</GroupName>
           <Files>
             <File>
-              <FileName>IRQ_timer.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\timer\IRQ_timer.c</FilePath>
-            </File>
-            <File>
-              <FileName>lib_timer.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\timer\lib_timer.c</FilePath>
-            </File>
-            <File>
-              <FileName>timer.h</FileName>
+              <FileName>button.h</FileName>
               <FileType>5</FileType>
-              <FilePath>.\Source\timer\timer.h</FilePath>
+              <FilePath>.\Source\button\button.h</FilePath>
             </File>
             <File>
-              <FileName>systick.c</FileName>
+              <FileName>button.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\Source\timer\systick.c</FilePath>
-            </File>
-            <File>
-              <FileName>systick.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\Source\timer\systick.h</FilePath>
-            </File>
-          </Files>
-        </Group>
-        <Group>
-          <GroupName>GLCD</GroupName>
-          <Files>
-            <File>
-              <FileName>AsciiLib.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\GLCD\AsciiLib.c</FilePath>
-            </File>
-            <File>
-              <FileName>AsciiLib.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\Source\GLCD\AsciiLib.h</FilePath>
-            </File>
-            <File>
-              <FileName>GLCD.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\GLCD\GLCD.c</FilePath>
-              <FileOption>
-                <CommonProperty>
-                  <UseCPPCompiler>2</UseCPPCompiler>
-                  <RVCTCodeConst>0</RVCTCodeConst>
-                  <RVCTZI>0</RVCTZI>
-                  <RVCTOtherData>0</RVCTOtherData>
-                  <ModuleSelection>0</ModuleSelection>
-                  <IncludeInBuild>2</IncludeInBuild>
-                  <AlwaysBuild>2</AlwaysBuild>
-                  <GenerateAssemblyFile>2</GenerateAssemblyFile>
-                  <AssembleAssemblyFile>2</AssembleAssemblyFile>
-                  <PublicsOnly>2</PublicsOnly>
-                  <StopOnExitCode>11</StopOnExitCode>
-                  <CustomArgument></CustomArgument>
-                  <IncludeLibraryModules></IncludeLibraryModules>
-                  <ComprImg>1</ComprImg>
-                </CommonProperty>
-                <FileArmAds>
-                  <Cads>
-                    <interw>2</interw>
-                    <Optim>1</Optim>
-                    <oTime>2</oTime>
-                    <SplitLS>2</SplitLS>
-                    <OneElfS>2</OneElfS>
-                    <Strict>2</Strict>
-                    <EnumInt>2</EnumInt>
-                    <PlainCh>2</PlainCh>
-                    <Ropi>2</Ropi>
-                    <Rwpi>2</Rwpi>
-                    <wLevel>0</wLevel>
-                    <uThumb>2</uThumb>
-                    <uSurpInc>2</uSurpInc>
-                    <uC99>2</uC99>
-                    <uGnu>2</uGnu>
-                    <useXO>2</useXO>
-                    <v6Lang>0</v6Lang>
-                    <v6LangP>0</v6LangP>
-                    <vShortEn>2</vShortEn>
-                    <vShortWch>2</vShortWch>
-                    <v6Lto>2</v6Lto>
-                    <v6WtE>2</v6WtE>
-                    <v6Rtti>2</v6Rtti>
-                    <VariousControls>
-                      <MiscControls></MiscControls>
-                      <Define></Define>
-                      <Undefine></Undefine>
-                      <IncludePath></IncludePath>
-                    </VariousControls>
-                  </Cads>
-                </FileArmAds>
-              </FileOption>
-            </File>
-            <File>
-              <FileName>GLCD.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\Source\GLCD\GLCD.h</FilePath>
-            </File>
-          </Files>
-        </Group>
-        <Group>
-          <GroupName>TP</GroupName>
-          <Files>
-            <File>
-              <FileName>TouchPanel.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\TouchPanel\TouchPanel.c</FilePath>
-              <FileOption>
-                <CommonProperty>
-                  <UseCPPCompiler>2</UseCPPCompiler>
-                  <RVCTCodeConst>0</RVCTCodeConst>
-                  <RVCTZI>0</RVCTZI>
-                  <RVCTOtherData>0</RVCTOtherData>
-                  <ModuleSelection>0</ModuleSelection>
-                  <IncludeInBuild>2</IncludeInBuild>
-                  <AlwaysBuild>2</AlwaysBuild>
-                  <GenerateAssemblyFile>2</GenerateAssemblyFile>
-                  <AssembleAssemblyFile>2</AssembleAssemblyFile>
-                  <PublicsOnly>2</PublicsOnly>
-                  <StopOnExitCode>11</StopOnExitCode>
-                  <CustomArgument></CustomArgument>
-                  <IncludeLibraryModules></IncludeLibraryModules>
-                  <ComprImg>1</ComprImg>
-                </CommonProperty>
-                <FileArmAds>
-                  <Cads>
-                    <interw>2</interw>
-                    <Optim>1</Optim>
-                    <oTime>2</oTime>
-                    <SplitLS>2</SplitLS>
-                    <OneElfS>2</OneElfS>
-                    <Strict>2</Strict>
-                    <EnumInt>2</EnumInt>
-                    <PlainCh>2</PlainCh>
-                    <Ropi>2</Ropi>
-                    <Rwpi>2</Rwpi>
-                    <wLevel>0</wLevel>
-                    <uThumb>2</uThumb>
-                    <uSurpInc>2</uSurpInc>
-                    <uC99>2</uC99>
-                    <uGnu>2</uGnu>
-                    <useXO>2</useXO>
-                    <v6Lang>0</v6Lang>
-                    <v6LangP>0</v6LangP>
-                    <vShortEn>2</vShortEn>
-                    <vShortWch>2</vShortWch>
-                    <v6Lto>2</v6Lto>
-                    <v6WtE>2</v6WtE>
-                    <v6Rtti>2</v6Rtti>
-                    <VariousControls>
-                      <MiscControls></MiscControls>
-                      <Define></Define>
-                      <Undefine></Undefine>
-                      <IncludePath></IncludePath>
-                    </VariousControls>
-                  </Cads>
-                </FileArmAds>
-              </FileOption>
-            </File>
-            <File>
-              <FileName>TouchPanel.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\Source\TouchPanel\TouchPanel.h</FilePath>
+              <FilePath>.\Source\button\button.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -615,6 +457,56 @@
           </Files>
         </Group>
         <Group>
+          <GroupName>util</GroupName>
+          <Files>
+            <File>
+              <FileName>util.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\util\util.h</FilePath>
+            </File>
+            <File>
+              <FileName>util.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\util\util.c</FilePath>
+            </File>
+            <File>
+              <FileName>sprite.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\util\sprite.h</FilePath>
+            </File>
+            <File>
+              <FileName>sprite.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\util\sprite.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>timer</GroupName>
+          <Files>
+            <File>
+              <FileName>timer.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\timer\timer.h</FilePath>
+            </File>
+            <File>
+              <FileName>timer.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\timer\timer.c</FilePath>
+            </File>
+            <File>
+              <FileName>systick.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\timer\systick.c</FilePath>
+            </File>
+            <File>
+              <FileName>systick.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\timer\systick.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
           <GroupName>game</GroupName>
           <Files>
             <File>
@@ -626,41 +518,6 @@
               <FileName>game.h</FileName>
               <FileType>5</FileType>
               <FilePath>.\Source\game\game.h</FilePath>
-            </File>
-          </Files>
-        </Group>
-        <Group>
-          <GroupName>rit</GroupName>
-          <Files>
-            <File>
-              <FileName>rit.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\rit\rit.c</FilePath>
-            </File>
-            <File>
-              <FileName>rit.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\Source\rit\rit.h</FilePath>
-            </File>
-          </Files>
-        </Group>
-        <Group>
-          <GroupName>util</GroupName>
-          <Files>
-            <File>
-              <FileName>util.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\util\util.c</FilePath>
-            </File>
-            <File>
-              <FileName>util.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\Source\util\util.h</FilePath>
-            </File>
-            <File>
-              <FileName>sprite.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\Source\util\sprite.h</FilePath>
             </File>
           </Files>
         </Group>
@@ -680,40 +537,64 @@
           </Files>
         </Group>
         <Group>
-          <GroupName>button_EXINT</GroupName>
+          <GroupName>rit</GroupName>
           <Files>
             <File>
-              <FileName>button.h</FileName>
+              <FileName>rit.h</FileName>
               <FileType>5</FileType>
-              <FilePath>.\Source\button_EXINT\button.h</FilePath>
+              <FilePath>.\Source\rit\rit.h</FilePath>
             </File>
             <File>
-              <FileName>IRQ_button.c</FileName>
+              <FileName>rit.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\Source\button_EXINT\IRQ_button.c</FilePath>
+              <FilePath>.\Source\rit\rit.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>touchpanel</GroupName>
+          <Files>
+            <File>
+              <FileName>touchpanel.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\touchpanel\touchpanel.c</FilePath>
             </File>
             <File>
-              <FileName>lib_button.c</FileName>
+              <FileName>touchpanel.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\touchpanel\touchpanel.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>lcd</GroupName>
+          <Files>
+            <File>
+              <FileName>lcd.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\Source\button_EXINT\lib_button.c</FilePath>
+              <FilePath>.\Source\lcd\lcd.c</FilePath>
+            </File>
+            <File>
+              <FileName>lcd.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\lcd\lcd.h</FilePath>
             </File>
           </Files>
         </Group>
       </Groups>
     </Target>
     <Target>
-      <TargetName>SW_DEBUG</TargetName>
+      <TargetName>SW_Debug</TargetName>
       <ToolsetNumber>0x4</ToolsetNumber>
       <ToolsetName>ARM-ADS</ToolsetName>
-      <pArmCC>6240000::V6.24::ARMCLANG</pArmCC>
-      <pCCUsed>6240000::V6.24::ARMCLANG</pCCUsed>
+      <pCCUsed>6220000::V6.22::ARMCLANG</pCCUsed>
       <uAC6>1</uAC6>
       <TargetOption>
         <TargetCommonOption>
           <Device>LPC1768</Device>
           <Vendor>NXP</Vendor>
-          <PackID>Keil.LPC1700_DFP.2.7.2</PackID>
-          <PackURL>https://www.keil.com/pack/</PackURL>
+          <PackID>Keil.LPC1700_DFP.2.7.1</PackID>
+          <PackURL>http://www.keil.com/pack/</PackURL>
           <Cpu>IRAM(0x10000000,0x8000) IRAM2(0x2007C000,0x8000) IROM(0x00000000,0x80000) CPUTYPE("Cortex-M3") CLOCK(12000000) ELITTLE</Cpu>
           <FlashUtilSpec></FlashUtilSpec>
           <StartupFile></StartupFile>
@@ -745,7 +626,7 @@
             <InvalidFlash>1</InvalidFlash>
           </TargetStatus>
           <OutputDirectory>.\Objects\</OutputDirectory>
-          <OutputName>sample_GLCD_TP</OutputName>
+          <OutputName>sample_BUTTON_LED</OutputName>
           <CreateExecutable>1</CreateExecutable>
           <CreateLib>0</CreateLib>
           <CreateHexFile>0</CreateHexFile>
@@ -868,7 +749,7 @@
             <AdsLsun>1</AdsLsun>
             <AdsLven>1</AdsLven>
             <AdsLsxf>1</AdsLsxf>
-            <RvctClst>0</RvctClst>
+            <RvctClst>1</RvctClst>
             <GenPPlst>1</GenPPlst>
             <AdsCpuType>"Cortex-M3"</AdsCpuType>
             <RvctDeviceName></RvctDeviceName>
@@ -1010,7 +891,7 @@
           </ArmAdsMisc>
           <Cads>
             <interw>1</interw>
-            <Optim>2</Optim>
+            <Optim>3</Optim>
             <oTime>0</oTime>
             <SplitLS>0</SplitLS>
             <OneElfS>0</OneElfS>
@@ -1019,7 +900,7 @@
             <PlainCh>0</PlainCh>
             <Ropi>0</Ropi>
             <Rwpi>0</Rwpi>
-            <wLevel>0</wLevel>
+            <wLevel>3</wLevel>
             <uThumb>0</uThumb>
             <uSurpInc>0</uSurpInc>
             <uC99>0</uC99>
@@ -1036,7 +917,7 @@
               <MiscControls></MiscControls>
               <Define>SIMULATOR</Define>
               <Undefine></Undefine>
-              <IncludePath>.\Source;.\Source\CMSIS_core;.\Source\GLCD;.\Source\timer;.\Source\button_EXINT;.\Source\TouchPanel;.\Source\util;.\Source\game;.\Source\rit;.\Source\joystick</IncludePath>
+              <IncludePath>.\Source;.\Source\button;.\Source\led;.\Source\CMSIS_core;.\Source\util;.\Source\game;.\Source\rit;.\Source\timer;.\Source\touchpanel;.\Source\lcd;.\Source\joystick</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -1054,7 +935,7 @@
               <MiscControls></MiscControls>
               <Define></Define>
               <Undefine></Undefine>
-              <IncludePath>.\Source;.\Source\CMSIS_core;.\Source\GLCD;.\Source\timer;.\Source\button_EXINT;.\Source\TouchPanel</IncludePath>
+              <IncludePath>.\Source;.\Source\led;.\Source\button_EXINT;.\Source\CMSIS_core</IncludePath>
             </VariousControls>
           </Aads>
           <LDads>
@@ -1108,123 +989,17 @@
           </Files>
         </Group>
         <Group>
-          <GroupName>timer</GroupName>
+          <GroupName>button</GroupName>
           <Files>
             <File>
-              <FileName>IRQ_timer.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\timer\IRQ_timer.c</FilePath>
-            </File>
-            <File>
-              <FileName>lib_timer.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\timer\lib_timer.c</FilePath>
-            </File>
-            <File>
-              <FileName>timer.h</FileName>
+              <FileName>button.h</FileName>
               <FileType>5</FileType>
-              <FilePath>.\Source\timer\timer.h</FilePath>
+              <FilePath>.\Source\button\button.h</FilePath>
             </File>
             <File>
-              <FileName>systick.c</FileName>
+              <FileName>button.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\Source\timer\systick.c</FilePath>
-            </File>
-            <File>
-              <FileName>systick.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\Source\timer\systick.h</FilePath>
-            </File>
-          </Files>
-        </Group>
-        <Group>
-          <GroupName>GLCD</GroupName>
-          <Files>
-            <File>
-              <FileName>AsciiLib.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\GLCD\AsciiLib.c</FilePath>
-            </File>
-            <File>
-              <FileName>AsciiLib.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\Source\GLCD\AsciiLib.h</FilePath>
-            </File>
-            <File>
-              <FileName>GLCD.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\GLCD\GLCD.c</FilePath>
-            </File>
-            <File>
-              <FileName>GLCD.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\Source\GLCD\GLCD.h</FilePath>
-            </File>
-          </Files>
-        </Group>
-        <Group>
-          <GroupName>TP</GroupName>
-          <Files>
-            <File>
-              <FileName>TouchPanel.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\TouchPanel\TouchPanel.c</FilePath>
-              <FileOption>
-                <CommonProperty>
-                  <UseCPPCompiler>2</UseCPPCompiler>
-                  <RVCTCodeConst>0</RVCTCodeConst>
-                  <RVCTZI>0</RVCTZI>
-                  <RVCTOtherData>0</RVCTOtherData>
-                  <ModuleSelection>0</ModuleSelection>
-                  <IncludeInBuild>2</IncludeInBuild>
-                  <AlwaysBuild>2</AlwaysBuild>
-                  <GenerateAssemblyFile>2</GenerateAssemblyFile>
-                  <AssembleAssemblyFile>2</AssembleAssemblyFile>
-                  <PublicsOnly>2</PublicsOnly>
-                  <StopOnExitCode>11</StopOnExitCode>
-                  <CustomArgument></CustomArgument>
-                  <IncludeLibraryModules></IncludeLibraryModules>
-                  <ComprImg>1</ComprImg>
-                </CommonProperty>
-                <FileArmAds>
-                  <Cads>
-                    <interw>2</interw>
-                    <Optim>1</Optim>
-                    <oTime>2</oTime>
-                    <SplitLS>2</SplitLS>
-                    <OneElfS>2</OneElfS>
-                    <Strict>2</Strict>
-                    <EnumInt>2</EnumInt>
-                    <PlainCh>2</PlainCh>
-                    <Ropi>2</Ropi>
-                    <Rwpi>2</Rwpi>
-                    <wLevel>0</wLevel>
-                    <uThumb>2</uThumb>
-                    <uSurpInc>2</uSurpInc>
-                    <uC99>2</uC99>
-                    <uGnu>2</uGnu>
-                    <useXO>2</useXO>
-                    <v6Lang>0</v6Lang>
-                    <v6LangP>0</v6LangP>
-                    <vShortEn>2</vShortEn>
-                    <vShortWch>2</vShortWch>
-                    <v6Lto>2</v6Lto>
-                    <v6WtE>2</v6WtE>
-                    <v6Rtti>2</v6Rtti>
-                    <VariousControls>
-                      <MiscControls></MiscControls>
-                      <Define></Define>
-                      <Undefine></Undefine>
-                      <IncludePath></IncludePath>
-                    </VariousControls>
-                  </Cads>
-                </FileArmAds>
-              </FileOption>
-            </File>
-            <File>
-              <FileName>TouchPanel.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\Source\TouchPanel\TouchPanel.h</FilePath>
+              <FilePath>.\Source\button\button.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -1259,6 +1034,56 @@
           </Files>
         </Group>
         <Group>
+          <GroupName>util</GroupName>
+          <Files>
+            <File>
+              <FileName>util.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\util\util.h</FilePath>
+            </File>
+            <File>
+              <FileName>util.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\util\util.c</FilePath>
+            </File>
+            <File>
+              <FileName>sprite.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\util\sprite.h</FilePath>
+            </File>
+            <File>
+              <FileName>sprite.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\util\sprite.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>timer</GroupName>
+          <Files>
+            <File>
+              <FileName>timer.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\timer\timer.h</FilePath>
+            </File>
+            <File>
+              <FileName>timer.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\timer\timer.c</FilePath>
+            </File>
+            <File>
+              <FileName>systick.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\timer\systick.c</FilePath>
+            </File>
+            <File>
+              <FileName>systick.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\timer\systick.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
           <GroupName>game</GroupName>
           <Files>
             <File>
@@ -1270,41 +1095,6 @@
               <FileName>game.h</FileName>
               <FileType>5</FileType>
               <FilePath>.\Source\game\game.h</FilePath>
-            </File>
-          </Files>
-        </Group>
-        <Group>
-          <GroupName>rit</GroupName>
-          <Files>
-            <File>
-              <FileName>rit.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\rit\rit.c</FilePath>
-            </File>
-            <File>
-              <FileName>rit.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\Source\rit\rit.h</FilePath>
-            </File>
-          </Files>
-        </Group>
-        <Group>
-          <GroupName>util</GroupName>
-          <Files>
-            <File>
-              <FileName>util.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\util\util.c</FilePath>
-            </File>
-            <File>
-              <FileName>util.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\Source\util\util.h</FilePath>
-            </File>
-            <File>
-              <FileName>sprite.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\Source\util\sprite.h</FilePath>
             </File>
           </Files>
         </Group>
@@ -1324,22 +1114,47 @@
           </Files>
         </Group>
         <Group>
-          <GroupName>button_EXINT</GroupName>
+          <GroupName>rit</GroupName>
           <Files>
             <File>
-              <FileName>button.h</FileName>
+              <FileName>rit.h</FileName>
               <FileType>5</FileType>
-              <FilePath>.\Source\button_EXINT\button.h</FilePath>
+              <FilePath>.\Source\rit\rit.h</FilePath>
             </File>
             <File>
-              <FileName>IRQ_button.c</FileName>
+              <FileName>rit.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\Source\button_EXINT\IRQ_button.c</FilePath>
+              <FilePath>.\Source\rit\rit.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>touchpanel</GroupName>
+          <Files>
+            <File>
+              <FileName>touchpanel.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\touchpanel\touchpanel.c</FilePath>
             </File>
             <File>
-              <FileName>lib_button.c</FileName>
+              <FileName>touchpanel.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\touchpanel\touchpanel.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>lcd</GroupName>
+          <Files>
+            <File>
+              <FileName>lcd.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\Source\button_EXINT\lib_button.c</FilePath>
+              <FilePath>.\Source\lcd\lcd.c</FilePath>
+            </File>
+            <File>
+              <FileName>lcd.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\lcd\lcd.h</FilePath>
             </File>
           </Files>
         </Group>

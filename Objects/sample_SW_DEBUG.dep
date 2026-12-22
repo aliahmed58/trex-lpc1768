@@ -1,86 +1,0 @@
-Dependencies for Project 'sample', Target 'SW_DEBUG': (DO NOT MODIFY !)
-CompilerVersion: 6240000::V6.24::ARMCLANG
-F (.\Source\startup_LPC17xx.s)(0x6B282CD1)(--cpu Cortex-M3 -g --diag_suppress=A1950W -I .\Source -I .\Source\CMSIS_core -I .\Source\GLCD -I .\Source\timer -I .\Source\button_EXINT -I .\Source\TouchPanel-IC:\Users\shahe\AppData\Local\Arm\Packs\Keil\LPC1700_DFP\2.7.2\Device\Include--pd "__UVISION_VERSION SETA 543"--pd "LPC175x_6x SETA 1"--list .\listings\startup_lpc17xx.lst--xref -o .\objects\startup_lpc17xx.o--depend .\objects\startup_lpc17xx.d)
-F (.\Source\sample.c)(0x6B2839F1)(-xc -std=c90 --target=arm-arm-none-eabi -mcpu=cortex-m3 -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-gdwarf-4 -O1 -fno-function-sections -I ./Source -I ./Source/CMSIS_core -I ./Source/GLCD -I ./Source/timer -I ./Source/button_EXINT -I ./Source/TouchPanel -I ./Source/util -I ./Source/game -I ./Source/rit -I ./Source/joystick-IC:/Users/shahe/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include-D__UVISION_VERSION="543" -DLPC175x_6x -DSIMULATOR-o ./objects/sample.o -MMD)
-I (Source\LPC17xx.h)(0x6B282CD1)
-I (Source\CMSIS_core\core_cm3.h)(0x6B282CD1)
-I (C:\Users\shahe\AppData\Local\Arm\Packs\Keil\LPC1700_DFP\2.7.2\Device\Include\system_LPC17xx.h)(0x6AF4D99E)
-I (Source\GLCD\GLCD.h)(0x6B282CD1)
-I (Source\TouchPanel\TouchPanel.h)(0x6B282CD1)
-I (Source\game\game.h)(0x6B283A0D)
-I (Source\timer\systick.h)(0x6B2831F3)
-I (Source\timer\timer.h)(0x6B282CD1)
-I (Source\util\util.h)(0x6B282CD1)
-F (.\Source\system_LPC17xx.c)(0x6B282CD1)(-xc -std=c90 --target=arm-arm-none-eabi -mcpu=cortex-m3 -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-gdwarf-4 -O1 -fno-function-sections -I ./Source -I ./Source/CMSIS_core -I ./Source/GLCD -I ./Source/timer -I ./Source/button_EXINT -I ./Source/TouchPanel -I ./Source/util -I ./Source/game -I ./Source/rit -I ./Source/joystick-IC:/Users/shahe/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include-D__UVISION_VERSION="543" -DLPC175x_6x -DSIMULATOR-o ./objects/system_lpc17xx.o -MMD)
-I (Source\LPC17xx.h)(0x6B282CD1)
-I (Source\CMSIS_core\core_cm3.h)(0x6B282CD1)
-I (C:\Users\shahe\AppData\Local\Arm\Packs\Keil\LPC1700_DFP\2.7.2\Device\Include\system_LPC17xx.h)(0x6AF4D99E)
-F (.\Source\timer\IRQ_timer.c)(0x6B282CD1)(-xc -std=c90 --target=arm-arm-none-eabi -mcpu=cortex-m3 -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-gdwarf-4 -O1 -fno-function-sections -I ./Source -I ./Source/CMSIS_core -I ./Source/GLCD -I ./Source/timer -I ./Source/button_EXINT -I ./Source/TouchPanel -I ./Source/util -I ./Source/game -I ./Source/rit -I ./Source/joystick-IC:/Users/shahe/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include-D__UVISION_VERSION="543" -DLPC175x_6x -DSIMULATOR-o ./objects/irq_timer.o -MMD)
-I (Source\LPC17xx.h)(0x6B282CD1)
-I (Source\CMSIS_core\core_cm3.h)(0x6B282CD1)
-I (C:\Users\shahe\AppData\Local\Arm\Packs\Keil\LPC1700_DFP\2.7.2\Device\Include\system_LPC17xx.h)(0x6AF4D99E)
-I (Source\timer\timer.h)(0x6B282CD1)
-I (Source\game\game.h)(0x6B283A0D)
-F (.\Source\timer\lib_timer.c)(0x6B282CD1)(-xc -std=c90 --target=arm-arm-none-eabi -mcpu=cortex-m3 -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-gdwarf-4 -O1 -fno-function-sections -I ./Source -I ./Source/CMSIS_core -I ./Source/GLCD -I ./Source/timer -I ./Source/button_EXINT -I ./Source/TouchPanel -I ./Source/util -I ./Source/game -I ./Source/rit -I ./Source/joystick-IC:/Users/shahe/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include-D__UVISION_VERSION="543" -DLPC175x_6x -DSIMULATOR-o ./objects/lib_timer.o -MMD)
-I (Source\timer\timer.h)(0x6B282CD1)
-I (Source\LPC17xx.h)(0x6B282CD1)
-I (Source\CMSIS_core\core_cm3.h)(0x6B282CD1)
-I (C:\Users\shahe\AppData\Local\Arm\Packs\Keil\LPC1700_DFP\2.7.2\Device\Include\system_LPC17xx.h)(0x6AF4D99E)
-I (Source\util\util.h)(0x6B282CD1)
-F (.\Source\timer\timer.h)(0x6B282CD1)()
-F (.\Source\timer\systick.c)(0x6B2832FC)(-xc -std=c90 --target=arm-arm-none-eabi -mcpu=cortex-m3 -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-gdwarf-4 -O1 -fno-function-sections -I ./Source -I ./Source/CMSIS_core -I ./Source/GLCD -I ./Source/timer -I ./Source/button_EXINT -I ./Source/TouchPanel -I ./Source/util -I ./Source/game -I ./Source/rit -I ./Source/joystick-IC:/Users/shahe/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include-D__UVISION_VERSION="543" -DLPC175x_6x -DSIMULATOR-o ./objects/systick.o -MMD)
-I (Source\timer\systick.h)(0x6B2831F3)
-I (Source\LPC17xx.h)(0x6B282CD1)
-I (Source\CMSIS_core\core_cm3.h)(0x6B282CD1)
-I (C:\Users\shahe\AppData\Local\Arm\Packs\Keil\LPC1700_DFP\2.7.2\Device\Include\system_LPC17xx.h)(0x6AF4D99E)
-I (Source\game\game.h)(0x6B283A0D)
-F (.\Source\timer\systick.h)(0x6B2831F3)()
-F (.\Source\GLCD\AsciiLib.c)(0x6B282CD1)(-xc -std=c90 --target=arm-arm-none-eabi -mcpu=cortex-m3 -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-gdwarf-4 -O1 -fno-function-sections -I ./Source -I ./Source/CMSIS_core -I ./Source/GLCD -I ./Source/timer -I ./Source/button_EXINT -I ./Source/TouchPanel -I ./Source/util -I ./Source/game -I ./Source/rit -I ./Source/joystick-IC:/Users/shahe/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include-D__UVISION_VERSION="543" -DLPC175x_6x -DSIMULATOR-o ./objects/asciilib.o -MMD)
-I (Source\GLCD\AsciiLib.h)(0x6B282CD1)
-F (.\Source\GLCD\AsciiLib.h)(0x6B282CD1)()
-F (.\Source\GLCD\GLCD.c)(0x6B282CD1)(-xc -std=c90 --target=arm-arm-none-eabi -mcpu=cortex-m3 -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-gdwarf-4 -O1 -fno-function-sections -I ./Source -I ./Source/CMSIS_core -I ./Source/GLCD -I ./Source/timer -I ./Source/button_EXINT -I ./Source/TouchPanel -I ./Source/util -I ./Source/game -I ./Source/rit -I ./Source/joystick-IC:/Users/shahe/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include-D__UVISION_VERSION="543" -DLPC175x_6x -DSIMULATOR-o ./objects/glcd.o -MMD)
-I (Source\GLCD\GLCD.h)(0x6B282CD1)
-I (Source\LPC17xx.h)(0x6B282CD1)
-I (Source\CMSIS_core\core_cm3.h)(0x6B282CD1)
-I (C:\Users\shahe\AppData\Local\Arm\Packs\Keil\LPC1700_DFP\2.7.2\Device\Include\system_LPC17xx.h)(0x6AF4D99E)
-I (Source\GLCD\AsciiLib.h)(0x6B282CD1)
-F (.\Source\GLCD\GLCD.h)(0x6B282CD1)()
-F (.\Source\GLCD\HzLib.c)(0x6B282CD1)(-xc -std=c90 --target=arm-arm-none-eabi -mcpu=cortex-m3 -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-gdwarf-4 -O1 -fno-function-sections -I ./Source -I ./Source/CMSIS_core -I ./Source/GLCD -I ./Source/timer -I ./Source/button_EXINT -I ./Source/TouchPanel -I ./Source/util -I ./Source/game -I ./Source/rit -I ./Source/joystick-IC:/Users/shahe/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include-D__UVISION_VERSION="543" -DLPC175x_6x -DSIMULATOR-o ./objects/hzlib.o -MMD)
-I (Source\GLCD\HzLib.h)(0x6B282CD1)
-F (.\Source\GLCD\HzLib.h)(0x6B282CD1)()
-F (.\Source\TouchPanel\TouchPanel.c)(0x6B282CD1)(-xc -std=c90 --target=arm-arm-none-eabi -mcpu=cortex-m3 -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-gdwarf-4 -O0 -fno-function-sections -I ./Source -I ./Source/CMSIS_core -I ./Source/GLCD -I ./Source/timer -I ./Source/button_EXINT -I ./Source/TouchPanel -I ./Source/util -I ./Source/game -I ./Source/rit -I ./Source/joystick-IC:/Users/shahe/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include-D__UVISION_VERSION="543" -DLPC175x_6x -DSIMULATOR-o ./objects/touchpanel.o -MMD)
-I (Source\GLCD\GLCD.h)(0x6B282CD1)
-I (Source\LPC17xx.h)(0x6B282CD1)
-I (Source\CMSIS_core\core_cm3.h)(0x6B282CD1)
-I (C:\Users\shahe\AppData\Local\Arm\Packs\Keil\LPC1700_DFP\2.7.2\Device\Include\system_LPC17xx.h)(0x6AF4D99E)
-I (Source\TouchPanel\TouchPanel.h)(0x6B282CD1)
-F (.\Source\TouchPanel\TouchPanel.h)(0x6B282CD1)()
-F (.\Source\CMSIS_core\cmsis_armclang.h)(0x6B282CD1)()
-F (.\Source\CMSIS_core\cmsis_compiler.h)(0x6B282CD1)()
-F (.\Source\CMSIS_core\cmsis_version.h)(0x6B282CD1)()
-F (.\Source\CMSIS_core\core_cm3.h)(0x6B282CD1)()
-F (.\Source\CMSIS_core\mpu_armv7.h)(0x6B282CD1)()
-F (.\Source\game\game.c)(0x6B283B00)(-xc -std=c90 --target=arm-arm-none-eabi -mcpu=cortex-m3 -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-gdwarf-4 -O1 -fno-function-sections -I ./Source -I ./Source/CMSIS_core -I ./Source/GLCD -I ./Source/timer -I ./Source/button_EXINT -I ./Source/TouchPanel -I ./Source/util -I ./Source/game -I ./Source/rit -I ./Source/joystick-IC:/Users/shahe/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include-D__UVISION_VERSION="543" -DLPC175x_6x -DSIMULATOR-o ./objects/game.o -MMD)
-I (Source\game\game.h)(0x6B283A0D)
-I (Source\GLCD\GLCD.h)(0x6B282CD1)
-I (Source\LPC17xx.h)(0x6B282CD1)
-I (Source\CMSIS_core\core_cm3.h)(0x6B282CD1)
-I (C:\Users\shahe\AppData\Local\Arm\Packs\Keil\LPC1700_DFP\2.7.2\Device\Include\system_LPC17xx.h)(0x6AF4D99E)
-F (.\Source\game\game.h)(0x6B283A0D)()
-F (.\Source\rit\rit.c)(0x6B282CD1)(-xc -std=c90 --target=arm-arm-none-eabi -mcpu=cortex-m3 -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-gdwarf-4 -O1 -fno-function-sections -I ./Source -I ./Source/CMSIS_core -I ./Source/GLCD -I ./Source/timer -I ./Source/button_EXINT -I ./Source/TouchPanel -I ./Source/util -I ./Source/game -I ./Source/rit -I ./Source/joystick-IC:/Users/shahe/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include-D__UVISION_VERSION="543" -DLPC175x_6x -DSIMULATOR-o ./objects/rit.o -MMD)
-I (Source\rit\rit.h)(0x6B282CD1)
-I (Source\LPC17xx.h)(0x6B282CD1)
-I (Source\CMSIS_core\core_cm3.h)(0x6B282CD1)
-I (C:\Users\shahe\AppData\Local\Arm\Packs\Keil\LPC1700_DFP\2.7.2\Device\Include\system_LPC17xx.h)(0x6AF4D99E)
-I (Source\util\util.h)(0x6B282CD1)
-I (Source\game\game.h)(0x6B283A0D)
-F (.\Source\rit\rit.h)(0x6B282CD1)()
-F (.\Source\util\util.c)(0x6B282CD1)(-xc -std=c90 --target=arm-arm-none-eabi -mcpu=cortex-m3 -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-gdwarf-4 -O1 -fno-function-sections -I ./Source -I ./Source/CMSIS_core -I ./Source/GLCD -I ./Source/timer -I ./Source/button_EXINT -I ./Source/TouchPanel -I ./Source/util -I ./Source/game -I ./Source/rit -I ./Source/joystick-IC:/Users/shahe/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include-D__UVISION_VERSION="543" -DLPC175x_6x -DSIMULATOR-o ./objects/util.o -MMD)
-I (Source\util\util.h)(0x6B282CD1)
-F (.\Source\util\util.h)(0x6B282CD1)()
-F (.\Source\joystick\joystick.c)(0x6B282CD1)(-xc -std=c90 --target=arm-arm-none-eabi -mcpu=cortex-m3 -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-gdwarf-4 -O1 -fno-function-sections -I ./Source -I ./Source/CMSIS_core -I ./Source/GLCD -I ./Source/timer -I ./Source/button_EXINT -I ./Source/TouchPanel -I ./Source/util -I ./Source/game -I ./Source/rit -I ./Source/joystick-IC:/Users/shahe/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include-D__UVISION_VERSION="543" -DLPC175x_6x -DSIMULATOR-o ./objects/joystick.o -MMD)
-I (Source\joystick\joystick.h)(0x6B282CD1)
-I (Source\LPC17xx.h)(0x6B282CD1)
-I (Source\CMSIS_core\core_cm3.h)(0x6B282CD1)
-I (C:\Users\shahe\AppData\Local\Arm\Packs\Keil\LPC1700_DFP\2.7.2\Device\Include\system_LPC17xx.h)(0x6AF4D99E)
-F (.\Source\joystick\joystick.h)(0x6B282CD1)()

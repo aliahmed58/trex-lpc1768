@@ -4,7 +4,7 @@
 #include <stdint.h>
 
 // colors
-#define BACKGROUND_COLOR 0xF444
+#define BACKGROUND_COLOR 0xFFFF
 #define LINE_COLOR 0x001F
 
 #define DINO_W 31

@@ -1,5 +1,5 @@
 #include "game.h"
-#include "GLCD.h"
+#include "lcd.h"
 #include "sprite.h"
 #include <stdint.h>
 #include <stdio.h>

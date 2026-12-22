@@ -1,15 +1,15 @@
 # 1 "Source/timer/systick.c"
 # 1 "<built-in>" 1
 # 1 "<built-in>" 3
-# 404 "<built-in>" 3
+# 393 "<built-in>" 3
 # 1 "<command line>" 1
 # 1 "<built-in>" 2
 # 1 "Source/timer/systick.c" 2
 # 1 "Source/timer\\systick.h" 1
 
 
-# 1 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdint.h" 1 3
-# 56 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdint.h" 3
+# 1 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdint.h" 1 3
+# 56 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdint.h" 3
 typedef signed char int8_t;
 typedef signed short int int16_t;
 typedef signed int int32_t;
@@ -70,12 +70,14 @@ void SysTick_Handler(void);
 
 uint32_t get_current_ticks(void);
 # 2 "Source/timer/systick.c" 2
-# 1 "./Source\\LPC17xx.h" 1
-# 34 "./Source\\LPC17xx.h"
+# 1 "C:/Keil_v5/ARM/PACK/Keil/LPC1700_DFP/2.7.1/Device/Include\\LPC17xx.h" 1
+# 41 "C:/Keil_v5/ARM/PACK/Keil/LPC1700_DFP/2.7.1/Device/Include\\LPC17xx.h"
 typedef enum IRQn
 {
 
+  Reset_IRQn = -15,
   NonMaskableInt_IRQn = -14,
+  HardFault_IRQn = -13,
   MemoryManagement_IRQn = -12,
   BusFault_IRQn = -11,
   UsageFault_IRQn = -10,
@@ -105,7 +107,6 @@ typedef enum IRQn
   RTC_IRQn = 17,
   EINT0_IRQn = 18,
   EINT1_IRQn = 19,
-
   EINT2_IRQn = 20,
   EINT3_IRQn = 21,
   ADC_IRQn = 22,
@@ -122,7 +123,7 @@ typedef enum IRQn
   USBActivity_IRQn = 33,
   CANActivity_IRQn = 34,
 } IRQn_Type;
-# 98 "./Source\\LPC17xx.h"
+# 106 "C:/Keil_v5/ARM/PACK/Keil/LPC1700_DFP/2.7.1/Device/Include\\LPC17xx.h"
 # 1 "./Source/CMSIS_core\\core_cm3.h" 1
 # 29 "./Source/CMSIS_core\\core_cm3.h" 3
 # 63 "./Source/CMSIS_core\\core_cm3.h" 3
@@ -972,9 +973,9 @@ static __inline int32_t ITM_CheckChar (void)
     return (1);
   }
 }
-# 99 "./Source\\LPC17xx.h" 2
-# 1 "C:/Users/shahe/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\system_LPC17xx.h" 1
-# 49 "C:/Users/shahe/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\system_LPC17xx.h"
+# 107 "C:/Keil_v5/ARM/PACK/Keil/LPC1700_DFP/2.7.1/Device/Include\\LPC17xx.h" 2
+# 1 "C:/Keil_v5/ARM/PACK/Keil/LPC1700_DFP/2.7.1/Device/Include\\system_LPC17xx.h" 1
+# 49 "C:/Keil_v5/ARM/PACK/Keil/LPC1700_DFP/2.7.1/Device/Include\\system_LPC17xx.h"
 extern uint32_t SystemCoreClock;
 
 
@@ -991,8 +992,8 @@ extern void SystemInit (void);
 
 
 extern void SystemCoreClockUpdate (void);
-# 100 "./Source\\LPC17xx.h" 2
-# 112 "./Source\\LPC17xx.h"
+# 108 "C:/Keil_v5/ARM/PACK/Keil/LPC1700_DFP/2.7.1/Device/Include\\LPC17xx.h" 2
+# 120 "C:/Keil_v5/ARM/PACK/Keil/LPC1700_DFP/2.7.1/Device/Include\\LPC17xx.h"
 typedef struct
 {
   volatile uint32_t FLASHCFG;
@@ -1034,6 +1035,7 @@ typedef struct
  } LPC_SC_TypeDef;
 
 
+
 typedef struct
 {
   volatile uint32_t PINSEL0;
@@ -1065,6 +1067,7 @@ typedef struct
   volatile uint32_t PINMODE_OD4;
   volatile uint32_t I2CPADCFG;
 } LPC_PINCON_TypeDef;
+
 
 
 typedef struct
@@ -1105,7 +1108,6 @@ typedef struct
     struct {
       volatile uint8_t FIOPIN0;
       volatile uint8_t FIOPIN1;
-
       volatile uint8_t FIOPIN2;
       volatile uint8_t FIOPIN3;
     };
@@ -1138,13 +1140,13 @@ typedef struct
   };
 } LPC_GPIO_TypeDef;
 
+
 typedef struct
 {
   volatile const uint32_t IntStatus;
   volatile const uint32_t IO0IntStatR;
   volatile const uint32_t IO0IntStatF;
   volatile uint32_t IO0IntClr;
-
   volatile uint32_t IO0IntEnR;
   volatile uint32_t IO0IntEnF;
        uint32_t RESERVED0[3];
@@ -1154,6 +1156,7 @@ typedef struct
   volatile uint32_t IO2IntEnR;
   volatile uint32_t IO2IntEnF;
 } LPC_GPIOINT_TypeDef;
+
 
 
 typedef struct
@@ -1171,7 +1174,6 @@ typedef struct
   volatile uint32_t CCR;
   volatile const uint32_t CR0;
   volatile const uint32_t CR1;
-
        uint32_t RESERVED0[2];
   volatile uint32_t EMR;
        uint32_t RESERVED1[12];
@@ -1208,6 +1210,7 @@ typedef struct
 } LPC_PWM_TypeDef;
 
 
+
 typedef struct
 {
   union {
@@ -1236,42 +1239,9 @@ typedef struct
   volatile uint8_t FDR;
        uint8_t RESERVED5[7];
   volatile uint8_t TER;
-       uint8_t RESERVED6[39];
-  volatile uint32_t FIFOLVL;
-
+       uint8_t RESERVED6[3];
 } LPC_UART_TypeDef;
 
-typedef struct
-{
-  union {
-  volatile const uint8_t RBR;
-  volatile uint8_t THR;
-  volatile uint8_t DLL;
-       uint32_t RESERVED0;
-  };
-  union {
-  volatile uint8_t DLM;
-  volatile uint32_t IER;
-  };
-  union {
-  volatile const uint32_t IIR;
-  volatile uint8_t FCR;
-  };
-  volatile uint8_t LCR;
-       uint8_t RESERVED1[7];
-  volatile const uint8_t LSR;
-       uint8_t RESERVED2[7];
-  volatile uint8_t SCR;
-       uint8_t RESERVED3[3];
-  volatile uint32_t ACR;
-  volatile uint8_t ICR;
-       uint8_t RESERVED4[3];
-  volatile uint8_t FDR;
-       uint8_t RESERVED5[7];
-  volatile uint8_t TER;
-       uint8_t RESERVED6[39];
-  volatile uint32_t FIFOLVL;
-} LPC_UART0_TypeDef;
 
 typedef struct
 {
@@ -1283,38 +1253,37 @@ typedef struct
   };
   union {
   volatile uint8_t DLM;
-  volatile uint32_t IER;
-  };
-  union {
-  volatile const uint32_t IIR;
-  volatile uint8_t FCR;
-  };
-  volatile uint8_t LCR;
        uint8_t RESERVED1[3];
-  volatile uint8_t MCR;
+  volatile uint32_t IER;
+  };
+  union {
+  volatile const uint32_t IIR;
+  volatile uint8_t FCR;
+  };
+  volatile uint8_t LCR;
        uint8_t RESERVED2[3];
-
-  volatile const uint8_t LSR;
+  volatile uint8_t MCR;
        uint8_t RESERVED3[3];
-  volatile const uint8_t MSR;
+  volatile const uint8_t LSR;
        uint8_t RESERVED4[3];
-  volatile uint8_t SCR;
-
+  volatile const uint8_t MSR;
        uint8_t RESERVED5[3];
+  volatile uint8_t SCR;
+       uint8_t RESERVED6[3];
   volatile uint32_t ACR;
-       uint32_t RESERVED6;
-  volatile uint32_t FDR;
        uint32_t RESERVED7;
+  volatile uint32_t FDR;
+       uint32_t RESERVED8;
   volatile uint8_t TER;
-       uint8_t RESERVED8[27];
+       uint8_t RESERVED9[27];
   volatile uint8_t RS485CTRL;
-       uint8_t RESERVED9[3];
-  volatile uint8_t ADRMATCH;
        uint8_t RESERVED10[3];
-  volatile uint8_t RS485DLY;
+  volatile uint8_t ADRMATCH;
        uint8_t RESERVED11[3];
-  volatile uint32_t FIFOLVL;
+  volatile uint8_t RS485DLY;
+       uint8_t RESERVED12[3];
 } LPC_UART1_TypeDef;
+
 
 
 typedef struct
@@ -1328,6 +1297,7 @@ typedef struct
 } LPC_SPI_TypeDef;
 
 
+
 typedef struct
 {
   volatile uint32_t CR0;
@@ -1338,10 +1308,10 @@ typedef struct
   volatile uint32_t IMSC;
   volatile uint32_t RIS;
   volatile uint32_t MIS;
-
   volatile uint32_t ICR;
   volatile uint32_t DMACR;
 } LPC_SSP_TypeDef;
+
 
 
 typedef struct
@@ -1352,7 +1322,6 @@ typedef struct
   volatile uint32_t I2ADR0;
   volatile uint32_t I2SCLH;
   volatile uint32_t I2SCLL;
-
   volatile uint32_t I2CONCLR;
   volatile uint32_t MMCTRL;
   volatile uint32_t I2ADR1;
@@ -1364,6 +1333,7 @@ typedef struct
   volatile uint32_t I2MASK2;
   volatile uint32_t I2MASK3;
 } LPC_I2C_TypeDef;
+
 
 
 typedef struct
@@ -1385,6 +1355,7 @@ typedef struct
 } LPC_I2S_TypeDef;
 
 
+
 typedef struct
 {
   volatile uint32_t RICOMPVAL;
@@ -1393,6 +1364,7 @@ typedef struct
        uint8_t RESERVED0[3];
   volatile uint32_t RICOUNTER;
 } LPC_RIT_TypeDef;
+
 
 
 typedef struct
@@ -1426,13 +1398,11 @@ typedef struct
        uint16_t RESERVED11;
   volatile uint32_t CALIBRATION;
   volatile uint32_t GPREG0;
-
   volatile uint32_t GPREG1;
   volatile uint32_t GPREG2;
   volatile uint32_t GPREG3;
   volatile uint32_t GPREG4;
   volatile uint8_t RTC_AUXEN;
-
        uint8_t RESERVED12[3];
   volatile uint8_t RTC_AUX;
        uint8_t RESERVED13[3];
@@ -1449,11 +1419,11 @@ typedef struct
   volatile uint16_t ALDOY;
        uint16_t RESERVED19;
   volatile uint8_t ALMON;
-
        uint8_t RESERVED20[3];
   volatile uint16_t ALYEAR;
        uint16_t RESERVED21;
 } LPC_RTC_TypeDef;
+
 
 
 typedef struct
@@ -1466,6 +1436,7 @@ typedef struct
   volatile const uint32_t WDTV;
   volatile uint32_t WDCLKSEL;
 } LPC_WDT_TypeDef;
+
 
 
 typedef struct
@@ -1487,12 +1458,15 @@ typedef struct
 } LPC_ADC_TypeDef;
 
 
+
 typedef struct
 {
   volatile uint32_t DACR;
   volatile uint32_t DACCTRL;
   volatile uint16_t DACCNTVAL;
+       uint16_t RESERVED;
 } LPC_DAC_TypeDef;
+
 
 
 typedef struct
@@ -1530,6 +1504,7 @@ typedef struct
 } LPC_MCPWM_TypeDef;
 
 
+
 typedef struct
 {
   volatile uint32_t QEICON;
@@ -1558,6 +1533,7 @@ typedef struct
 } LPC_QEI_TypeDef;
 
 
+
 typedef struct
 {
   volatile uint32_t mask[512];
@@ -1579,12 +1555,14 @@ typedef struct
   volatile uint32_t FCANIC1;
 } LPC_CANAF_TypeDef;
 
+
 typedef struct
 {
   volatile const uint32_t CANTxSR;
   volatile const uint32_t CANRxSR;
   volatile const uint32_t CANMSR;
 } LPC_CANCR_TypeDef;
+
 
 typedef struct
 {
@@ -1604,7 +1582,6 @@ typedef struct
   volatile uint32_t TID1;
   volatile uint32_t TDA1;
   volatile uint32_t TDB1;
-
   volatile uint32_t TFI2;
   volatile uint32_t TID2;
   volatile uint32_t TDA2;
@@ -1614,6 +1591,7 @@ typedef struct
   volatile uint32_t TDA3;
   volatile uint32_t TDB3;
 } LPC_CAN_TypeDef;
+
 
 
 typedef struct
@@ -1634,6 +1612,7 @@ typedef struct
   volatile uint32_t DMACSync;
 } LPC_GPDMA_TypeDef;
 
+
 typedef struct
 {
   volatile uint32_t DMACCSrcAddr;
@@ -1642,6 +1621,7 @@ typedef struct
   volatile uint32_t DMACCControl;
   volatile uint32_t DMACCConfig;
 } LPC_GPDMACH_TypeDef;
+
 
 
 typedef struct
@@ -1682,10 +1662,8 @@ typedef struct
 
   volatile const uint32_t USBDevIntSt;
   volatile uint32_t USBDevIntEn;
-
   volatile uint32_t USBDevIntClr;
   volatile uint32_t USBDevIntSet;
-
 
   volatile uint32_t USBCmdCode;
   volatile const uint32_t USBCmdData;
@@ -1750,6 +1728,7 @@ typedef struct
 } LPC_USB_TypeDef;
 
 
+
 typedef struct
 {
   volatile uint32_t MAC1;
@@ -1809,11 +1788,36 @@ typedef struct
 } LPC_EMAC_TypeDef;
 # 3 "Source/timer/systick.c" 2
 # 1 "./Source/game\\game.h" 1
-# 15 "./Source/game\\game.h"
+
+
+
+
+
+// colors
+# 23 "./Source/game\\game.h"
+// offsets and w, h of sprite on spritesheet
+typedef struct {
+  uint16_t x;
+  uint16_t y;
+  uint16_t w;
+  uint16_t h;
+} SpriteRect;
+
+// every drawable entity
+typedef struct {
+  SpriteRect rect;
+  int x_pos;
+  int y_pos;
+  int old_x_pos;
+  int old_y_pos;
+  int x_vel;
+  int y_vel;
+} Entity;
+
 typedef enum {
-  READY,
-  PLAYING,
-  PAUSED,
+  PLAYING = 0,
+  PAUSED = 1,
+  READY = 2,
 } STATE;
 
 typedef enum {
@@ -1827,6 +1831,7 @@ typedef enum {
 typedef struct {
   STATE state; // game state
   uint32_t score; // player score
+  uint32_t best_score;
   uint32_t game_time; // game time max 10s
   uint32_t running_speed;
   uint8_t multiplier; // multiplier, default x1, max x3
@@ -1835,8 +1840,8 @@ typedef struct {
 } GameState;
 
 typedef struct {
-  uint16_t x_pos;
-  uint16_t y_pos;
+  Entity entity;
+  uint32_t anim_ctr;
   uint8_t jumps; // no. of consecutive jumps | max 2
 } TrexState;
 
@@ -1846,11 +1851,17 @@ typedef enum {
 } Obstacle_TYPE;
 
 typedef struct {
-  uint16_t x_pos;
-  uint16_t y_pos;
+  Entity entity;
   Obstacle_TYPE type;
-
 } Obstacle;
+
+// sprite sheet clippings
+extern const SpriteRect trex_run1;
+extern const SpriteRect trex_run2;
+extern const SpriteRect trex_idle;
+extern const SpriteRect obstacle_high;
+extern const SpriteRect obstacle_low;
+extern const SpriteRect trex_anims[2];
 
 // control variables that handlers will update so we can do our logic
 // disable everything except key1
@@ -1861,17 +1872,14 @@ extern volatile uint32_t key2_pressed;
 extern volatile uint32_t game_time_s;
 extern volatile uint32_t frame_pending;
 
-// util functions for setting up the main loop
-// clears screen
-void clear_screen(void);
-// draw background, and line
-void draw_background(void);
-// draw status bar
-void draw_status_bar(const GameState *state);
-// draw player
-void draw_player(const TrexState *trex);
-// draw Obstacles, array of them probably 2 at a time
-void draw_obstacles(const Obstacle obstacles[], uint32_t len);
+extern volatile uint32_t all_time_best;
+
+// draw frame
+void draw_frame(const GameState *state, const TrexState *trex,
+                const Obstacle obstacles[], uint32_t obstacles_len);
+
+void trex_movement(TrexState *trex);
+void trex_jump(TrexState *trex);
 # 4 "Source/timer/systick.c" 2
 
 

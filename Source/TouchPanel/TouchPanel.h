@@ -51,8 +51,8 @@ extern Coordinate DisplaySample[3];
 extern Matrix 		matrix ;
 extern Coordinate display ;
 
-#define	CHX 	        0x90 	/* 通道Y+的选择控制字 */	
-#define	CHY 	        0xd0	/* 通道X+的选择控制字 */
+#define	CHX 	        0x90 	/* ??Y+?????? */	
+#define	CHY 	        0xd0	/* ??X+?????? */
 
 #define SSPSR_RNE       2
 #define SSPSR_BSY       4
@@ -77,7 +77,6 @@ void TP_Init(void);
 Coordinate *Read_Ads7846(void);
 void TouchPanel_Calibrate(void);
 void DrawCross(uint16_t Xpos,uint16_t Ypos);
-void TP_DrawPoint(uint16_t Xpos,uint16_t Ypos);
 uint8_t setCalibrationMatrix( Coordinate * displayPtr,Coordinate * screenPtr,Matrix * matrixPtr);
 uint8_t getDisplayPoint(Coordinate * displayPtr,Coordinate * screenPtr,Matrix * matrixPtr );
 
