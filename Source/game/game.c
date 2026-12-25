@@ -45,11 +45,19 @@ static void draw_status_bar(const GameState *state) {
   LCD_BlitString(10, 40, buffer);
 }
 
-static void draw_entity(const Entity *entity) {
-  // remove from old pos
-  LCD_BlitSprite(entity->old_x_pos, entity->old_y_pos, &entity->rect, 0xFFFF);
+static void draw_entity(Entity *entity) {
   // blit on new pos
-  LCD_BlitSprite(entity->x_pos, entity->y_pos, &entity->rect, 0);
+  LCD_BlitSprite(entity->x_pos, entity->y_pos, &entity->rect, 0xFFFF);
+  int ox = entity->old_x_pos;
+  int oy = entity->old_y_pos;
+  int w = (int) entity->rect.h; 
+  int h = (int) entity->rect.w;
+  int nx = entity->x_pos;
+  int ny = entity->y_pos;
+  // remove from old pos
+  LCD_ClearExposed(ox, oy, w, h, nx, ny, w, h);
+  entity->old_x_pos = nx;
+  entity->old_y_pos = ny;
 }
 
 static void draw_ui(void) {
@@ -68,7 +76,7 @@ static void draw_ui(void) {
   LCD_BlitString(x_pos, y_pos, buffer);
 }
 
-void draw_frame(const GameState *state, const TrexState *trex,
+void draw_frame(const GameState *state, TrexState *trex,
                 const Obstacle *obstacles, uint32_t obstacles_len) {
 
   if (state->state == PLAYING || state->state == PAUSED) {

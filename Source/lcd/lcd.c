@@ -398,7 +398,7 @@ void LCD_BlitString(uint16_t x, uint16_t y, const char *str) {
     if (*str != ' ') {
       LCD_BlitChar(x_offset + x, y, *str);
     }
-    x_offset += CHAR_W;
+    x_offset += CHAR_W + 2;
     str++;
   }
 }
