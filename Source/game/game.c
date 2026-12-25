@@ -5,6 +5,13 @@
 #include "util.h"
 #include <stdint.h>
 #include <stdio.h>
+#include <sys/_intsup.h>
+#include <sys/errno.h>
+
+#define UI_X_POS ((uint16_t)((SCREEN_WIDTH / 2U) - 110U))
+#define UI_Y_START 100U
+#define UI_LINE_STEP 20U
+#define UI_FONT_H 12U /* adjust to match LCD_BlitString glyph height */
 
 // signal used throughout the game initalized
 volatile uint32_t int0_pressed = 0;
@@ -16,6 +23,9 @@ volatile uint32_t frame_pending = 0;
 volatile uint32_t all_time_best = 0;
 
 // spritesheet clippings
+const SpriteRect obstacle_low = {.w = 16, .h = 31, .x = 99, .y = 9};
+const SpriteRect obstacle_high = {.w = 24, .h = 46, .x = 116, .y = 9};
+
 const SpriteRect cat_run1 = {.w = CAT_W, .h = CAT_H, .x = 0, .y = 18};
 const SpriteRect cat_run2 = {.w = CAT_W, .h = CAT_H, .x = 33, .y = 18};
 const SpriteRect cat_run3 = {.w = CAT_W, .h = CAT_H, .x = 66, .y = 18};
@@ -33,7 +43,7 @@ const SpriteRect cat_anims[4] = {
 
 static void clear_screen(void) { LCD_Clear(White); }
 
-static void draw_background(void) {
+void draw_ground(void) {
   LCD_BlitHorizontalLine(0, SCREEN_WIDTH - 1, GROUND_Y);
 }
 
@@ -50,8 +60,8 @@ static void draw_entity(Entity *entity) {
   LCD_BlitSprite(entity->x_pos, entity->y_pos, &entity->rect, 0xFFFF);
   int ox = entity->old_x_pos;
   int oy = entity->old_y_pos;
-  int w = (int) entity->rect.h; 
-  int h = (int) entity->rect.w;
+  int w = (int)entity->rect.h;
+  int h = (int)entity->rect.w;
   int nx = entity->x_pos;
   int ny = entity->y_pos;
   // remove from old pos
@@ -61,30 +71,47 @@ static void draw_entity(Entity *entity) {
 }
 
 static void draw_ui(void) {
-  uint16_t x_pos = (uint16_t)((SCREEN_WIDTH / 2) - 8);
-  uint16_t y_pos = 40;
-  const char* buffer = "welcome to catrex";
-  LCD_BlitString(x_pos, y_pos, buffer);
-  y_pos += 20;
-  buffer = "INT0 to start";
-  LCD_BlitString(x_pos, y_pos, buffer);
-  buffer = "KEY1 to pause or play";
-  y_pos += 20;
-  LCD_BlitString(x_pos, y_pos, buffer);
-  y_pos += 20;
-  buffer = "KEY2 to jump";
-  LCD_BlitString(x_pos, y_pos, buffer);
+  uint16_t x_pos = UI_X_POS;
+  uint16_t y_pos = UI_Y_START;
+
+  LCD_BlitString(x_pos, y_pos, "welcome to catrex");
+
+  y_pos += UI_LINE_STEP;
+  LCD_BlitString(x_pos, y_pos, "INT0 to start");
+
+  y_pos += UI_LINE_STEP;
+  LCD_BlitString(x_pos, y_pos, "KEY1 to pause or play");
+
+  y_pos += UI_LINE_STEP;
+  LCD_BlitString(x_pos, y_pos, "KEY2 to jump");
 }
 
-void draw_frame(const GameState *state, TrexState *trex,
-                const Obstacle *obstacles, uint32_t obstacles_len) {
+void clear_ui(void) {
+  uint16_t h = (3U * UI_LINE_STEP) + UI_FONT_H;
+  LCD_ClearRect(UI_X_POS, UI_Y_START, SCREEN_WIDTH - UI_X_POS, h);
+}
 
-  if (state->state == PLAYING || state->state == PAUSED) {
-    draw_background();
-    draw_status_bar(state);
-    draw_entity(&trex->entity);
-  } else if (state->state == PAUSED) {
+static void draw_obstacles(Obstacle *obstacles, uint32_t obstacles_len) {
+  uint32_t i;
+  for (i = 0; i < obstacles_len; i++) {
+    // see if in screen
+    int x_pos = obstacles[i].entity.x_pos;
+    if (x_pos >= 0 && x_pos < SCREEN_WIDTH) {
+      draw_entity(&obstacles[i].entity);
+    }
+  }
+}
+
+void draw_frame(const GameState *state, TrexState *trex, Obstacle *obstacles,
+                uint32_t obstacles_len) {
+  if (state->state == READY) {
     draw_ui();
+  }
+  draw_status_bar(state);
+  // draw player
+  draw_entity(&trex->entity);
+  if (state->state == PLAYING) {
+    draw_obstacles(obstacles, obstacles_len);
   }
 }
 
@@ -106,24 +133,6 @@ void game_pause(GameState *state) {
   reset_btn_states();
 }
 
-static void gen_obstacles(void);
-
-static void move_obstacles(void);
-
-void game_update(GameState *state, TrexState *trex_state) {
-  // update game time
-  state->game_time = game_time_s;
-  // handle movement
-  trex_movement(trex_state);
-  // update animations
-  if (trex_state->jumps >= 1) {
-    trex_state->entity.rect = cat_idle1;
-  } else {
-    trex_state->anim_ctr ++;
-    trex_state->entity.rect = cat_anims[(trex_state->anim_ctr >> 2) & 3];
-  }
-}
-
 void trex_movement(TrexState *trex) {
   // set old x,y as curr
   trex->entity.old_x_pos = trex->entity.x_pos;
@@ -143,6 +152,7 @@ void trex_movement(TrexState *trex) {
     trex->entity.y_pos = 0;
 
   if (trex->entity.y_pos + trex->entity.rect.h > GROUND_Y) {
+    trex->entity.y_pos = GROUND_Y - trex->entity.rect.h;
     trex->entity.y_vel = 0;
     trex->jumps = 0;
   }
@@ -150,7 +160,80 @@ void trex_movement(TrexState *trex) {
 
 void trex_jump(TrexState *trex) {
   if (trex->jumps < 2) {
-    trex->entity.y_vel -= 5;
+    trex->entity.y_vel -= 10;
     trex->jumps++;
   }
+}
+
+// main game logic
+// obstacles
+static void gen_obstacles(Obstacle obstacles[], uint32_t obstacles_len) {
+  uint32_t i;
+  int last_x_pos = obstacles[0].entity.x_pos;
+  for (i = 0; i < obstacles_len; i++) {
+    Obstacle *obs = &obstacles[i];
+    int w = (int)obs->entity.rect.w;
+    // generate if out of screen
+    if (obs->entity.x_pos < 0 || (obs->entity.x_pos + w) <= 0) {
+      int new_x;
+      if (last_x_pos == -1) {
+        new_x = SCREEN_WIDTH - 1;
+      } else {
+        unsigned min_x = (unsigned)(last_x_pos + 2 * GAME_SPEED);
+        unsigned max_x = (unsigned)(last_x_pos + 6 * GAME_SPEED);
+        new_x = (int)lfsr_rand(min_x, max_x);
+      }
+      obs->entity.x_pos = new_x;
+      obs->entity.old_x_pos = new_x;
+      obs->entity.x_vel = -(int)GAME_SPEED;
+    }
+    last_x_pos = obs->entity.x_pos;
+  }
+}
+
+static void move_obstacles(Obstacle obstacles[], uint32_t obstacles_len) {
+  uint32_t i;
+  int w;
+  for (i = 0; i < obstacles_len; i++) {
+    // only move if x_pos >= 0;
+    Obstacle *obs = &obstacles[i];
+    w = (int) obs->entity.rect.w;
+    if (obs->entity.x_pos >= 0 || (obs->entity.x_pos + w) > 0) {
+      obs->entity.old_x_pos = obs->entity.x_pos;
+      obs->entity.x_pos += obs->entity.x_vel;
+    }
+  }
+};
+
+void init_obstacles(Obstacle *obstacles, uint32_t len) {
+  for (uint32_t i = 0U; i < len; i++) {
+    Obstacle obstacle = {0};
+    obstacle.entity.old_x_pos = -1;
+    obstacle.entity.x_pos = -1;
+    obstacle.entity.x_vel = -GAME_SPEED;
+    obstacle.entity.rect = (i % 2U == 0U) ? obstacle_high : obstacle_low;
+    obstacle.entity.y_pos = (GROUND_Y - obstacle.entity.rect.h);
+    obstacle.entity.old_y_pos = (GROUND_Y - obstacle.entity.rect.h);
+    obstacles[i] = obstacle;
+  }
+}
+
+void game_update(GameState *state, TrexState *trex_state, Obstacle obstacles[],
+                 uint32_t obstacles_len) {
+  // update game time
+  state->game_time = game_time_s;
+  // TODO: SVC call here to reset
+  // if time up, game lost
+  state->state = READY;
+  // handle movement
+  trex_movement(trex_state);
+  // update animations
+  if (trex_state->jumps >= 1) {
+    trex_state->entity.rect = cat_idle1;
+  } else {
+    trex_state->anim_ctr++;
+    trex_state->entity.rect = cat_anims[(trex_state->anim_ctr) & 3];
+  }
+  gen_obstacles(obstacles, obstacles_len);
+  move_obstacles(obstacles, obstacles_len);
 }

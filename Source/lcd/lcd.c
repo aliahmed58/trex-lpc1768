@@ -343,8 +343,8 @@ void LCD_BlitSprite(int x, int y, const SpriteRect *sprite_rect,
         uint8_t code = (byte4pixel >> ((src_x & 3) * SPRITE_BITS_PER_PIXEL)) & 0x03U;
         color = sprite_palette[code];
       }
-      if (src_y == GROUND_Y) {
-        color = LINE_COLOR;
+      if ((row + y) == GROUND_Y) {
+        color = FG_COLOR;
       }
       buffer[col] = color;
     }

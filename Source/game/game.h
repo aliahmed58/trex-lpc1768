@@ -5,7 +5,7 @@
 
 // colors
 #define BACKGROUND_COLOR 0xFFFF
-#define FG_COLOR			0x0000
+#define FG_COLOR 0x0000
 #define LINE_COLOR 0x001F
 
 #define CAT_W 32
@@ -16,13 +16,14 @@
 
 #define CHAR_H 8
 #define CHAR_W 8
-#define MAX_SPRITE_W 50
+#define MAX_SPRITE_W MAX_X
 
 #define SCREEN_WIDTH MAX_X
 #define SCREEN_HEIGHT MAX_Y
 
 #define GRAVITY 1.2
 #define GROUND_Y (SCREEN_HEIGHT - 20)
+#define GAME_SPEED 2
 
 // offsets and w, h of sprite on spritesheet
 typedef struct {
@@ -35,12 +36,12 @@ typedef struct {
 // every drawable entity
 typedef struct {
   SpriteRect rect;
-  int        x_pos;
-  int        y_pos;
-  int        old_x_pos;
-  int        old_y_pos;
-  int        x_vel;
-  int        y_vel;
+  int x_pos;
+  int y_pos;
+  int old_x_pos;
+  int old_y_pos;
+  int x_vel;
+  int y_vel;
 } Entity;
 
 typedef enum {
@@ -58,20 +59,20 @@ typedef enum {
 } JOYSTICK;
 
 typedef struct {
-  STATE    state; // game state
+  STATE state;    // game state
   uint32_t score; // player score
   uint32_t best_score;
   uint32_t game_time; // game time max 10s
   uint32_t running_speed;
-  uint8_t  multiplier; // multiplier, default x1, max x3
-  uint8_t  joystick_bonus_active;
+  uint8_t multiplier; // multiplier, default x1, max x3
+  uint8_t joystick_bonus_active;
   JOYSTICK curr_joystick;
 } GameState;
 
 typedef struct {
-  Entity   entity;
+  Entity entity;
   uint32_t anim_ctr;
-  uint8_t  jumps; // no. of consecutive jumps | max 2
+  uint8_t jumps; // no. of consecutive jumps | max 2
 } TrexState;
 
 typedef enum {
@@ -80,7 +81,7 @@ typedef enum {
 } Obstacle_TYPE;
 
 typedef struct {
-  Entity        entity;
+  Entity entity;
   Obstacle_TYPE type;
 } Obstacle;
 
@@ -106,17 +107,20 @@ extern volatile uint32_t frame_pending;
 
 extern volatile uint32_t all_time_best;
 
-void start_game(GameState *state);
-
 // draw frame
-void draw_frame(const GameState *state, TrexState *trex,
-                const Obstacle obstacles[], uint32_t obstacles_len);
+void draw_frame(const GameState *state, TrexState *trex, Obstacle obstacles[],
+                uint32_t obstacles_len);
+void draw_ground(void);
+void clear_ui(void);
 
 void trex_movement(TrexState *trex);
 void trex_jump(TrexState *trex);
 
+void init_obstacles(Obstacle obstacles[], uint32_t len);
+
 void game_play(GameState *state);
 void game_pause(GameState *state);
-void game_update(GameState *state, TrexState *trex_state);
+void game_update(GameState *state, TrexState *trex_state, Obstacle obstacles[],
+                 uint32_t obstacles_len);
 
 #endif

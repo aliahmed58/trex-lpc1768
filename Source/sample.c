@@ -62,17 +62,16 @@ int main(void)
     .jumps = 0,
     .entity = {
       .old_x_pos = 0,
-      .old_y_pos = (GROUND_Y - DINO_H),
+      .old_y_pos = (GROUND_Y - CAT_H),
       .x_pos = 0,
-      .y_pos = (GROUND_Y - DINO_H),
+      .y_pos = (GROUND_Y - CAT_H),
       .rect = cat_idle1,
     }
   };
-  Obstacle obstacles[] = {
-    {0, 0, HIGH},
-    {0, 0, LOW},
-  };
+  // init empty obstacles
+  Obstacle obstacles[2];
   size_t obstacles_len = sizeof(obstacles) / sizeof(obstacles[0]);
+  init_obstacles(obstacles, obstacles_len);
 
   init_rit(0x004C4B40);
   enable_rit();
@@ -85,6 +84,8 @@ int main(void)
 
   // only init all timers
   init_timers();
+  // draw line we only need this once
+  draw_ground();
 
   while (1) {
     if (!frame_pending) {
@@ -99,12 +100,13 @@ int main(void)
         // start game
         if (int0_pressed == 1) {
           game_play(&game_state);
+          // clear_ui();
         } 
         break;
       }
 
       case PLAYING: {
-        game_update(&game_state, &trex_state);
+        game_update(&game_state, &trex_state, obstacles, obstacles_len);
 
         if (key1_pressed == 1) {
           game_pause(&game_state);
