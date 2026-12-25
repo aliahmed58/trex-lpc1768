@@ -21,14 +21,12 @@
 *********************************************************************************************************/
 
 /* Includes ------------------------------------------------------------------*/
-#include "LPC17xx.h"
 #include "lcd.h"
 #include "touchpanel.h"
 #include "button.h"
 #include "game.h"
 #include "rit/rit.h"
 #include "systick.h"
-#include "timer.h"
 #include "util.h"
 #include "sprite.h"
 #include <stddef.h>
@@ -78,22 +76,16 @@ int main(void)
 
   init_rit(0x004C4B40);
   enable_rit();
-
-  // only enable INT0 after drawing initial frame at ready state to start game logic 
-  draw_frame(&game_state, &trex_state, obstacles, obstacles_len);
+  // init and enable systick timer for frames 16ms
+  init_systick_timer(16);
+  // init and enable buttons
   init_int0();
+  init_key1();
+  init_key2();
+
+  // only init all timers
   init_timers();
 
-  while (game_state.state == READY) {
-    __asm ("wfi");
-    if (int0_pressed == 1) {
-      game_state.state = PLAYING;
-      int0_pressed = 0;
-    }
-  }
-  // systick timer for frames 16ms
-  init_systick_timer(16);
-  
   while (1) {
     if (!frame_pending) {
       __asm ("wfi");
@@ -101,61 +93,41 @@ int main(void)
     frame_pending = 0;
 
     draw_frame(&game_state, &trex_state, obstacles, obstacles_len);
-    game_state.game_time = game_time_s;
 
     switch (game_state.state) {
-
-      case READY:
-        while (int0_pressed == 0) {
-          __asm("wfi");
-        }
+      case READY: {
+        // start game
         if (int0_pressed == 1) {
-          game_state.state = PLAYING;
-          enable_timer(LPC_TIM0);
-          int0_pressed = 0;
-          // enable interrupts on key1 and key2
-          init_key1();
-          init_key2();
-        }
+          game_play(&game_state);
+        } 
         break;
+      }
 
-      case PAUSED:
-        trex_state.entity.rect = cat_idle1;
-        if (key1_pressed == 1) {
-          game_state.state = PLAYING; 
-          enable_timer(LPC_TIM0);
-          key1_pressed = 0;
-        }
-        break;
+      case PLAYING: {
+        game_update(&game_state, &trex_state);
 
-      case PLAYING:
         if (key1_pressed == 1) {
-          game_state.state = PAUSED;
-          disable_timer(LPC_TIM0);
-          key1_pressed = 0;
+          game_pause(&game_state);
+          break;
         }
 
         if (key2_pressed == 1) {
-          trex_jump(&trex_state);
-        }
-
-        // animate trex
-        trex_state.entity.rect = cat_anims[(trex_state.anim_ctr >> 3) & 3];
-        trex_state.anim_ctr ++;
-
-        trex_movement(&trex_state);
-
-        // loss based on time
-        if (game_state.game_time <= 0) {
-          game_state.state = READY;
-          disable_timer(LPC_TIM0);
+          trex_jump(&trex_state); 
+          key2_pressed = 0;
         }
 
         break;
+      }
 
+      case PAUSED: {
+        if (key1_pressed == 1) {
+          game_play(&game_state);
+        }
+        break;
+      }
       default:
         break;
     }
-  }
 
+  }
 }

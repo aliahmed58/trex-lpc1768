@@ -39,7 +39,7 @@ def pack_spritesheet(png_path: Path, out_dir: Path) -> None:
             raise ValueError(f"Unexpected color 0x{rgb:06x} at ({i % WIDTH}, {i // WIDTH})")
 
         code = SOURCE_TO_CODE[rgb]
-        packed[i >> 2] |= (code & 0x03) << ((3 - (i & 3)) * BITS_PER_PIXEL)
+        packed[i >> 2] |= (code & 0x03) << ((i & 3) * BITS_PER_PIXEL)
 
     out_dir.mkdir(parents=True, exist_ok=True)
     byte_count = len(packed)
@@ -71,6 +71,9 @@ extern const uint8_t sprite_data[SPRITE_DATA_SIZE];
         "    " + ", ".join(f"0x{b:02X}" for b in packed[off:off + 16])
         for off in range(0, byte_count, 16)
     ]
+    # Joined outside the f-string: backslashes in f-string expressions need Python 3.12+
+    rows_text = ",\n".join(rows)
+
     source_content = f"""#include "sprite.h"
 
 const uint16_t sprite_palette[SPRITE_PALETTE_SIZE] = {{
@@ -81,7 +84,7 @@ const uint16_t sprite_palette[SPRITE_PALETTE_SIZE] = {{
 }};
 
 const uint8_t sprite_data[SPRITE_DATA_SIZE] = {{
-{",\n".join(rows)}
+{rows_text}
 }};
 """
 

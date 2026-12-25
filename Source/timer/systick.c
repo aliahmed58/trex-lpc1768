@@ -1,9 +1,9 @@
 #include "systick.h"
 #include "LPC17xx.h"
 #include "game.h"
-#include "system_LPC17xx.h"
+#include "util.h"
 
-#define CLOCK_SPEED 100000000
+#define CLOCK_SPEED MHz(100) 
 
 static volatile uint32_t ticks = 0;
 
@@ -13,6 +13,16 @@ void init_systick_timer(uint32_t time_ms) {
   SysTick->VAL = 0;
   SysTick->CTRL = SysTick_CTRL_ENABLE_Msk | SysTick_CTRL_CLKSOURCE_Msk |
                   SysTick_CTRL_TICKINT_Msk;
+}
+
+void enable_systick_timer(void) {
+  SysTick->VAL = 0;
+  SysTick->CTRL = SysTick_CTRL_ENABLE_Msk | SysTick_CTRL_CLKSOURCE_Msk |
+                  SysTick_CTRL_TICKINT_Msk;
+}
+
+void disable_systick_timer(void) {
+  SysTick->CTRL &= ~(SysTick_CTRL_ENABLE_Msk | SysTick_CTRL_TICKINT_Msk);
 }
 
 // frames every 16ms (60fps)

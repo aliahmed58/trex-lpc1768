@@ -63,5 +63,7 @@ void init_timers(void);
 
 unsigned int lfsr_rand(unsigned int min_val, unsigned int max_val);
 
+void reset_btn_states(void);
+
 #endif
 

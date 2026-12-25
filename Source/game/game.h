@@ -106,11 +106,17 @@ extern volatile uint32_t frame_pending;
 
 extern volatile uint32_t all_time_best;
 
+void start_game(GameState *state);
+
 // draw frame
 void draw_frame(const GameState *state, const TrexState *trex,
                 const Obstacle obstacles[], uint32_t obstacles_len);
 
 void trex_movement(TrexState *trex);
 void trex_jump(TrexState *trex);
+
+void game_play(GameState *state);
+void game_pause(GameState *state);
+void game_update(GameState *state, TrexState *trex_state);
 
 #endif

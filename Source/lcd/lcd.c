@@ -377,7 +377,7 @@ void LCD_BlitChar(uint16_t x, uint16_t y, char a) {
                      .x = x_offset * (CHAR_W + 1),
                      .y = y_offset * (CHAR_H + 1)};
 
-  LCD_BlitSprite((int)x, (int)y, &rect, 0xFFFF);
+  LCD_BlitSprite((int)x, (int)y, &rect, 0);
 }
 
 void LCD_BlitString(uint16_t x, uint16_t y, const char *str) {
@@ -401,6 +401,45 @@ void LCD_BlitString(uint16_t x, uint16_t y, const char *str) {
     x_offset += CHAR_W;
     str++;
   }
+}
+
+/* w must be <= MAX_SPRITE_W */
+void LCD_ClearRect(int x, int y, int w, int h) {
+  uint16_t buffer[MAX_SPRITE_W];
+  int x0 = MAX(x, 0);
+  int y0 = MAX(y, 0);
+  int x1 = MIN(x + w, SCREEN_WIDTH);
+  int y1 = MIN(y + h, SCREEN_HEIGHT);
+
+  if (x0 >= x1 || y0 >= y1) {
+    return;
+  }
+  int row;
+  for (row = y0; row < y1; row++) {
+    /* assumes GROUND_Y is a screen row */
+    uint16_t color = (row == GROUND_Y) ? LINE_COLOR : BG_COLOR;
+    int i;
+    for (i = 0; i < x1 - x0; i++) {
+      buffer[i] = color;
+    }
+    LCD_WriteRow(x0, row, x1 - x0, buffer);
+  }
+}
+
+/* Clears the parts of the old rect that the new rect doesn't cover. */
+void LCD_ClearExposed(int ox, int oy, int ow, int oh,
+                             int nx, int ny, int nw, int nh) {
+  int top = MAX(oy, ny);
+  int bottom = MIN(oy + oh, ny + nh);
+
+  if (top >= bottom || MAX(ox, nx) >= MIN(ox + ow, nx + nw)) {
+    LCD_ClearRect(ox, oy, ow, oh); /* no overlap */
+    return;
+  }
+  LCD_ClearRect(ox, oy, ow, top - oy);                         /* above */
+  LCD_ClearRect(ox, bottom, ow, oy + oh - bottom);             /* below */
+  LCD_ClearRect(ox, top, nx - ox, bottom - top);               /* left */
+  LCD_ClearRect(nx + nw, top, ox + ow - nx - nw, bottom - top); /* right */
 }
 
 /*********************************************************************************************************

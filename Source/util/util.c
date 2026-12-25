@@ -1,5 +1,6 @@
 #include "util.h"
 #include "timer.h"
+#include "game.h"
 
 void init_timers(void) {
   // 1s timer to count game time
@@ -46,4 +47,10 @@ static unsigned int lfsr_range(unsigned char *state, unsigned int min_val, unsig
 
 unsigned lfsr_rand(unsigned int min_val, unsigned int max_val) {
   return lfsr_range(&lfsr_state, min_val, max_val);
+}
+
+void reset_btn_states(void) {
+  int0_pressed = 0;
+  key1_pressed = 0;
+  key2_pressed = 0;
 }

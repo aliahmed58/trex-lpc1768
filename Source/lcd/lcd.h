@@ -97,7 +97,25 @@ void LCD_BlitChar(uint16_t x, uint16_t y, char a);
 void LCD_BlitString(uint16_t x, uint16_t y, const char* str);
 void LCD_BlitHorizontalLine(uint16_t start_x, uint16_t end_x, uint16_t y);
 
-#endif 
+#ifndef MIN
+#define MIN(a, b) (((a) < (b)) ? (a) : (b))
+#endif
+
+#ifndef MAX
+#define MAX(a, b) (((a) > (b)) ? (a) : (b))
+#endif
+
+/* Fills a rect with the background, keeping the ground line.
+ * Clips to the screen. w must be <= MAX_SPRITE_W. */
+void LCD_ClearRect(int x, int y, int w, int h);
+
+/* Clears the parts of the old rect (ox, oy, ow, oh) that the new rect
+ * (nx, ny, nw, nh) doesn't cover. Call it after drawing the new sprite.
+ * ow must be <= MAX_SPRITE_W. */
+void LCD_ClearExposed(int ox, int oy, int ow, int oh,
+                      int nx, int ny, int nw, int nh);
+
+#endif /* LCD_CLEAR_H */
 
 /*********************************************************************************************************
       END FILE
