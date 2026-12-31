@@ -519,6 +519,21 @@
               <FileType>5</FileType>
               <FilePath>.\Source\game\game.h</FilePath>
             </File>
+            <File>
+              <FileName>svc.s</FileName>
+              <FileType>2</FileType>
+              <FilePath>.\Source\game\svc.s</FilePath>
+            </File>
+            <File>
+              <FileName>svc.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\game\svc.c</FilePath>
+            </File>
+            <File>
+              <FileName>svc.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\game\svc.h</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -1095,6 +1110,21 @@
               <FileName>game.h</FileName>
               <FileType>5</FileType>
               <FilePath>.\Source\game\game.h</FilePath>
+            </File>
+            <File>
+              <FileName>svc.s</FileName>
+              <FileType>2</FileType>
+              <FilePath>.\Source\game\svc.s</FilePath>
+            </File>
+            <File>
+              <FileName>svc.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\game\svc.c</FilePath>
+            </File>
+            <File>
+              <FileName>svc.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\game\svc.h</FilePath>
             </File>
           </Files>
         </Group>
