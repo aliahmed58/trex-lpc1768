@@ -57,11 +57,11 @@ static void draw_status_bar(const GameState *state) {
 
 static void draw_entity(Entity *entity) {
   // blit on new pos
-  LCD_BlitSprite(entity->x_pos, entity->y_pos, &entity->rect, 0xFFFF);
+  LCD_BlitSprite(entity->x_pos, entity->y_pos, &entity->rect, 0);
   int ox = entity->old_x_pos;
   int oy = entity->old_y_pos;
-  int w = (int)entity->rect.h;
-  int h = (int)entity->rect.w;
+  int w = (int)entity->rect.w;
+  int h = (int)entity->rect.h;
   int nx = entity->x_pos;
   int ny = entity->y_pos;
   // remove from old pos
@@ -96,7 +96,8 @@ static void draw_obstacles(Obstacle *obstacles, uint32_t obstacles_len) {
   for (i = 0; i < obstacles_len; i++) {
     // see if in screen
     int x_pos = obstacles[i].entity.x_pos;
-    if (x_pos >= 0 && x_pos < SCREEN_WIDTH) {
+    int w = (int) obstacles[i].entity.rect.w;
+    if ((x_pos + w) >= -10 && x_pos < SCREEN_WIDTH) {
       draw_entity(&obstacles[i].entity);
     }
   }
@@ -174,13 +175,13 @@ static void gen_obstacles(Obstacle obstacles[], uint32_t obstacles_len) {
     Obstacle *obs = &obstacles[i];
     int w = (int)obs->entity.rect.w;
     // generate if out of screen
-    if (obs->entity.x_pos < 0 || (obs->entity.x_pos + w) <= 0) {
+    if ((obs->entity.x_pos + w) < 0) {
       int new_x;
-      if (last_x_pos == -1) {
+      if (last_x_pos < 0) {
         new_x = SCREEN_WIDTH - 1;
       } else {
-        unsigned min_x = (unsigned)(last_x_pos + 2 * GAME_SPEED);
-        unsigned max_x = (unsigned)(last_x_pos + 6 * GAME_SPEED);
+        unsigned min_x = (unsigned)(last_x_pos + 50 * GAME_SPEED);
+        unsigned max_x = (unsigned)(last_x_pos + 70 * GAME_SPEED);
         new_x = (int)lfsr_rand(min_x, max_x);
       }
       obs->entity.x_pos = new_x;
@@ -208,8 +209,8 @@ static void move_obstacles(Obstacle obstacles[], uint32_t obstacles_len) {
 void init_obstacles(Obstacle *obstacles, uint32_t len) {
   for (uint32_t i = 0U; i < len; i++) {
     Obstacle obstacle = {0};
-    obstacle.entity.old_x_pos = -1;
-    obstacle.entity.x_pos = -1;
+    obstacle.entity.old_x_pos = -100;
+    obstacle.entity.x_pos = -100;
     obstacle.entity.x_vel = -GAME_SPEED;
     obstacle.entity.rect = (i % 2U == 0U) ? obstacle_high : obstacle_low;
     obstacle.entity.y_pos = (GROUND_Y - obstacle.entity.rect.h);

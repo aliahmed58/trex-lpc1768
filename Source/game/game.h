@@ -23,7 +23,7 @@
 
 #define GRAVITY 1.2
 #define GROUND_Y (SCREEN_HEIGHT - 20)
-#define GAME_SPEED 2
+#define GAME_SPEED 10
 
 // offsets and w, h of sprite on spritesheet
 typedef struct {
