@@ -1,15 +1,15 @@
 # 1 "Source/touchpanel/touchpanel.c"
 # 1 "<built-in>" 1
 # 1 "<built-in>" 3
-# 393 "<built-in>" 3
+# 404 "<built-in>" 3
 # 1 "<command line>" 1
 # 1 "<built-in>" 2
 # 1 "Source/touchpanel/touchpanel.c" 2
 # 24 "Source/touchpanel/touchpanel.c"
 # 1 "./Source/lcd\\lcd.h" 1
 # 26 "./Source/lcd\\lcd.h"
-# 1 "C:/Keil_v5/ARM/PACK/Keil/LPC1700_DFP/2.7.1/Device/Include\\LPC17xx.h" 1
-# 41 "C:/Keil_v5/ARM/PACK/Keil/LPC1700_DFP/2.7.1/Device/Include\\LPC17xx.h"
+# 1 "C:/Users/shahe/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\LPC17xx.h" 1
+# 41 "C:/Users/shahe/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\LPC17xx.h"
 typedef enum IRQn
 {
 
@@ -61,7 +61,7 @@ typedef enum IRQn
   USBActivity_IRQn = 33,
   CANActivity_IRQn = 34,
 } IRQn_Type;
-# 106 "C:/Keil_v5/ARM/PACK/Keil/LPC1700_DFP/2.7.1/Device/Include\\LPC17xx.h"
+# 106 "C:/Users/shahe/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\LPC17xx.h"
 # 1 "./Source/CMSIS_core\\core_cm3.h" 1
 # 29 "./Source/CMSIS_core\\core_cm3.h" 3
 
@@ -69,8 +69,8 @@ typedef enum IRQn
 
 
 
-# 1 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdint.h" 1 3
-# 56 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdint.h" 3
+# 1 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdint.h" 1 3
+# 56 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdint.h" 3
 typedef signed char int8_t;
 typedef signed short int int16_t;
 typedef signed int int32_t;
@@ -971,9 +971,9 @@ static __inline int32_t ITM_CheckChar (void)
     return (1);
   }
 }
-# 107 "C:/Keil_v5/ARM/PACK/Keil/LPC1700_DFP/2.7.1/Device/Include\\LPC17xx.h" 2
-# 1 "C:/Keil_v5/ARM/PACK/Keil/LPC1700_DFP/2.7.1/Device/Include\\system_LPC17xx.h" 1
-# 49 "C:/Keil_v5/ARM/PACK/Keil/LPC1700_DFP/2.7.1/Device/Include\\system_LPC17xx.h"
+# 107 "C:/Users/shahe/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\LPC17xx.h" 2
+# 1 "C:/Users/shahe/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\system_LPC17xx.h" 1
+# 49 "C:/Users/shahe/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\system_LPC17xx.h"
 extern uint32_t SystemCoreClock;
 
 
@@ -990,8 +990,8 @@ extern void SystemInit (void);
 
 
 extern void SystemCoreClockUpdate (void);
-# 108 "C:/Keil_v5/ARM/PACK/Keil/LPC1700_DFP/2.7.1/Device/Include\\LPC17xx.h" 2
-# 120 "C:/Keil_v5/ARM/PACK/Keil/LPC1700_DFP/2.7.1/Device/Include\\LPC17xx.h"
+# 108 "C:/Users/shahe/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\LPC17xx.h" 2
+# 120 "C:/Users/shahe/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\LPC17xx.h"
 typedef struct
 {
   volatile uint32_t FLASHCFG;
@@ -1792,7 +1792,7 @@ typedef struct
 
 
 // colors
-# 24 "./Source/game\\game.h"
+# 28 "./Source/game\\game.h"
 // offsets and w, h of sprite on spritesheet
 typedef struct {
   uint16_t x;
@@ -1854,12 +1854,15 @@ typedef struct {
 } Obstacle;
 
 // sprite sheet clippings
-extern const SpriteRect trex_run1;
-extern const SpriteRect trex_run2;
-extern const SpriteRect trex_idle;
+extern const SpriteRect cat_run1;
+extern const SpriteRect cat_run2;
+extern const SpriteRect cat_run3;
+extern const SpriteRect cat_run4;
+extern const SpriteRect cat_idle1;
+extern const SpriteRect cat_idle2;
 extern const SpriteRect obstacle_high;
 extern const SpriteRect obstacle_low;
-extern const SpriteRect trex_anims[2];
+extern const SpriteRect cat_anims[4];
 
 // control variables that handlers will update so we can do our logic
 // disable everything except key1
@@ -1873,11 +1876,20 @@ extern volatile uint32_t frame_pending;
 extern volatile uint32_t all_time_best;
 
 // draw frame
-void draw_frame(const GameState *state, const TrexState *trex,
-                const Obstacle obstacles[], uint32_t obstacles_len);
+void draw_frame(const GameState *state, TrexState *trex, Obstacle obstacles[],
+                uint32_t obstacles_len);
+void draw_ground(void);
+void clear_ui(void);
 
 void trex_movement(TrexState *trex);
 void trex_jump(TrexState *trex);
+
+void init_obstacles(Obstacle obstacles[], uint32_t len);
+
+void game_play(GameState *state);
+void game_pause(GameState *state);
+void game_update(GameState *state, TrexState *trex_state, Obstacle obstacles[],
+                 uint32_t obstacles_len);
 # 28 "./Source/lcd\\lcd.h" 2
 # 92 "./Source/lcd\\lcd.h"
 void LCD_Initialization(void);
@@ -1887,6 +1899,14 @@ void LCD_BlitSprite(int x, int y, const SpriteRect *sprite_rect, uint16_t mask);
 void LCD_BlitChar(uint16_t x, uint16_t y, char a);
 void LCD_BlitString(uint16_t x, uint16_t y, const char* str);
 void LCD_BlitHorizontalLine(uint16_t start_x, uint16_t end_x, uint16_t y);
+# 110 "./Source/lcd\\lcd.h"
+void LCD_ClearRect(int x, int y, int w, int h);
+
+
+
+
+void LCD_ClearExposed(int ox, int oy, int ow, int oh,
+                      int nx, int ny, int nw, int nh);
 # 25 "Source/touchpanel/touchpanel.c" 2
 # 1 "Source/touchpanel\\TouchPanel.h" 1
 # 30 "Source/touchpanel\\TouchPanel.h"
@@ -2195,9 +2215,9 @@ void TouchPanel_Calibrate(void)
   for(i=0;i<3;i++)
   {
 
-  DelayUS(1000 * 500);
 
 
+  DelayUS(1000 * 50);
 
    // DrawCross(DisplaySample[i].x,DisplaySample[i].y);
    do

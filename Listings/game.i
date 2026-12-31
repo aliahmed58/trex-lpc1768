@@ -1,7 +1,7 @@
 # 1 "Source/game/game.c"
 # 1 "<built-in>" 1
 # 1 "<built-in>" 3
-# 393 "<built-in>" 3
+# 404 "<built-in>" 3
 # 1 "<command line>" 1
 # 1 "<built-in>" 2
 # 1 "Source/game/game.c" 2
@@ -9,8 +9,8 @@
 
 
 
-# 1 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdint.h" 1 3
-# 56 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdint.h" 3
+# 1 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdint.h" 1 3
+# 56 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdint.h" 3
 typedef signed char int8_t;
 typedef signed short int int16_t;
 typedef signed int int32_t;
@@ -66,7 +66,7 @@ typedef unsigned long long uintmax_t;
 # 5 "Source/game\\game.h" 2
 
 // colors
-# 24 "Source/game\\game.h"
+# 28 "Source/game\\game.h"
 // offsets and w, h of sprite on spritesheet
 typedef struct {
   uint16_t x;
@@ -128,12 +128,15 @@ typedef struct {
 } Obstacle;
 
 // sprite sheet clippings
-extern const SpriteRect trex_run1;
-extern const SpriteRect trex_run2;
-extern const SpriteRect trex_idle;
+extern const SpriteRect cat_run1;
+extern const SpriteRect cat_run2;
+extern const SpriteRect cat_run3;
+extern const SpriteRect cat_run4;
+extern const SpriteRect cat_idle1;
+extern const SpriteRect cat_idle2;
 extern const SpriteRect obstacle_high;
 extern const SpriteRect obstacle_low;
-extern const SpriteRect trex_anims[2];
+extern const SpriteRect cat_anims[4];
 
 // control variables that handlers will update so we can do our logic
 // disable everything except key1
@@ -147,16 +150,23 @@ extern volatile uint32_t frame_pending;
 extern volatile uint32_t all_time_best;
 
 // draw frame
-void draw_frame(const GameState *state, const TrexState *trex,
-                const Obstacle obstacles[], uint32_t obstacles_len);
+void draw_frame(const GameState *state, TrexState *trex, Obstacle obstacles[],
+                uint32_t obstacles_len);
+void draw_ground(void);
+void clear_ui(void);
 
 void trex_movement(TrexState *trex);
 void trex_jump(TrexState *trex);
+
+void init_obstacles(Obstacle obstacles[], uint32_t len);
+
+void game_play(GameState *state);
+void game_pause(GameState *state);
+void game_update(GameState *state, TrexState *trex_state, Obstacle obstacles[],
+                 uint32_t obstacles_len);
 # 2 "Source/game/game.c" 2
-# 1 "./Source/lcd\\lcd.h" 1
-# 26 "./Source/lcd\\lcd.h"
-# 1 "C:/Keil_v5/ARM/PACK/Keil/LPC1700_DFP/2.7.1/Device/Include\\LPC17xx.h" 1
-# 41 "C:/Keil_v5/ARM/PACK/Keil/LPC1700_DFP/2.7.1/Device/Include\\LPC17xx.h"
+# 1 "C:/Users/shahe/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\LPC17xx.h" 1
+# 41 "C:/Users/shahe/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\LPC17xx.h"
 typedef enum IRQn
 {
 
@@ -208,7 +218,7 @@ typedef enum IRQn
   USBActivity_IRQn = 33,
   CANActivity_IRQn = 34,
 } IRQn_Type;
-# 106 "C:/Keil_v5/ARM/PACK/Keil/LPC1700_DFP/2.7.1/Device/Include\\LPC17xx.h"
+# 106 "C:/Users/shahe/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\LPC17xx.h"
 # 1 "./Source/CMSIS_core\\core_cm3.h" 1
 # 29 "./Source/CMSIS_core\\core_cm3.h" 3
 # 63 "./Source/CMSIS_core\\core_cm3.h" 3
@@ -1058,9 +1068,9 @@ static __inline int32_t ITM_CheckChar (void)
     return (1);
   }
 }
-# 107 "C:/Keil_v5/ARM/PACK/Keil/LPC1700_DFP/2.7.1/Device/Include\\LPC17xx.h" 2
-# 1 "C:/Keil_v5/ARM/PACK/Keil/LPC1700_DFP/2.7.1/Device/Include\\system_LPC17xx.h" 1
-# 49 "C:/Keil_v5/ARM/PACK/Keil/LPC1700_DFP/2.7.1/Device/Include\\system_LPC17xx.h"
+# 107 "C:/Users/shahe/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\LPC17xx.h" 2
+# 1 "C:/Users/shahe/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\system_LPC17xx.h" 1
+# 49 "C:/Users/shahe/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\system_LPC17xx.h"
 extern uint32_t SystemCoreClock;
 
 
@@ -1077,8 +1087,8 @@ extern void SystemInit (void);
 
 
 extern void SystemCoreClockUpdate (void);
-# 108 "C:/Keil_v5/ARM/PACK/Keil/LPC1700_DFP/2.7.1/Device/Include\\LPC17xx.h" 2
-# 120 "C:/Keil_v5/ARM/PACK/Keil/LPC1700_DFP/2.7.1/Device/Include\\LPC17xx.h"
+# 108 "C:/Users/shahe/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\LPC17xx.h" 2
+# 120 "C:/Users/shahe/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\LPC17xx.h"
 typedef struct
 {
   volatile uint32_t FLASHCFG;
@@ -1871,7 +1881,8 @@ typedef struct
        uint32_t RESERVED8;
   volatile uint32_t Module_ID;
 } LPC_EMAC_TypeDef;
-# 27 "./Source/lcd\\lcd.h" 2
+# 3 "Source/game/game.c" 2
+# 1 "./Source/lcd\\lcd.h" 1
 # 92 "./Source/lcd\\lcd.h"
 void LCD_Initialization(void);
 void LCD_Clear(uint16_t Color);
@@ -1880,18 +1891,100 @@ void LCD_BlitSprite(int x, int y, const SpriteRect *sprite_rect, uint16_t mask);
 void LCD_BlitChar(uint16_t x, uint16_t y, char a);
 void LCD_BlitString(uint16_t x, uint16_t y, const char* str);
 void LCD_BlitHorizontalLine(uint16_t start_x, uint16_t end_x, uint16_t y);
-# 3 "Source/game/game.c" 2
-# 1 "./Source/util\\sprite.h" 1
-# 11 "./Source/util\\sprite.h"
-extern const uint8_t sprite_sheet[14784];
-# 4 "Source/game/game.c" 2
+# 110 "./Source/lcd\\lcd.h"
+void LCD_ClearRect(int x, int y, int w, int h);
 
-# 1 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 1 3
-# 53 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
+
+
+
+void LCD_ClearExposed(int ox, int oy, int ow, int oh,
+                      int nx, int ny, int nw, int nh);
+# 4 "Source/game/game.c" 2
+# 1 "./Source/timer\\timer.h" 1
+
+
+
+
+
+// timer struct so i can init any timer
+typedef struct {
+    LPC_TIM_TypeDef *timer; // pointer to the timer like lpc_tim1
+    uint32_t mr0; // mr0 value to set
+    uint32_t mr1; // mr1 value to set
+    uint32_t mcr; // the interrupts to set
+    uint32_t pclk;
+} TimerSt;
+
+extern void init_timer(TimerSt *t);
+extern void reset_timer(LPC_TIM_TypeDef *timer);
+extern void disable_timer(LPC_TIM_TypeDef *timer);
+extern void enable_timer(LPC_TIM_TypeDef *timer);
+
+
+extern void TIMER0_IRQHandler (void);
+extern void TIMER1_IRQHandler (void);
+# 5 "Source/game/game.c" 2
+# 1 "./Source/util\\util.h" 1
+
+
+
+// button configuraitons
+# 20 "./Source/util\\util.h"
+// timer configuration
+// power control pin for timers
+
+
+
+
+
+// clock setup for timers
+// PCLK_SEL0
+
+
+
+
+// PCLK_SEL1
+
+
+
+
+
+// peripheral priorities, only applicable when peripherals are initalized
+// TIMERs
+
+
+
+
+
+// buttons EINT0, EINT1, EINT2
+
+
+
+
+// joystick is polled, so we just enable disable functionality from here
+
+
+// tick time in miliseconds using the systick timer
+
+
+
+
+
+// ************************** helper functions **************************
+// init all timers needed
+void init_timers(void);
+
+unsigned int lfsr_rand(unsigned int min_val, unsigned int max_val);
+
+void reset_btn_states(void);
+# 6 "Source/game/game.c" 2
+
+# 1 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 1 3
+# 53 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
     typedef unsigned int size_t;
-# 68 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
+# 68 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
     typedef __builtin_va_list __va_list;
-# 87 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
+# 87 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
 typedef struct __fpos_t_struct {
     unsigned long long int __pos;
 
@@ -1903,9 +1996,9 @@ typedef struct __fpos_t_struct {
         unsigned int __state1, __state2;
     } __mbstate;
 } fpos_t;
-# 108 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
+# 108 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
 typedef struct __FILE FILE;
-# 119 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
+# 119 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
 struct __FILE {
     union {
         long __FILE_alignment;
@@ -1916,10 +2009,10 @@ struct __FILE {
 
     } __FILE_opaque;
 };
-# 138 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
+# 138 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
 extern FILE __stdin, __stdout, __stderr;
 extern FILE *__aeabi_stdin, *__aeabi_stdout, *__aeabi_stderr;
-# 224 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
+# 224 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
 extern __attribute__((__nothrow__)) int remove(const char * ) __attribute__((__nonnull__(1)));
 
 
@@ -1929,7 +2022,7 @@ extern __attribute__((__nothrow__)) int remove(const char * ) __attribute__((__n
 
 
 extern __attribute__((__nothrow__)) int rename(const char * , const char * ) __attribute__((__nonnull__(1,2)));
-# 243 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
+# 243 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
 extern __attribute__((__nothrow__)) FILE *tmpfile(void);
 
 
@@ -1938,18 +2031,18 @@ extern __attribute__((__nothrow__)) FILE *tmpfile(void);
 
 
 extern __attribute__((__nothrow__)) char *tmpnam(char * );
-# 265 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
+# 265 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
 extern __attribute__((__nothrow__)) int fclose(FILE * ) __attribute__((__nonnull__(1)));
-# 275 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
+# 275 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
 extern __attribute__((__nothrow__)) int fflush(FILE * );
-# 285 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
+# 285 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
 extern __attribute__((__nothrow__)) FILE *fopen(const char * __restrict ,
                            const char * __restrict ) __attribute__((__nonnull__(1,2)));
-# 329 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
+# 329 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
 extern __attribute__((__nothrow__)) FILE *freopen(const char * __restrict ,
                     const char * __restrict ,
                     FILE * __restrict ) __attribute__((__nonnull__(2,3)));
-# 342 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
+# 342 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
 extern __attribute__((__nothrow__)) void setbuf(FILE * __restrict ,
                     char * __restrict ) __attribute__((__nonnull__(1)));
 
@@ -1961,11 +2054,11 @@ extern __attribute__((__nothrow__)) void setbuf(FILE * __restrict ,
 extern __attribute__((__nothrow__)) int setvbuf(FILE * __restrict ,
                    char * __restrict ,
                    int , size_t ) __attribute__((__nonnull__(1)));
-# 370 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
+# 370 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
 #pragma __printf_args
 extern __attribute__((__nothrow__)) int fprintf(FILE * __restrict ,
                     const char * __restrict , ...) __attribute__((__nonnull__(1,2)));
-# 393 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
+# 393 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
 #pragma __printf_args
 extern __attribute__((__nothrow__)) int _fprintf(FILE * __restrict ,
                      const char * __restrict , ...) __attribute__((__nonnull__(1,2)));
@@ -2010,7 +2103,7 @@ extern __attribute__((__nothrow__)) int _sprintf(char * __restrict , const char 
 #pragma __printf_args
 extern __attribute__((__nothrow__)) int __ARM_snprintf(char * __restrict , size_t ,
                      const char * __restrict , ...) __attribute__((__nonnull__(3)));
-# 460 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
+# 460 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
 #pragma __printf_args
 extern __attribute__((__nothrow__)) int _snprintf(char * __restrict , size_t ,
                       const char * __restrict , ...) __attribute__((__nonnull__(3)));
@@ -2022,7 +2115,7 @@ extern __attribute__((__nothrow__)) int _snprintf(char * __restrict , size_t ,
 #pragma __scanf_args
 extern __attribute__((__nothrow__)) int fscanf(FILE * __restrict ,
                     const char * __restrict , ...) __attribute__((__nonnull__(1,2)));
-# 503 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
+# 503 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
 #pragma __scanf_args
 extern __attribute__((__nothrow__)) int _fscanf(FILE * __restrict ,
                      const char * __restrict , ...) __attribute__((__nonnull__(1,2)));
@@ -2051,11 +2144,11 @@ extern __attribute__((__nothrow__)) int _scanf(const char * __restrict , ...) __
 #pragma __scanf_args
 extern __attribute__((__nothrow__)) int sscanf(const char * __restrict ,
                     const char * __restrict , ...) __attribute__((__nonnull__(1,2)));
-# 541 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
+# 541 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
 #pragma __scanf_args
 extern __attribute__((__nothrow__)) int _sscanf(const char * __restrict ,
                      const char * __restrict , ...) __attribute__((__nonnull__(1,2)));
-# 555 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
+# 555 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
 extern __attribute__((__nothrow__)) int _vfscanf(FILE * __restrict , const char * __restrict , __va_list) __attribute__((__nonnull__(1,2)));
 extern __attribute__((__nothrow__)) int _vscanf(const char * __restrict , __va_list) __attribute__((__nonnull__(1)));
 extern __attribute__((__nothrow__)) int _vsscanf(const char * __restrict , const char * __restrict , __va_list) __attribute__((__nonnull__(1,2)));
@@ -2077,13 +2170,13 @@ extern __attribute__((__nothrow__)) int _vprintf(const char * __restrict , __va_
 
 extern __attribute__((__nothrow__)) int vfprintf(FILE * __restrict ,
                     const char * __restrict , __va_list ) __attribute__((__nonnull__(1,2)));
-# 584 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
+# 584 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
 extern __attribute__((__nothrow__)) int vsprintf(char * __restrict ,
                      const char * __restrict , __va_list ) __attribute__((__nonnull__(1,2)));
-# 594 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
+# 594 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
 extern __attribute__((__nothrow__)) int __ARM_vsnprintf(char * __restrict , size_t ,
                      const char * __restrict , __va_list ) __attribute__((__nonnull__(3)));
-# 609 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
+# 609 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
 extern __attribute__((__nothrow__)) int _vsprintf(char * __restrict ,
                       const char * __restrict , __va_list ) __attribute__((__nonnull__(1,2)));
 
@@ -2100,18 +2193,18 @@ extern __attribute__((__nothrow__)) int _vfprintf(FILE * __restrict ,
 
 extern __attribute__((__nothrow__)) int _vsnprintf(char * __restrict , size_t ,
                       const char * __restrict , __va_list ) __attribute__((__nonnull__(3)));
-# 635 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
+# 635 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
 #pragma __printf_args
 extern __attribute__((__nothrow__)) int __ARM_asprintf(char ** , const char * __restrict , ...) __attribute__((__nonnull__(2)));
 extern __attribute__((__nothrow__)) int __ARM_vasprintf(char ** , const char * __restrict , __va_list ) __attribute__((__nonnull__(2)));
-# 649 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
+# 649 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
 extern __attribute__((__nothrow__)) int fgetc(FILE * ) __attribute__((__nonnull__(1)));
-# 659 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
+# 659 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
 extern __attribute__((__nothrow__)) char *fgets(char * __restrict , int ,
                     FILE * __restrict ) __attribute__((__nonnull__(1,3)));
-# 673 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
+# 673 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
 extern __attribute__((__nothrow__)) int fputc(int , FILE * ) __attribute__((__nonnull__(2)));
-# 683 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
+# 683 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
 extern __attribute__((__nothrow__)) int fputs(const char * __restrict , FILE * __restrict ) __attribute__((__nonnull__(1,2)));
 
 
@@ -2120,13 +2213,13 @@ extern __attribute__((__nothrow__)) int fputs(const char * __restrict , FILE * _
 
 
 extern __attribute__((__nothrow__)) int getc(FILE * ) __attribute__((__nonnull__(1)));
-# 704 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
+# 704 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
     extern __attribute__((__nothrow__)) int (getchar)(void);
-# 713 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
+# 713 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
 extern __attribute__((__nothrow__)) char *gets(char * ) __attribute__((__nonnull__(1)));
-# 725 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
+# 725 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
 extern __attribute__((__nothrow__)) int putc(int , FILE * ) __attribute__((__nonnull__(2)));
-# 737 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
+# 737 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
     extern __attribute__((__nothrow__)) int (putchar)(int );
 
 
@@ -2143,26 +2236,26 @@ extern __attribute__((__nothrow__)) int puts(const char * ) __attribute__((__non
 
 
 extern __attribute__((__nothrow__)) int ungetc(int , FILE * ) __attribute__((__nonnull__(2)));
-# 778 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
+# 778 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
 extern __attribute__((__nothrow__)) size_t fread(void * __restrict ,
                     size_t , size_t , FILE * __restrict ) __attribute__((__nonnull__(1,4)));
-# 794 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
+# 794 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
 extern __attribute__((__nothrow__)) size_t __fread_bytes_avail(void * __restrict ,
                     size_t , FILE * __restrict ) __attribute__((__nonnull__(1,3)));
-# 810 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
+# 810 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
 extern __attribute__((__nothrow__)) size_t fwrite(const void * __restrict ,
                     size_t , size_t , FILE * __restrict ) __attribute__((__nonnull__(1,4)));
-# 822 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
+# 822 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
 extern __attribute__((__nothrow__)) int fgetpos(FILE * __restrict , fpos_t * __restrict ) __attribute__((__nonnull__(1,2)));
-# 833 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
+# 833 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
 extern __attribute__((__nothrow__)) int fseek(FILE * , long int , int ) __attribute__((__nonnull__(1)));
-# 850 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
+# 850 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
 extern __attribute__((__nothrow__)) int fsetpos(FILE * __restrict , const fpos_t * __restrict ) __attribute__((__nonnull__(1,2)));
-# 863 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
+# 863 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
 extern __attribute__((__nothrow__)) long int ftell(FILE * ) __attribute__((__nonnull__(1)));
-# 877 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
+# 877 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
 extern __attribute__((__nothrow__)) void rewind(FILE * ) __attribute__((__nonnull__(1)));
-# 886 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
+# 886 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
 extern __attribute__((__nothrow__)) void clearerr(FILE * ) __attribute__((__nonnull__(1)));
 
 
@@ -2182,14 +2275,19 @@ extern __attribute__((__nothrow__)) int ferror(FILE * ) __attribute__((__nonnull
 
 
 extern __attribute__((__nothrow__)) void perror(const char * );
-# 917 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
+# 917 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 3
 extern __attribute__((__nothrow__)) int _fisatty(FILE * ) __attribute__((__nonnull__(1)));
 
 
 
 extern __attribute__((__nothrow__)) void __use_no_semihosting_swi(void);
 extern __attribute__((__nothrow__)) void __use_no_semihosting(void);
-# 6 "Source/game/game.c" 2
+# 8 "Source/game/game.c" 2
+
+
+
+
+
 
 // signal used throughout the game initalized
 volatile uint32_t int0_pressed = 0;
@@ -2201,31 +2299,27 @@ volatile uint32_t frame_pending = 0;
 volatile uint32_t all_time_best = 0;
 
 // spritesheet clippings
-const SpriteRect trex_run1 = {.w = 31, .h = 32, .x = 101, .y = 10};
+const SpriteRect obstacle_low = {.w = 16, .h = 31, .x = 99, .y = 9};
+const SpriteRect obstacle_high = {.w = 24, .h = 46, .x = 116, .y = 9};
 
-const SpriteRect trex_run2 = {.w = 31, .h = 32, .x = 133, .y = 10};
+const SpriteRect cat_run1 = {.w = 32, .h = 22, .x = 0, .y = 18};
+const SpriteRect cat_run2 = {.w = 32, .h = 22, .x = 33, .y = 18};
+const SpriteRect cat_run3 = {.w = 32, .h = 22, .x = 66, .y = 18};
+const SpriteRect cat_run4 = {.w = 32, .h = 22, .x = 66, .y = 41};
 
-const SpriteRect trex_idle = {.w = 31, .h = 32, .x = 165, .y = 10};
+const SpriteRect cat_idle1 = {.w = 32, .h = 22, .x = 0, .y = 41};
+const SpriteRect cat_idle2 = {.w = 32, .h = 22, .x = 33, .y = 41};
 
-const SpriteRect trex_anims[2] = {trex_run1, trex_run2};
-
-const SpriteRect obstacle_high = {
-    .w = 15,
-    .h = 33,
-    .x = 198,
-    .y = 10,
-};
-
-const SpriteRect obstacle_low = {
-    .w = 23,
-    .h = 46,
-    .x = 214,
-    .y = 10,
+const SpriteRect cat_anims[4] = {
+    cat_run1,
+    cat_run2,
+    cat_run3,
+    cat_run4,
 };
 
 static void clear_screen(void) { LCD_Clear(0xFFFF); }
 
-static void draw_background(void) {
+void draw_ground(void) {
   LCD_BlitHorizontalLine(0, 240 - 1, (320 - 20));
 }
 
@@ -2237,20 +2331,83 @@ static void draw_status_bar(const GameState *state) {
   LCD_BlitString(10, 40, buffer);
 }
 
-static void draw_entity(const Entity *entity) {
-  // remove from old pos
-  LCD_BlitSprite(entity->old_x_pos, entity->old_y_pos, &entity->rect,
-                 0);
+static void draw_entity(Entity *entity) {
   // blit on new pos
-  LCD_BlitSprite(entity->x_pos, entity->y_pos, &entity->rect, 0xFFFF);
+  LCD_BlitSprite(entity->x_pos, entity->y_pos, &entity->rect, 0);
+  int ox = entity->old_x_pos;
+  int oy = entity->old_y_pos;
+  int w = (int)entity->rect.w;
+  int h = (int)entity->rect.h;
+  int nx = entity->x_pos;
+  int ny = entity->y_pos;
+  // remove from old pos
+  LCD_ClearExposed(ox, oy, w, h, nx, ny, w, h);
+  entity->old_x_pos = nx;
+  entity->old_y_pos = ny;
 }
 
-void draw_frame(const GameState *state, const TrexState *trex,
-                const Obstacle *obstacles, uint32_t obstacles_len) {
+static void draw_ui(void) {
+  uint16_t x_pos = ((uint16_t)((240 / 2U) - 110U));
+  uint16_t y_pos = 100U;
 
-  draw_background();
+  LCD_BlitString(x_pos, y_pos, "welcome to catrex");
+
+  y_pos += 20U;
+  LCD_BlitString(x_pos, y_pos, "INT0 to start");
+
+  y_pos += 20U;
+  LCD_BlitString(x_pos, y_pos, "KEY1 to pause or play");
+
+  y_pos += 20U;
+  LCD_BlitString(x_pos, y_pos, "KEY2 to jump");
+}
+
+void clear_ui(void) {
+  uint16_t h = (3U * 20U) + 12U;
+  LCD_ClearRect(((uint16_t)((240 / 2U) - 110U)), 100U, 240 - ((uint16_t)((240 / 2U) - 110U)), h);
+}
+
+static void draw_obstacles(Obstacle *obstacles, uint32_t obstacles_len) {
+  uint32_t i;
+  for (i = 0; i < obstacles_len; i++) {
+    // see if in screen
+    int x_pos = obstacles[i].entity.x_pos;
+    int w = (int) obstacles[i].entity.rect.w;
+    if ((x_pos + w) >= -10 && x_pos < 240) {
+      draw_entity(&obstacles[i].entity);
+    }
+  }
+}
+
+void draw_frame(const GameState *state, TrexState *trex, Obstacle *obstacles,
+                uint32_t obstacles_len) {
+  if (state->state == READY) {
+    draw_ui();
+  }
   draw_status_bar(state);
+  // draw player
   draw_entity(&trex->entity);
+  if (state->state == PLAYING) {
+    draw_obstacles(obstacles, obstacles_len);
+  }
+}
+
+void game_play(GameState *state) {
+  // change state
+  state->state = PLAYING;
+  // enable timer 0
+  enable_timer(((LPC_TIM_TypeDef *) ((0x40000000UL) + 0x04000) ));
+  // reset btn states
+  reset_btn_states();
+}
+
+void game_pause(GameState *state) {
+  // change state
+  state->state = PAUSED;
+  // disable timer 0
+  disable_timer(((LPC_TIM_TypeDef *) ((0x40000000UL) + 0x04000) ));
+  // reset btn states
+  reset_btn_states();
 }
 
 void trex_movement(TrexState *trex) {
@@ -2272,6 +2429,7 @@ void trex_movement(TrexState *trex) {
     trex->entity.y_pos = 0;
 
   if (trex->entity.y_pos + trex->entity.rect.h > (320 - 20)) {
+    trex->entity.y_pos = (320 - 20) - trex->entity.rect.h;
     trex->entity.y_vel = 0;
     trex->jumps = 0;
   }
@@ -2279,7 +2437,81 @@ void trex_movement(TrexState *trex) {
 
 void trex_jump(TrexState *trex) {
   if (trex->jumps < 2) {
-    trex->entity.y_vel -= 5;
-    trex->jumps ++;
+    trex->entity.y_vel -= 10;
+    trex->jumps++;
   }
+}
+
+// main game logic
+// obstacles
+static void gen_obstacles(Obstacle obstacles[], uint32_t obstacles_len) {
+  uint32_t i;
+  int last_x_pos = obstacles[0].entity.x_pos;
+  for (i = 0; i < obstacles_len; i++) {
+    Obstacle *obs = &obstacles[i];
+    int w = (int)obs->entity.rect.w;
+    // generate if out of screen
+    if ((obs->entity.x_pos + w) < 0) {
+      int new_x;
+      if (last_x_pos < 0) {
+        new_x = 240 - 1;
+      } else {
+        unsigned min_x = (unsigned)(last_x_pos + 50 * 10);
+        unsigned max_x = (unsigned)(last_x_pos + 70 * 10);
+        new_x = (int)lfsr_rand(min_x, max_x);
+      }
+      obs->entity.x_pos = new_x;
+      obs->entity.old_x_pos = new_x;
+      obs->entity.x_vel = -(int)10;
+    }
+    last_x_pos = obs->entity.x_pos;
+  }
+}
+
+static void move_obstacles(Obstacle obstacles[], uint32_t obstacles_len) {
+  uint32_t i;
+  int w;
+  for (i = 0; i < obstacles_len; i++) {
+    // only move if x_pos >= 0;
+    Obstacle *obs = &obstacles[i];
+    w = (int) obs->entity.rect.w;
+    if (obs->entity.x_pos >= 0 || (obs->entity.x_pos + w) > 0) {
+      obs->entity.old_x_pos = obs->entity.x_pos;
+      obs->entity.x_pos += obs->entity.x_vel;
+    }
+  }
+};
+
+void init_obstacles(Obstacle *obstacles, uint32_t len) {
+ uint32_t i;
+  for (i = 0U; i < len; i++) {
+    Obstacle obstacle = {0};
+    obstacle.entity.old_x_pos = -100;
+    obstacle.entity.x_pos = -100;
+    obstacle.entity.x_vel = -10;
+    obstacle.entity.rect = (i % 2U == 0U) ? obstacle_high : obstacle_low;
+    obstacle.entity.y_pos = ((320 - 20) - obstacle.entity.rect.h);
+    obstacle.entity.old_y_pos = ((320 - 20) - obstacle.entity.rect.h);
+    obstacles[i] = obstacle;
+  }
+}
+
+void game_update(GameState *state, TrexState *trex_state, Obstacle obstacles[],
+                 uint32_t obstacles_len) {
+  // update game time
+  state->game_time = game_time_s;
+  // TODO: SVC call here to reset
+  // if time up, game lost
+  // state->state = READY;
+  // handle movement
+  trex_movement(trex_state);
+  // update animations
+  if (trex_state->jumps >= 1) {
+    trex_state->entity.rect = cat_idle1;
+  } else {
+    trex_state->anim_ctr++;
+    trex_state->entity.rect = cat_anims[(trex_state->anim_ctr) & 3];
+  }
+  gen_obstacles(obstacles, obstacles_len);
+  move_obstacles(obstacles, obstacles_len);
 }

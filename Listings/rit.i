@@ -1,7 +1,7 @@
 # 1 "Source/rit/rit.c"
 # 1 "<built-in>" 1
 # 1 "<built-in>" 3
-# 393 "<built-in>" 3
+# 404 "<built-in>" 3
 # 1 "<command line>" 1
 # 1 "<built-in>" 2
 # 1 "Source/rit/rit.c" 2
@@ -9,8 +9,8 @@
 
 
 
-# 1 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdint.h" 1 3
-# 56 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdint.h" 3
+# 1 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdint.h" 1 3
+# 56 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdint.h" 3
 typedef signed char int8_t;
 typedef signed short int int16_t;
 typedef signed int int32_t;
@@ -72,8 +72,8 @@ extern void reset_rit( void );
 
 extern void RIT_IRQHandler (void);
 # 2 "Source/rit/rit.c" 2
-# 1 "C:/Keil_v5/ARM/PACK/Keil/LPC1700_DFP/2.7.1/Device/Include\\LPC17xx.h" 1
-# 41 "C:/Keil_v5/ARM/PACK/Keil/LPC1700_DFP/2.7.1/Device/Include\\LPC17xx.h"
+# 1 "C:/Users/shahe/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\LPC17xx.h" 1
+# 41 "C:/Users/shahe/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\LPC17xx.h"
 typedef enum IRQn
 {
 
@@ -125,7 +125,7 @@ typedef enum IRQn
   USBActivity_IRQn = 33,
   CANActivity_IRQn = 34,
 } IRQn_Type;
-# 106 "C:/Keil_v5/ARM/PACK/Keil/LPC1700_DFP/2.7.1/Device/Include\\LPC17xx.h"
+# 106 "C:/Users/shahe/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\LPC17xx.h"
 # 1 "./Source/CMSIS_core\\core_cm3.h" 1
 # 29 "./Source/CMSIS_core\\core_cm3.h" 3
 # 63 "./Source/CMSIS_core\\core_cm3.h" 3
@@ -975,9 +975,9 @@ static __inline int32_t ITM_CheckChar (void)
     return (1);
   }
 }
-# 107 "C:/Keil_v5/ARM/PACK/Keil/LPC1700_DFP/2.7.1/Device/Include\\LPC17xx.h" 2
-# 1 "C:/Keil_v5/ARM/PACK/Keil/LPC1700_DFP/2.7.1/Device/Include\\system_LPC17xx.h" 1
-# 49 "C:/Keil_v5/ARM/PACK/Keil/LPC1700_DFP/2.7.1/Device/Include\\system_LPC17xx.h"
+# 107 "C:/Users/shahe/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\LPC17xx.h" 2
+# 1 "C:/Users/shahe/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\system_LPC17xx.h" 1
+# 49 "C:/Users/shahe/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\system_LPC17xx.h"
 extern uint32_t SystemCoreClock;
 
 
@@ -994,8 +994,8 @@ extern void SystemInit (void);
 
 
 extern void SystemCoreClockUpdate (void);
-# 108 "C:/Keil_v5/ARM/PACK/Keil/LPC1700_DFP/2.7.1/Device/Include\\LPC17xx.h" 2
-# 120 "C:/Keil_v5/ARM/PACK/Keil/LPC1700_DFP/2.7.1/Device/Include\\LPC17xx.h"
+# 108 "C:/Users/shahe/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\LPC17xx.h" 2
+# 120 "C:/Users/shahe/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\LPC17xx.h"
 typedef struct
 {
   volatile uint32_t FLASHCFG;
@@ -1834,11 +1834,14 @@ typedef struct
 
 
 
+
 // ************************** helper functions **************************
 // init all timers needed
 void init_timers(void);
 
 unsigned int lfsr_rand(unsigned int min_val, unsigned int max_val);
+
+void reset_btn_states(void);
 # 4 "Source/rit/rit.c" 2
 # 1 "./Source/game\\game.h" 1
 
@@ -1847,7 +1850,7 @@ unsigned int lfsr_rand(unsigned int min_val, unsigned int max_val);
 
 
 // colors
-# 24 "./Source/game\\game.h"
+# 28 "./Source/game\\game.h"
 // offsets and w, h of sprite on spritesheet
 typedef struct {
   uint16_t x;
@@ -1909,12 +1912,15 @@ typedef struct {
 } Obstacle;
 
 // sprite sheet clippings
-extern const SpriteRect trex_run1;
-extern const SpriteRect trex_run2;
-extern const SpriteRect trex_idle;
+extern const SpriteRect cat_run1;
+extern const SpriteRect cat_run2;
+extern const SpriteRect cat_run3;
+extern const SpriteRect cat_run4;
+extern const SpriteRect cat_idle1;
+extern const SpriteRect cat_idle2;
 extern const SpriteRect obstacle_high;
 extern const SpriteRect obstacle_low;
-extern const SpriteRect trex_anims[2];
+extern const SpriteRect cat_anims[4];
 
 // control variables that handlers will update so we can do our logic
 // disable everything except key1
@@ -1928,11 +1934,20 @@ extern volatile uint32_t frame_pending;
 extern volatile uint32_t all_time_best;
 
 // draw frame
-void draw_frame(const GameState *state, const TrexState *trex,
-                const Obstacle obstacles[], uint32_t obstacles_len);
+void draw_frame(const GameState *state, TrexState *trex, Obstacle obstacles[],
+                uint32_t obstacles_len);
+void draw_ground(void);
+void clear_ui(void);
 
 void trex_movement(TrexState *trex);
 void trex_jump(TrexState *trex);
+
+void init_obstacles(Obstacle obstacles[], uint32_t len);
+
+void game_play(GameState *state);
+void game_pause(GameState *state);
+void game_update(GameState *state, TrexState *trex_state, Obstacle obstacles[],
+                 uint32_t obstacles_len);
 # 5 "Source/rit/rit.c" 2
 
 void enable_rit(void) {

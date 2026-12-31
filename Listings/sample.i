@@ -1,13 +1,15 @@
 # 1 "Source/sample.c"
 # 1 "<built-in>" 1
 # 1 "<built-in>" 3
-# 393 "<built-in>" 3
+# 404 "<built-in>" 3
 # 1 "<command line>" 1
 # 1 "<built-in>" 2
 # 1 "Source/sample.c" 2
 # 24 "Source/sample.c"
-# 1 "C:/Keil_v5/ARM/PACK/Keil/LPC1700_DFP/2.7.1/Device/Include\\LPC17xx.h" 1
-# 41 "C:/Keil_v5/ARM/PACK/Keil/LPC1700_DFP/2.7.1/Device/Include\\LPC17xx.h"
+# 1 "./Source/lcd\\lcd.h" 1
+# 26 "./Source/lcd\\lcd.h"
+# 1 "C:/Users/shahe/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\LPC17xx.h" 1
+# 41 "C:/Users/shahe/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\LPC17xx.h"
 typedef enum IRQn
 {
 
@@ -59,7 +61,7 @@ typedef enum IRQn
   USBActivity_IRQn = 33,
   CANActivity_IRQn = 34,
 } IRQn_Type;
-# 106 "C:/Keil_v5/ARM/PACK/Keil/LPC1700_DFP/2.7.1/Device/Include\\LPC17xx.h"
+# 106 "C:/Users/shahe/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\LPC17xx.h"
 # 1 "./Source/CMSIS_core\\core_cm3.h" 1
 # 29 "./Source/CMSIS_core\\core_cm3.h" 3
 
@@ -67,8 +69,8 @@ typedef enum IRQn
 
 
 
-# 1 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdint.h" 1 3
-# 56 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdint.h" 3
+# 1 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdint.h" 1 3
+# 56 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdint.h" 3
 typedef signed char int8_t;
 typedef signed short int int16_t;
 typedef signed int int32_t;
@@ -969,9 +971,9 @@ static __inline int32_t ITM_CheckChar (void)
     return (1);
   }
 }
-# 107 "C:/Keil_v5/ARM/PACK/Keil/LPC1700_DFP/2.7.1/Device/Include\\LPC17xx.h" 2
-# 1 "C:/Keil_v5/ARM/PACK/Keil/LPC1700_DFP/2.7.1/Device/Include\\system_LPC17xx.h" 1
-# 49 "C:/Keil_v5/ARM/PACK/Keil/LPC1700_DFP/2.7.1/Device/Include\\system_LPC17xx.h"
+# 107 "C:/Users/shahe/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\LPC17xx.h" 2
+# 1 "C:/Users/shahe/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\system_LPC17xx.h" 1
+# 49 "C:/Users/shahe/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\system_LPC17xx.h"
 extern uint32_t SystemCoreClock;
 
 
@@ -988,8 +990,8 @@ extern void SystemInit (void);
 
 
 extern void SystemCoreClockUpdate (void);
-# 108 "C:/Keil_v5/ARM/PACK/Keil/LPC1700_DFP/2.7.1/Device/Include\\LPC17xx.h" 2
-# 120 "C:/Keil_v5/ARM/PACK/Keil/LPC1700_DFP/2.7.1/Device/Include\\LPC17xx.h"
+# 108 "C:/Users/shahe/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\LPC17xx.h" 2
+# 120 "C:/Users/shahe/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\LPC17xx.h"
 typedef struct
 {
   volatile uint32_t FLASHCFG;
@@ -1782,9 +1784,7 @@ typedef struct
        uint32_t RESERVED8;
   volatile uint32_t Module_ID;
 } LPC_EMAC_TypeDef;
-# 25 "Source/sample.c" 2
-# 1 "./Source/lcd\\lcd.h" 1
-# 27 "./Source/lcd\\lcd.h"
+# 27 "./Source/lcd\\lcd.h" 2
 # 1 "./Source/game\\game.h" 1
 
 
@@ -1792,7 +1792,7 @@ typedef struct
 
 
 // colors
-# 24 "./Source/game\\game.h"
+# 28 "./Source/game\\game.h"
 // offsets and w, h of sprite on spritesheet
 typedef struct {
   uint16_t x;
@@ -1854,12 +1854,15 @@ typedef struct {
 } Obstacle;
 
 // sprite sheet clippings
-extern const SpriteRect trex_run1;
-extern const SpriteRect trex_run2;
-extern const SpriteRect trex_idle;
+extern const SpriteRect cat_run1;
+extern const SpriteRect cat_run2;
+extern const SpriteRect cat_run3;
+extern const SpriteRect cat_run4;
+extern const SpriteRect cat_idle1;
+extern const SpriteRect cat_idle2;
 extern const SpriteRect obstacle_high;
 extern const SpriteRect obstacle_low;
-extern const SpriteRect trex_anims[2];
+extern const SpriteRect cat_anims[4];
 
 // control variables that handlers will update so we can do our logic
 // disable everything except key1
@@ -1873,11 +1876,20 @@ extern volatile uint32_t frame_pending;
 extern volatile uint32_t all_time_best;
 
 // draw frame
-void draw_frame(const GameState *state, const TrexState *trex,
-                const Obstacle obstacles[], uint32_t obstacles_len);
+void draw_frame(const GameState *state, TrexState *trex, Obstacle obstacles[],
+                uint32_t obstacles_len);
+void draw_ground(void);
+void clear_ui(void);
 
 void trex_movement(TrexState *trex);
 void trex_jump(TrexState *trex);
+
+void init_obstacles(Obstacle obstacles[], uint32_t len);
+
+void game_play(GameState *state);
+void game_pause(GameState *state);
+void game_update(GameState *state, TrexState *trex_state, Obstacle obstacles[],
+                 uint32_t obstacles_len);
 # 28 "./Source/lcd\\lcd.h" 2
 # 92 "./Source/lcd\\lcd.h"
 void LCD_Initialization(void);
@@ -1887,7 +1899,15 @@ void LCD_BlitSprite(int x, int y, const SpriteRect *sprite_rect, uint16_t mask);
 void LCD_BlitChar(uint16_t x, uint16_t y, char a);
 void LCD_BlitString(uint16_t x, uint16_t y, const char* str);
 void LCD_BlitHorizontalLine(uint16_t start_x, uint16_t end_x, uint16_t y);
-# 26 "Source/sample.c" 2
+# 110 "./Source/lcd\\lcd.h"
+void LCD_ClearRect(int x, int y, int w, int h);
+
+
+
+
+void LCD_ClearExposed(int ox, int oy, int ow, int oh,
+                      int nx, int ny, int nw, int nh);
+# 25 "Source/sample.c" 2
 # 1 "./Source/touchpanel\\touchpanel.h" 1
 # 30 "./Source/touchpanel\\touchpanel.h"
 typedef struct POINT
@@ -1920,7 +1940,7 @@ void TouchPanel_Calibrate(void);
 void DrawCross(uint16_t Xpos,uint16_t Ypos);
 uint8_t setCalibrationMatrix( Coordinate * displayPtr,Coordinate * screenPtr,Matrix * matrixPtr);
 uint8_t getDisplayPoint(Coordinate * displayPtr,Coordinate * screenPtr,Matrix * matrixPtr );
-# 27 "Source/sample.c" 2
+# 26 "Source/sample.c" 2
 # 1 "./Source/button\\button.h" 1
 
 
@@ -1936,7 +1956,7 @@ void init_key2(void);
 void EINT0_IRQHandler(void);
 void EINT1_IRQHandler(void);
 void EINT2_IRQHandler(void);
-# 28 "Source/sample.c" 2
+# 27 "Source/sample.c" 2
 
 # 1 "Source\\rit/rit.h" 1
 
@@ -1950,42 +1970,20 @@ extern void disable_rit( void );
 extern void reset_rit( void );
 
 extern void RIT_IRQHandler (void);
-# 30 "Source/sample.c" 2
+# 29 "Source/sample.c" 2
 # 1 "./Source/timer\\systick.h" 1
 
 
 
 // systick timer setup and handler
 void init_systick_timer(uint32_t time_ms);
+void disable_systick_timer(void);
+void enable_systick_timer(void);
 
 void SysTick_Handler(void);
 
 uint32_t get_current_ticks(void);
-# 31 "Source/sample.c" 2
-# 1 "./Source/timer\\timer.h" 1
-
-
-
-
-
-// timer struct so i can init any timer
-typedef struct {
-    LPC_TIM_TypeDef *timer; // pointer to the timer like lpc_tim1
-    uint32_t mr0; // mr0 value to set
-    uint32_t mr1; // mr1 value to set
-    uint32_t mcr; // the interrupts to set
-    uint32_t pclk;
-} TimerSt;
-
-extern void init_timer(TimerSt *t);
-extern void reset_timer(LPC_TIM_TypeDef *timer);
-extern void disable_timer(LPC_TIM_TypeDef *timer);
-extern void enable_timer(LPC_TIM_TypeDef *timer);
-
-
-extern void TIMER0_IRQHandler (void);
-extern void TIMER1_IRQHandler (void);
-# 32 "Source/sample.c" 2
+# 30 "Source/sample.c" 2
 # 1 "./Source/util\\util.h" 1
 
 
@@ -2031,23 +2029,31 @@ extern void TIMER1_IRQHandler (void);
 
 
 
+
 // ************************** helper functions **************************
 // init all timers needed
 void init_timers(void);
 
 unsigned int lfsr_rand(unsigned int min_val, unsigned int max_val);
-# 33 "Source/sample.c" 2
-# 1 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stddef.h" 1 3
-# 38 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stddef.h" 3
+
+void reset_btn_states(void);
+# 31 "Source/sample.c" 2
+# 1 "./Source/util\\sprite.h" 1
+# 18 "./Source/util\\sprite.h"
+extern const uint16_t sprite_palette[4U];
+extern const uint8_t sprite_data[4224];
+# 32 "Source/sample.c" 2
+# 1 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stddef.h" 1 3
+# 38 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stddef.h" 3
   typedef signed int ptrdiff_t;
-# 53 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stddef.h" 3
+# 53 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stddef.h" 3
     typedef unsigned int size_t;
-# 71 "C:\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stddef.h" 3
+# 71 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stddef.h" 3
       typedef unsigned short wchar_t;
-# 34 "Source/sample.c" 2
+# 33 "Source/sample.c" 2
 
 
-
+extern uint8_t ScaleFlag; // <- ScaleFlag needs to visible in order for the emulator to find the symbol (can be placed also inside system_LPC17xx.h but since it is RO, it needs more work)
 
 
 int main(void)
@@ -2055,7 +2061,7 @@ int main(void)
   SystemInit();
 
   LCD_Initialization();
- LCD_Clear(0xFFFF);
+ LCD_Clear(0xD5D4U);
   TP_Init();
  // TouchPanel_Calibrate();
 
@@ -2077,35 +2083,30 @@ int main(void)
     .jumps = 0,
     .entity = {
       .old_x_pos = 0,
-      .old_y_pos = ((320 - 20) - 32),
+      .old_y_pos = ((320 - 20) - 22),
       .x_pos = 0,
-      .y_pos = ((320 - 20) - 32),
-      .rect = trex_idle,
+      .y_pos = ((320 - 20) - 22),
+      .rect = cat_idle1,
     }
   };
-  Obstacle obstacles[] = {
-    {0, 0, HIGH},
-    {0, 0, LOW},
-  };
+  // init empty obstacles
+  Obstacle obstacles[2];
   size_t obstacles_len = sizeof(obstacles) / sizeof(obstacles[0]);
+  init_obstacles(obstacles, obstacles_len);
 
   init_rit(0x004C4B40);
   enable_rit();
-
-  // only enable INT0 after drawing initial frame at ready state to start game logic
-  draw_frame(&game_state, &trex_state, obstacles, obstacles_len);
-  init_int0();
-  init_timers();
-
-  while (game_state.state == READY) {
-    __asm ("wfi");
-    if (int0_pressed == 1) {
-      game_state.state = PLAYING;
-      int0_pressed = 0;
-    }
-  }
-  // systick timer for frames 16ms
+  // init and enable systick timer for frames 16ms
   init_systick_timer(16);
+  // init and enable buttons
+  init_int0();
+  init_key1();
+  init_key2();
+
+  // only init all timers
+  init_timers();
+  // draw line we only need this once
+  draw_ground();
 
   while (1) {
     if (!frame_pending) {
@@ -2114,61 +2115,42 @@ int main(void)
     frame_pending = 0;
 
     draw_frame(&game_state, &trex_state, obstacles, obstacles_len);
-    game_state.game_time = game_time_s;
 
     switch (game_state.state) {
-
-      case READY:
-        while (int0_pressed == 0) {
-          __asm("wfi");
-        }
+      case READY: {
+        // start game
         if (int0_pressed == 1) {
-          game_state.state = PLAYING;
-          enable_timer(((LPC_TIM_TypeDef *) ((0x40000000UL) + 0x04000) ));
-          int0_pressed = 0;
-          // enable interrupts on key1 and key2
-          init_key1();
-          init_key2();
+          game_play(&game_state);
+          clear_ui();
         }
         break;
+      }
 
-      case PAUSED:
-        trex_state.entity.rect = trex_idle;
-        if (key1_pressed == 1) {
-          game_state.state = PLAYING;
-          enable_timer(((LPC_TIM_TypeDef *) ((0x40000000UL) + 0x04000) ));
-          key1_pressed = 0;
-        }
-        break;
+      case PLAYING: {
+        game_update(&game_state, &trex_state, obstacles, obstacles_len);
 
-      case PLAYING:
         if (key1_pressed == 1) {
-          game_state.state = PAUSED;
-          disable_timer(((LPC_TIM_TypeDef *) ((0x40000000UL) + 0x04000) ));
-          key1_pressed = 0;
+          game_pause(&game_state);
+          break;
         }
 
         if (key2_pressed == 1) {
           trex_jump(&trex_state);
-        }
-
-        // animate trex
-        trex_state.entity.rect = trex_anims[(trex_state.anim_ctr >> 3) & 1];
-        trex_state.anim_ctr ++;
-
-        trex_movement(&trex_state);
-
-        // loss based on time
-        if (game_state.game_time <= 0) {
-          game_state.state = READY;
-          disable_timer(((LPC_TIM_TypeDef *) ((0x40000000UL) + 0x04000) ));
+          key2_pressed = 0;
         }
 
         break;
+      }
 
+      case PAUSED: {
+        if (key1_pressed == 1) {
+          game_play(&game_state);
+        }
+        break;
+      }
       default:
         break;
     }
-  }
 
+  }
 }

@@ -5,8 +5,6 @@
 #include "util.h"
 #include <stdint.h>
 #include <stdio.h>
-#include <sys/_intsup.h>
-#include <sys/errno.h>
 
 #define UI_X_POS ((uint16_t)((SCREEN_WIDTH / 2U) - 110U))
 #define UI_Y_START 100U
@@ -207,7 +205,8 @@ static void move_obstacles(Obstacle obstacles[], uint32_t obstacles_len) {
 };
 
 void init_obstacles(Obstacle *obstacles, uint32_t len) {
-  for (uint32_t i = 0U; i < len; i++) {
+	uint32_t i;
+  for (i = 0U; i < len; i++) {
     Obstacle obstacle = {0};
     obstacle.entity.old_x_pos = -100;
     obstacle.entity.x_pos = -100;
@@ -225,7 +224,7 @@ void game_update(GameState *state, TrexState *trex_state, Obstacle obstacles[],
   state->game_time = game_time_s;
   // TODO: SVC call here to reset
   // if time up, game lost
-  state->state = READY;
+  // state->state = READY;
   // handle movement
   trex_movement(trex_state);
   // update animations
