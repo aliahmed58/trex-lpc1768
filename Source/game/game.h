@@ -25,6 +25,20 @@
 #define GRAVITY 1.2
 #define GROUND_Y (SCREEN_HEIGHT - 20)
 
+// game over text calculations
+#define GAME_OVER_TEXT      "GAME OVER"
+#define GAME_OVER_TEXT_H    (CHAR_H)
+#define GAME_OVER_TEXT_W    (9U * (CHAR_W) + 8U * (CHAR_GAP))
+#define GAME_OVER_TEXT_X    (((SCREEN_WIDTH) - GAME_OVER_TEXT_W) / 2U)
+#define GAME_OVER_TEXT_Y    (((SCREEN_HEIGHT) - GAME_OVER_TEXT_H) / 2U)
+
+#define GAME_OVER_PAD_X     16
+#define GAME_OVER_PAD_Y     12
+#define GAME_OVER_BOX_X     ((int)GAME_OVER_TEXT_X - GAME_OVER_PAD_X)
+#define GAME_OVER_BOX_Y     ((int)GAME_OVER_TEXT_Y - GAME_OVER_PAD_Y)
+#define GAME_OVER_BOX_W     ((int)GAME_OVER_TEXT_W + GAME_OVER_PAD_X * 2)
+#define GAME_OVER_BOX_H     ((int)GAME_OVER_TEXT_H + GAME_OVER_PAD_Y * 2)
+
 // offsets and w, h of sprite on spritesheet
 typedef struct {
   uint16_t x;

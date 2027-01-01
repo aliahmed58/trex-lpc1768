@@ -85,13 +85,8 @@ static void draw_ui(void) {
 }
 
 static void draw_game_over(void) {
-  static const uint16_t text_h = (uint16_t)CHAR_H;
-  static const uint16_t text_w = 9U * CHAR_W + 8U * CHAR_GAP;
-  static const uint16_t text_x = (uint16_t)((SCREEN_WIDTH - text_w) / 2U);
-  static const uint16_t text_y = (uint16_t)((SCREEN_HEIGHT - text_h) / 2U);
-
-  LCD_ClearRect(text_x - 16, text_y - 12, text_w + 32, text_h + 24);
-  LCD_BlitString(text_x, text_y, "GAME OVER");
+  LCD_ClearRect(GAME_OVER_BOX_X, GAME_OVER_BOX_Y, GAME_OVER_BOX_W, GAME_OVER_BOX_H);
+  LCD_BlitString(GAME_OVER_TEXT_X, GAME_OVER_TEXT_Y, GAME_OVER_TEXT);
 }
 
 void clear_ui(void) {
@@ -115,9 +110,6 @@ void draw_frame(const GameState *state, TrexState *trex, Obstacle *obstacles,
                 uint32_t obstacles_len) {
   if (state->state == READY) {
     draw_ui();
-  }
-  if (state->state == LOST) {
-    draw_game_over();
   }
   draw_status_bar(state);
   // draw player
@@ -193,7 +185,7 @@ static void gen_obstacles(Obstacle obstacles[], uint32_t obstacles_len) {
         obs->is_active = 1;
       } else {
         unsigned min_x = (unsigned)(last_x_pos + 50 * game_speed);
-        unsigned max_x = (unsigned)(last_x_pos + 100 * game_speed);
+        unsigned max_x = (unsigned)(last_x_pos + 150 * game_speed);
         new_x = (int)lfsr_rand(min_x, max_x);
       }
       obs->entity.x_pos = new_x;
@@ -283,6 +275,8 @@ void game_update(GameState *state, TrexState *trex_state, Obstacle obstacles[],
     game_time_s = state->game_time;
     // start game over screen timer
     start_oneoff_timer(2);
+    // only need to draw once
+    draw_game_over();
     return;
   }
   // state->state = READY;

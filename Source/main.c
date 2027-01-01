@@ -131,6 +131,7 @@ int main(void)
       
       case LOST: {
         if (timer1_done()) {
+          LCD_ClearRect(GAME_OVER_BOX_X, GAME_OVER_BOX_Y, GAME_OVER_BOX_W, GAME_OVER_BOX_H);
           game_state.state = READY; 
         }
       }
