@@ -10,7 +10,167 @@
 
 
 // button configuraitons
-# 20 "Source/util\\util.h"
+# 1 "./Source/game\\game.h" 1
+
+
+
+# 1 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdint.h" 1 3
+# 56 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdint.h" 3
+typedef signed char int8_t;
+typedef signed short int int16_t;
+typedef signed int int32_t;
+typedef signed long long int int64_t;
+
+
+typedef unsigned char uint8_t;
+typedef unsigned short int uint16_t;
+typedef unsigned int uint32_t;
+typedef unsigned long long int uint64_t;
+
+
+
+
+
+typedef signed char int_least8_t;
+typedef signed short int int_least16_t;
+typedef signed int int_least32_t;
+typedef signed long long int int_least64_t;
+
+
+typedef unsigned char uint_least8_t;
+typedef unsigned short int uint_least16_t;
+typedef unsigned int uint_least32_t;
+typedef unsigned long long int uint_least64_t;
+
+
+
+
+typedef signed int int_fast8_t;
+typedef signed int int_fast16_t;
+typedef signed int int_fast32_t;
+typedef signed long long int int_fast64_t;
+
+
+typedef unsigned int uint_fast8_t;
+typedef unsigned int uint_fast16_t;
+typedef unsigned int uint_fast32_t;
+typedef unsigned long long int uint_fast64_t;
+
+
+
+
+
+
+typedef signed int intptr_t;
+typedef unsigned int uintptr_t;
+
+
+
+typedef signed long long intmax_t;
+typedef unsigned long long uintmax_t;
+# 5 "./Source/game\\game.h" 2
+
+// colors
+# 28 "./Source/game\\game.h"
+// offsets and w, h of sprite on spritesheet
+typedef struct {
+  uint16_t x;
+  uint16_t y;
+  uint16_t w;
+  uint16_t h;
+} SpriteRect;
+
+// every drawable entity
+typedef struct {
+  SpriteRect rect;
+  int x_pos;
+  int y_pos;
+  int old_x_pos;
+  int old_y_pos;
+  int x_vel;
+  int y_vel;
+} Entity;
+
+typedef enum {
+  PLAYING = 0,
+  PAUSED = 1,
+  READY = 2,
+} STATE;
+
+typedef enum {
+  UP,
+  DOWN,
+  LEFT,
+  RIGHT,
+  NONE,
+} JOYSTICK;
+
+typedef struct {
+  STATE state; // game state
+  uint32_t score; // player score
+  uint32_t best_score;
+  uint32_t game_time; // game time max 10s
+  uint32_t running_speed;
+  uint8_t multiplier; // multiplier, default x1, max x3
+  uint8_t joystick_bonus_active;
+  JOYSTICK curr_joystick;
+} GameState;
+
+typedef struct {
+  Entity entity;
+  uint32_t anim_ctr;
+  uint8_t jumps; // no. of consecutive jumps | max 2
+} TrexState;
+
+typedef enum {
+  LOW,
+  HIGH,
+} Obstacle_TYPE;
+
+typedef struct {
+  Entity entity;
+  Obstacle_TYPE type;
+  uint8_t is_active;
+} Obstacle;
+
+// sprite sheet clippings
+extern const SpriteRect cat_run1;
+extern const SpriteRect cat_run2;
+extern const SpriteRect cat_run3;
+extern const SpriteRect cat_run4;
+extern const SpriteRect cat_idle1;
+extern const SpriteRect cat_idle2;
+extern const SpriteRect obstacle_high;
+extern const SpriteRect obstacle_low;
+extern const SpriteRect cat_anims[4];
+
+// control variables that handlers will update so we can do our logic
+// disable everything except key1
+extern volatile uint32_t int0_pressed;
+extern volatile uint32_t key1_pressed;
+extern volatile uint32_t key2_pressed;
+// timer will update this value
+extern volatile uint32_t game_time_s;
+extern volatile uint32_t frame_pending;
+
+
+// draw frame
+void draw_frame(const GameState *state, TrexState *trex, Obstacle obstacles[],
+                uint32_t obstacles_len);
+void draw_ground(void);
+void clear_ui(void);
+
+void trex_movement(TrexState *trex);
+void trex_jump(TrexState *trex);
+
+void init_obstacles(Obstacle obstacles[], uint32_t len);
+
+void game_play(GameState *state);
+void game_pause(GameState *state);
+void game_update(GameState *state, TrexState *trex_state, Obstacle obstacles[],
+                 uint32_t obstacles_len);
+# 6 "Source/util\\util.h" 2
+# 21 "Source/util\\util.h"
 // timer configuration
 // power control pin for timers
 
@@ -58,6 +218,8 @@ void init_timers(void);
 unsigned int lfsr_rand(unsigned int min_val, unsigned int max_val);
 
 void reset_btn_states(void);
+
+void sys_reset(GameState* game_state, Obstacle* obstacles, uint32_t obstacles_len);
 # 2 "Source/util/util.c" 2
 # 1 "./Source/timer\\timer.h" 1
 
@@ -118,66 +280,6 @@ typedef enum IRQn
 # 106 "C:/Users/shahe/AppData/Local/Arm/Packs/Keil/LPC1700_DFP/2.7.2/Device/Include\\LPC17xx.h"
 # 1 "./Source/CMSIS_core\\core_cm3.h" 1
 # 29 "./Source/CMSIS_core\\core_cm3.h" 3
-
-
-
-
-
-# 1 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdint.h" 1 3
-# 56 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdint.h" 3
-typedef signed char int8_t;
-typedef signed short int int16_t;
-typedef signed int int32_t;
-typedef signed long long int int64_t;
-
-
-typedef unsigned char uint8_t;
-typedef unsigned short int uint16_t;
-typedef unsigned int uint32_t;
-typedef unsigned long long int uint64_t;
-
-
-
-
-
-typedef signed char int_least8_t;
-typedef signed short int int_least16_t;
-typedef signed int int_least32_t;
-typedef signed long long int int_least64_t;
-
-
-typedef unsigned char uint_least8_t;
-typedef unsigned short int uint_least16_t;
-typedef unsigned int uint_least32_t;
-typedef unsigned long long int uint_least64_t;
-
-
-
-
-typedef signed int int_fast8_t;
-typedef signed int int_fast16_t;
-typedef signed int int_fast32_t;
-typedef signed long long int int_fast64_t;
-
-
-typedef unsigned int uint_fast8_t;
-typedef unsigned int uint_fast16_t;
-typedef unsigned int uint_fast32_t;
-typedef unsigned long long int uint_fast64_t;
-
-
-
-
-
-
-typedef signed int intptr_t;
-typedef unsigned int uintptr_t;
-
-
-
-typedef signed long long intmax_t;
-typedef unsigned long long uintmax_t;
-# 35 "./Source/CMSIS_core\\core_cm3.h" 2 3
 # 63 "./Source/CMSIS_core\\core_cm3.h" 3
 # 1 "./Source/CMSIS_core\\cmsis_version.h" 1 3
 # 29 "./Source/CMSIS_core\\cmsis_version.h" 3
@@ -1859,112 +1961,7 @@ extern void enable_timer(LPC_TIM_TypeDef *timer);
 extern void TIMER0_IRQHandler (void);
 extern void TIMER1_IRQHandler (void);
 # 3 "Source/util/util.c" 2
-# 1 "./Source/game\\game.h" 1
 
-
-
-
-
-// colors
-# 28 "./Source/game\\game.h"
-// offsets and w, h of sprite on spritesheet
-typedef struct {
-  uint16_t x;
-  uint16_t y;
-  uint16_t w;
-  uint16_t h;
-} SpriteRect;
-
-// every drawable entity
-typedef struct {
-  SpriteRect rect;
-  int x_pos;
-  int y_pos;
-  int old_x_pos;
-  int old_y_pos;
-  int x_vel;
-  int y_vel;
-} Entity;
-
-typedef enum {
-  PLAYING = 0,
-  PAUSED = 1,
-  READY = 2,
-} STATE;
-
-typedef enum {
-  UP,
-  DOWN,
-  LEFT,
-  RIGHT,
-  NONE,
-} JOYSTICK;
-
-typedef struct {
-  STATE state; // game state
-  uint32_t score; // player score
-  uint32_t best_score;
-  uint32_t game_time; // game time max 10s
-  uint32_t running_speed;
-  uint8_t multiplier; // multiplier, default x1, max x3
-  uint8_t joystick_bonus_active;
-  JOYSTICK curr_joystick;
-} GameState;
-
-typedef struct {
-  Entity entity;
-  uint32_t anim_ctr;
-  uint8_t jumps; // no. of consecutive jumps | max 2
-} TrexState;
-
-typedef enum {
-  LOW,
-  HIGH,
-} Obstacle_TYPE;
-
-typedef struct {
-  Entity entity;
-  Obstacle_TYPE type;
-} Obstacle;
-
-// sprite sheet clippings
-extern const SpriteRect cat_run1;
-extern const SpriteRect cat_run2;
-extern const SpriteRect cat_run3;
-extern const SpriteRect cat_run4;
-extern const SpriteRect cat_idle1;
-extern const SpriteRect cat_idle2;
-extern const SpriteRect obstacle_high;
-extern const SpriteRect obstacle_low;
-extern const SpriteRect cat_anims[4];
-
-// control variables that handlers will update so we can do our logic
-// disable everything except key1
-extern volatile uint32_t int0_pressed;
-extern volatile uint32_t key1_pressed;
-extern volatile uint32_t key2_pressed;
-// timer will update this value
-extern volatile uint32_t game_time_s;
-extern volatile uint32_t frame_pending;
-
-extern volatile uint32_t all_time_best;
-
-// draw frame
-void draw_frame(const GameState *state, TrexState *trex, Obstacle obstacles[],
-                uint32_t obstacles_len);
-void draw_ground(void);
-void clear_ui(void);
-
-void trex_movement(TrexState *trex);
-void trex_jump(TrexState *trex);
-
-void init_obstacles(Obstacle obstacles[], uint32_t len);
-
-void game_play(GameState *state);
-void game_pause(GameState *state);
-void game_update(GameState *state, TrexState *trex_state, Obstacle obstacles[],
-                 uint32_t obstacles_len);
-# 4 "Source/util/util.c" 2
 
 void init_timers(void) {
   // 1s timer to count game time

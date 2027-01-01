@@ -5,7 +5,8 @@ sys_reset
           svc #1
           bx lr
 
-          EXPORT SVC_Handler 
+          EXPORT SVC_Handler
+		  IMPORT svc_handler
 SVC_Handler
         ; since we're only working on msp so
         mrs r0, msp

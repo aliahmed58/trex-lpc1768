@@ -1794,55 +1794,6 @@ typedef struct
 
 
 // button configuraitons
-# 20 "./Source/util\\util.h"
-// timer configuration
-// power control pin for timers
-
-
-
-
-
-// clock setup for timers
-// PCLK_SEL0
-
-
-
-
-// PCLK_SEL1
-
-
-
-
-
-// peripheral priorities, only applicable when peripherals are initalized
-// TIMERs
-
-
-
-
-
-// buttons EINT0, EINT1, EINT2
-
-
-
-
-// joystick is polled, so we just enable disable functionality from here
-
-
-// tick time in miliseconds using the systick timer
-
-
-
-
-
-// ************************** helper functions **************************
-// init all timers needed
-void init_timers(void);
-
-unsigned int lfsr_rand(unsigned int min_val, unsigned int max_val);
-
-void reset_btn_states(void);
-# 4 "Source/rit/rit.c" 2
 # 1 "./Source/game\\game.h" 1
 
 
@@ -1909,6 +1860,7 @@ typedef enum {
 typedef struct {
   Entity entity;
   Obstacle_TYPE type;
+  uint8_t is_active;
 } Obstacle;
 
 // sprite sheet clippings
@@ -1931,7 +1883,6 @@ extern volatile uint32_t key2_pressed;
 extern volatile uint32_t game_time_s;
 extern volatile uint32_t frame_pending;
 
-extern volatile uint32_t all_time_best;
 
 // draw frame
 void draw_frame(const GameState *state, TrexState *trex, Obstacle obstacles[],
@@ -1948,7 +1899,59 @@ void game_play(GameState *state);
 void game_pause(GameState *state);
 void game_update(GameState *state, TrexState *trex_state, Obstacle obstacles[],
                  uint32_t obstacles_len);
-# 5 "Source/rit/rit.c" 2
+# 6 "./Source/util\\util.h" 2
+# 21 "./Source/util\\util.h"
+// timer configuration
+// power control pin for timers
+
+
+
+
+
+// clock setup for timers
+// PCLK_SEL0
+
+
+
+
+// PCLK_SEL1
+
+
+
+
+
+// peripheral priorities, only applicable when peripherals are initalized
+// TIMERs
+
+
+
+
+
+// buttons EINT0, EINT1, EINT2
+
+
+
+
+// joystick is polled, so we just enable disable functionality from here
+
+
+// tick time in miliseconds using the systick timer
+
+
+
+
+
+// ************************** helper functions **************************
+// init all timers needed
+void init_timers(void);
+
+unsigned int lfsr_rand(unsigned int min_val, unsigned int max_val);
+
+void reset_btn_states(void);
+
+void sys_reset(GameState* game_state, Obstacle* obstacles, uint32_t obstacles_len);
+# 4 "Source/rit/rit.c" 2
+
 
 void enable_rit(void) {
   ((LPC_RIT_TypeDef *) ((0x40080000UL) + 0x30000) )->RICTRL |= (1 << 3);

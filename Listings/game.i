@@ -125,6 +125,7 @@ typedef enum {
 typedef struct {
   Entity entity;
   Obstacle_TYPE type;
+  uint8_t is_active;
 } Obstacle;
 
 // sprite sheet clippings
@@ -147,7 +148,6 @@ extern volatile uint32_t key2_pressed;
 extern volatile uint32_t game_time_s;
 extern volatile uint32_t frame_pending;
 
-extern volatile uint32_t all_time_best;
 
 // draw frame
 void draw_frame(const GameState *state, TrexState *trex, Obstacle obstacles[],
@@ -1929,7 +1929,7 @@ extern void TIMER1_IRQHandler (void);
 
 
 // button configuraitons
-# 20 "./Source/util\\util.h"
+# 21 "./Source/util\\util.h"
 // timer configuration
 // power control pin for timers
 
@@ -1977,6 +1977,8 @@ void init_timers(void);
 unsigned int lfsr_rand(unsigned int min_val, unsigned int max_val);
 
 void reset_btn_states(void);
+
+void sys_reset(GameState* game_state, Obstacle* obstacles, uint32_t obstacles_len);
 # 6 "Source/game/game.c" 2
 
 # 1 "C:\\Users\\shahe\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\stdio.h" 1 3
@@ -2294,9 +2296,8 @@ volatile uint32_t int0_pressed = 0;
 volatile uint32_t key1_pressed = 0;
 volatile uint32_t key2_pressed = 0;
 // game time starts with 10s
-volatile uint32_t game_time_s = 10;
+volatile uint32_t game_time_s = 1;
 volatile uint32_t frame_pending = 0;
-volatile uint32_t all_time_best = 0;
 
 // spritesheet clippings
 const SpriteRect obstacle_low = {.w = 16, .h = 31, .x = 99, .y = 9};
@@ -2325,9 +2326,9 @@ void draw_ground(void) {
 
 static void draw_status_bar(const GameState *state) {
   char buffer[48];
-  sprintf(buffer, "score %-5d bonus %d", state->score, state->multiplier);
+  sprintf(buffer, "score %-5u bonus %u", state->score, state->multiplier);
   LCD_BlitString(10, 20, buffer);
-  sprintf(buffer, "best %-5d time %03d", state->best_score, state->game_time);
+  sprintf(buffer, "best %-5u time %03u", state->best_score, state->game_time);
   LCD_BlitString(10, 40, buffer);
 }
 
@@ -2373,7 +2374,7 @@ static void draw_obstacles(Obstacle *obstacles, uint32_t obstacles_len) {
     // see if in screen
     int x_pos = obstacles[i].entity.x_pos;
     int w = (int) obstacles[i].entity.rect.w;
-    if ((x_pos + w) >= -10 && x_pos < 240) {
+    if (obstacles[i].is_active) {
       draw_entity(&obstacles[i].entity);
     }
   }
@@ -2451,10 +2452,11 @@ static void gen_obstacles(Obstacle obstacles[], uint32_t obstacles_len) {
     Obstacle *obs = &obstacles[i];
     int w = (int)obs->entity.rect.w;
     // generate if out of screen
-    if ((obs->entity.x_pos + w) < 0) {
+    if (!obs->is_active) {
       int new_x;
       if (last_x_pos < 0) {
         new_x = 240 - 1;
+        obs->is_active = 1;
       } else {
         unsigned min_x = (unsigned)(last_x_pos + 50 * 10);
         unsigned max_x = (unsigned)(last_x_pos + 70 * 10);
@@ -2478,6 +2480,8 @@ static void move_obstacles(Obstacle obstacles[], uint32_t obstacles_len) {
     if (obs->entity.x_pos >= 0 || (obs->entity.x_pos + w) > 0) {
       obs->entity.old_x_pos = obs->entity.x_pos;
       obs->entity.x_pos += obs->entity.x_vel;
+    } else {
+      obs->is_active = 0;
     }
   }
 };
@@ -2486,6 +2490,7 @@ void init_obstacles(Obstacle *obstacles, uint32_t len) {
  uint32_t i;
   for (i = 0U; i < len; i++) {
     Obstacle obstacle = {0};
+    obstacle.is_active = 0;
     obstacle.entity.old_x_pos = -100;
     obstacle.entity.x_pos = -100;
     obstacle.entity.x_vel = -10;
@@ -2500,8 +2505,15 @@ void game_update(GameState *state, TrexState *trex_state, Obstacle obstacles[],
                  uint32_t obstacles_len) {
   // update game time
   state->game_time = game_time_s;
-  // TODO: SVC call here to reset
   // if time up, game lost
+  if (state->game_time <= 0) {
+  // disable and reset timer
+  disable_timer(((LPC_TIM_TypeDef *) ((0x40000000UL) + 0x04000) ));
+  reset_timer(((LPC_TIM_TypeDef *) ((0x40000000UL) + 0x04000) ));
+    sys_reset(state, obstacles, obstacles_len);
+    game_time_s = state->game_time;
+    return;
+  }
   // state->state = READY;
   // handle movement
   trex_movement(trex_state);

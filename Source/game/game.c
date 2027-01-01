@@ -16,7 +16,7 @@ volatile uint32_t int0_pressed = 0;
 volatile uint32_t key1_pressed = 0;
 volatile uint32_t key2_pressed = 0;
 // game time starts with 10s
-volatile uint32_t game_time_s = 10;
+volatile uint32_t game_time_s = 1;
 volatile uint32_t frame_pending = 0;
 
 // spritesheet clippings
@@ -46,9 +46,9 @@ void draw_ground(void) {
 
 static void draw_status_bar(const GameState *state) {
   char buffer[48];
-  sprintf(buffer, "score %-5d bonus %d", state->score, state->multiplier);
+  sprintf(buffer, "score %-5u bonus %u", state->score, state->multiplier);
   LCD_BlitString(10, 20, buffer);
-  sprintf(buffer, "best %-5d time %03d", state->best_score, state->game_time);
+  sprintf(buffer, "best %-5u time %03u", state->best_score, state->game_time);
   LCD_BlitString(10, 40, buffer);
 }
 
@@ -227,6 +227,9 @@ void game_update(GameState *state, TrexState *trex_state, Obstacle obstacles[],
   state->game_time = game_time_s;
   // if time up, game lost
   if (state->game_time <= 0) {
+		// disable and reset timer
+		disable_timer(LPC_TIM0);
+		reset_timer(LPC_TIM0);
     sys_reset(state, obstacles, obstacles_len);
     game_time_s = state->game_time;
     return;

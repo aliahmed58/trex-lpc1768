@@ -1855,6 +1855,7 @@ typedef enum {
 typedef struct {
   Entity entity;
   Obstacle_TYPE type;
+  uint8_t is_active;
 } Obstacle;
 
 // sprite sheet clippings
@@ -1877,7 +1878,6 @@ extern volatile uint32_t key2_pressed;
 extern volatile uint32_t game_time_s;
 extern volatile uint32_t frame_pending;
 
-extern volatile uint32_t all_time_best;
 
 // draw frame
 void draw_frame(const GameState *state, TrexState *trex, Obstacle obstacles[],
@@ -1900,7 +1900,7 @@ void game_update(GameState *state, TrexState *trex_state, Obstacle obstacles[],
 
 
 // button configuraitons
-# 20 "./Source/util\\util.h"
+# 21 "./Source/util\\util.h"
 // timer configuration
 // power control pin for timers
 
@@ -1948,6 +1948,8 @@ void init_timers(void);
 unsigned int lfsr_rand(unsigned int min_val, unsigned int max_val);
 
 void reset_btn_states(void);
+
+void sys_reset(GameState* game_state, Obstacle* obstacles, uint32_t obstacles_len);
 # 5 "Source/timer/systick.c" 2
 
 

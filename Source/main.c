@@ -55,7 +55,7 @@ int main(void)
     .multiplier = 1,
     .running_speed = 1,
     .joystick_bonus_active = 0,
-    .score = 99999,
+    .score = 0,
   };
 
   TrexState trex_state = {
