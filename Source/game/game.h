@@ -83,6 +83,7 @@ typedef enum {
 typedef struct {
   Entity entity;
   Obstacle_TYPE type;
+  uint8_t is_active;
 } Obstacle;
 
 // sprite sheet clippings
@@ -105,7 +106,6 @@ extern volatile uint32_t key2_pressed;
 extern volatile uint32_t game_time_s;
 extern volatile uint32_t frame_pending;
 
-extern volatile uint32_t all_time_best;
 
 // draw frame
 void draw_frame(const GameState *state, TrexState *trex, Obstacle obstacles[],

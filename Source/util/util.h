@@ -2,6 +2,7 @@
 #define _MY_UTIL_H
 
 // button configuraitons
+#include "game.h"
 #define BTN_INT0_POS  20U
 #define BTN_INT0_MASK (3U << BTN_INT0_POS)
 #define BTN_INT0_01 (1U << BTN_INT0_POS)
@@ -64,6 +65,8 @@ void init_timers(void);
 unsigned int lfsr_rand(unsigned int min_val, unsigned int max_val);
 
 void reset_btn_states(void);
+
+void sys_reset(GameState* game_state, Obstacle* obstacles, uint32_t obstacles_len);
 
 #endif
 

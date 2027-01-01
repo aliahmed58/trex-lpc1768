@@ -18,7 +18,6 @@ volatile uint32_t key2_pressed = 0;
 // game time starts with 10s
 volatile uint32_t game_time_s = 10;
 volatile uint32_t frame_pending = 0;
-volatile uint32_t all_time_best = 0;
 
 // spritesheet clippings
 const SpriteRect obstacle_low = {.w = 16, .h = 31, .x = 99, .y = 9};
@@ -95,7 +94,7 @@ static void draw_obstacles(Obstacle *obstacles, uint32_t obstacles_len) {
     // see if in screen
     int x_pos = obstacles[i].entity.x_pos;
     int w = (int) obstacles[i].entity.rect.w;
-    if ((x_pos + w) >= -10 && x_pos < SCREEN_WIDTH) {
+    if (obstacles[i].is_active) {
       draw_entity(&obstacles[i].entity);
     }
   }
@@ -173,10 +172,11 @@ static void gen_obstacles(Obstacle obstacles[], uint32_t obstacles_len) {
     Obstacle *obs = &obstacles[i];
     int w = (int)obs->entity.rect.w;
     // generate if out of screen
-    if ((obs->entity.x_pos + w) < 0) {
+    if (!obs->is_active) {
       int new_x;
       if (last_x_pos < 0) {
         new_x = SCREEN_WIDTH - 1;
+        obs->is_active = 1;
       } else {
         unsigned min_x = (unsigned)(last_x_pos + 50 * GAME_SPEED);
         unsigned max_x = (unsigned)(last_x_pos + 70 * GAME_SPEED);
@@ -200,6 +200,8 @@ static void move_obstacles(Obstacle obstacles[], uint32_t obstacles_len) {
     if (obs->entity.x_pos >= 0 || (obs->entity.x_pos + w) > 0) {
       obs->entity.old_x_pos = obs->entity.x_pos;
       obs->entity.x_pos += obs->entity.x_vel;
+    } else {
+      obs->is_active = 0;
     }
   }
 };
@@ -208,6 +210,7 @@ void init_obstacles(Obstacle *obstacles, uint32_t len) {
 	uint32_t i;
   for (i = 0U; i < len; i++) {
     Obstacle obstacle = {0};
+    obstacle.is_active = 0;
     obstacle.entity.old_x_pos = -100;
     obstacle.entity.x_pos = -100;
     obstacle.entity.x_vel = -GAME_SPEED;
@@ -222,8 +225,12 @@ void game_update(GameState *state, TrexState *trex_state, Obstacle obstacles[],
                  uint32_t obstacles_len) {
   // update game time
   state->game_time = game_time_s;
-  // TODO: SVC call here to reset
   // if time up, game lost
+  if (state->game_time <= 0) {
+    sys_reset(state, obstacles, obstacles_len);
+    game_time_s = state->game_time;
+    return;
+  }
   // state->state = READY;
   // handle movement
   trex_movement(trex_state);
