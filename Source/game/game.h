@@ -16,6 +16,7 @@
 
 #define CHAR_H 8
 #define CHAR_W 8
+#define CHAR_GAP 2
 #define MAX_SPRITE_W MAX_X
 
 #define SCREEN_WIDTH MAX_X
@@ -23,7 +24,6 @@
 
 #define GRAVITY 1.2
 #define GROUND_Y (SCREEN_HEIGHT - 20)
-#define GAME_SPEED 10
 
 // offsets and w, h of sprite on spritesheet
 typedef struct {
@@ -48,6 +48,7 @@ typedef enum {
   PLAYING = 0,
   PAUSED = 1,
   READY = 2,
+  LOST = 3,
 } STATE;
 
 typedef enum {
@@ -62,7 +63,7 @@ typedef struct {
   STATE state;    // game state
   uint32_t score; // player score
   uint32_t best_score;
-  uint32_t game_time; // game time max 10s
+  int game_time; // game time max 10s
   uint32_t running_speed;
   uint8_t multiplier; // multiplier, default x1, max x3
   uint8_t joystick_bonus_active;
@@ -84,6 +85,7 @@ typedef struct {
   Entity entity;
   Obstacle_TYPE type;
   uint8_t is_active;
+  uint8_t is_scored;
 } Obstacle;
 
 // sprite sheet clippings
@@ -103,8 +105,9 @@ extern volatile uint32_t int0_pressed;
 extern volatile uint32_t key1_pressed;
 extern volatile uint32_t key2_pressed;
 // timer will update this value
-extern volatile uint32_t game_time_s;
+extern volatile int game_time_s;
 extern volatile uint32_t frame_pending;
+extern volatile uint32_t game_speed;
 
 
 // draw frame

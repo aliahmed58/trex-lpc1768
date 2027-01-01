@@ -16,7 +16,8 @@ volatile uint32_t int0_pressed = 0;
 volatile uint32_t key1_pressed = 0;
 volatile uint32_t key2_pressed = 0;
 // game time starts with 10s
-volatile uint32_t game_time_s = 1;
+volatile int game_time_s = 10;
+volatile uint32_t game_speed = 10;
 volatile uint32_t frame_pending = 0;
 
 // spritesheet clippings
@@ -83,6 +84,16 @@ static void draw_ui(void) {
   LCD_BlitString(x_pos, y_pos, "KEY2 to jump");
 }
 
+static void draw_game_over(void) {
+  static const uint16_t text_h = (uint16_t)CHAR_H;
+  static const uint16_t text_w = 9U * CHAR_W + 8U * CHAR_GAP;
+  static const uint16_t text_x = (uint16_t)((SCREEN_WIDTH - text_w) / 2U);
+  static const uint16_t text_y = (uint16_t)((SCREEN_HEIGHT - text_h) / 2U);
+
+  LCD_ClearRect(text_x - 16, text_y - 12, text_w + 32, text_h + 24);
+  LCD_BlitString(text_x, text_y, "GAME OVER");
+}
+
 void clear_ui(void) {
   uint16_t h = (3U * UI_LINE_STEP) + UI_FONT_H;
   LCD_ClearRect(UI_X_POS, UI_Y_START, SCREEN_WIDTH - UI_X_POS, h);
@@ -93,7 +104,7 @@ static void draw_obstacles(Obstacle *obstacles, uint32_t obstacles_len) {
   for (i = 0; i < obstacles_len; i++) {
     // see if in screen
     int x_pos = obstacles[i].entity.x_pos;
-    int w = (int) obstacles[i].entity.rect.w;
+    int w = (int)obstacles[i].entity.rect.w;
     if (obstacles[i].is_active) {
       draw_entity(&obstacles[i].entity);
     }
@@ -104,6 +115,9 @@ void draw_frame(const GameState *state, TrexState *trex, Obstacle *obstacles,
                 uint32_t obstacles_len) {
   if (state->state == READY) {
     draw_ui();
+  }
+  if (state->state == LOST) {
+    draw_game_over();
   }
   draw_status_bar(state);
   // draw player
@@ -178,13 +192,13 @@ static void gen_obstacles(Obstacle obstacles[], uint32_t obstacles_len) {
         new_x = SCREEN_WIDTH - 1;
         obs->is_active = 1;
       } else {
-        unsigned min_x = (unsigned)(last_x_pos + 50 * GAME_SPEED);
-        unsigned max_x = (unsigned)(last_x_pos + 70 * GAME_SPEED);
+        unsigned min_x = (unsigned)(last_x_pos + 50 * game_speed);
+        unsigned max_x = (unsigned)(last_x_pos + 100 * game_speed);
         new_x = (int)lfsr_rand(min_x, max_x);
       }
       obs->entity.x_pos = new_x;
       obs->entity.old_x_pos = new_x;
-      obs->entity.x_vel = -(int)GAME_SPEED;
+      obs->entity.x_vel = -(int)game_speed;
     }
     last_x_pos = obs->entity.x_pos;
   }
@@ -196,7 +210,7 @@ static void move_obstacles(Obstacle obstacles[], uint32_t obstacles_len) {
   for (i = 0; i < obstacles_len; i++) {
     // only move if x_pos >= 0;
     Obstacle *obs = &obstacles[i];
-    w = (int) obs->entity.rect.w;
+    w = (int)obs->entity.rect.w;
     if (obs->entity.x_pos >= 0 || (obs->entity.x_pos + w) > 0) {
       obs->entity.old_x_pos = obs->entity.x_pos;
       obs->entity.x_pos += obs->entity.x_vel;
@@ -207,13 +221,14 @@ static void move_obstacles(Obstacle obstacles[], uint32_t obstacles_len) {
 };
 
 void init_obstacles(Obstacle *obstacles, uint32_t len) {
-	uint32_t i;
+  uint32_t i;
   for (i = 0U; i < len; i++) {
     Obstacle obstacle = {0};
     obstacle.is_active = 0;
+    obstacle.is_scored = 0;
     obstacle.entity.old_x_pos = -100;
     obstacle.entity.x_pos = -100;
-    obstacle.entity.x_vel = -GAME_SPEED;
+    obstacle.entity.x_vel = -game_speed;
     obstacle.entity.rect = (i % 2U == 0U) ? obstacle_high : obstacle_low;
     obstacle.entity.y_pos = (GROUND_Y - obstacle.entity.rect.h);
     obstacle.entity.old_y_pos = (GROUND_Y - obstacle.entity.rect.h);
@@ -221,17 +236,53 @@ void init_obstacles(Obstacle *obstacles, uint32_t len) {
   }
 }
 
+static uint8_t detect_collision(GameState *game_state, TrexState *trex_state,
+                                Obstacle *obstacles, uint32_t obstacles_len) {
+  uint32_t i;
+  int32_t r1x, r1y, r1w, r1h;
+  r1x = trex_state->entity.x_pos;
+  r1y = trex_state->entity.y_pos;
+  r1h = (int32_t)trex_state->entity.rect.h;
+  r1w = (int32_t)trex_state->entity.rect.w;
+
+  for (i = 0; i < obstacles_len; i++) {
+    int32_t r2x, r2y, r2w, r2h;
+    Obstacle *obs = &obstacles[i];
+    if (!obs->is_active) {
+      continue;
+    }
+
+    r2x = obs->entity.x_pos;
+    r2y = obs->entity.y_pos;
+    r2w = (int32_t)obs->entity.rect.w;
+    r2h = (int32_t)obs->entity.rect.h;
+
+    // check collision
+    if (r1x + r1w > r2x && r1x < r2x + r2w && r1y + r1h > r2y &&
+        r1y < r2y + r2h) {
+      return 1;
+    } // otherwise if r1x + r1w > r2x, score
+    else if (!obs->is_scored && (r1x + r1w > r2x)) {
+      obs->is_scored = 1;
+      game_state->score += 10U * game_state->multiplier;
+    }
+  }
+  return 0;
+}
+
 void game_update(GameState *state, TrexState *trex_state, Obstacle obstacles[],
                  uint32_t obstacles_len) {
   // update game time
   state->game_time = game_time_s;
-  // if time up, game lost
-  if (state->game_time <= 0) {
-		// disable and reset timer
-		disable_timer(LPC_TIM0);
-		reset_timer(LPC_TIM0);
+  // if collision or time up = lost
+  if (state->game_time <= 0 ||
+      detect_collision(state, trex_state, obstacles, obstacles_len)) {
+    // disable and reset timer
+    reset_game_timer();
     sys_reset(state, obstacles, obstacles_len);
     game_time_s = state->game_time;
+    // start game over screen timer
+    start_oneoff_timer(2);
     return;
   }
   // state->state = READY;

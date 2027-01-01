@@ -1,4 +1,5 @@
 #include "util.h"
+#include "LPC17xx.h"
 #include "timer.h"
 #include "game.h"
 
@@ -13,6 +14,11 @@ void init_timers(void) {
     .pclk  = 0,
   };
   init_timer(&timer0);
+}
+
+void reset_game_timer(void) {
+  reset_timer(LPC_TIM0);
+  disable_timer(LPC_TIM0);
 }
 
 static unsigned char lfsr_state = 0x5A;

@@ -17,6 +17,9 @@ extern void reset_timer(LPC_TIM_TypeDef *timer);
 extern void disable_timer(LPC_TIM_TypeDef *timer);
 extern void enable_timer(LPC_TIM_TypeDef *timer);
 
+uint8_t timer1_done(void);
+int start_oneoff_timer(uint32_t time_s);
+
 /* IRQ_timer.c */
 extern void TIMER0_IRQHandler (void);
 extern void TIMER1_IRQHandler (void);

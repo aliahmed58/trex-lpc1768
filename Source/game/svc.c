@@ -10,15 +10,16 @@ static void sys_reset_impl(uint32_t a0, uint32_t a1, uint32_t a2) {
   }
   // reset everything
   game_state->score = 0;
-  game_state->state = READY;
+  game_state->state = LOST;
   game_state->curr_joystick = NONE;
   game_state->multiplier = 1;
   game_state->game_time = 10;
 
 	int i = 0;
-  // TODO: reset obstacles too
+  // TODO: reset obstacles too, undraw them aswell
   while (i < a2) {
     obstacles[i].is_active = 0;
+    obstacles[i].is_scored = 0;
     obstacles[i].entity.x_pos = -400;
 		obstacles[i].entity.old_x_pos = -400;
     i++;

@@ -61,6 +61,7 @@
 // ************************** helper functions **************************
 // init all timers needed
 void init_timers(void);
+void reset_game_timer(void);
 
 unsigned int lfsr_rand(unsigned int min_val, unsigned int max_val);
 

@@ -105,17 +105,46 @@ void TIMER0_IRQHandler(void) {
   return;
 }
 
-/******************************************************************************
-** Function name:		Timer1_IRQHandler
-**
-** Descriptions:		Timer/Counter 1 interrupt handler
-**
-** parameters:			None
-** Returned value:		None
-**
-******************************************************************************/
+static volatile uint8_t timer1_enabled = 0;
+static volatile uint8_t timer1_flag = 0;
+
+uint8_t timer1_done(void) {
+  if (!timer1_flag) {
+    return 0;
+  }
+  timer1_flag = 0;
+  return 1;
+}
+
+int start_oneoff_timer(uint32_t time_s) {
+  // if already running
+  if (timer1_enabled == 1) {
+    return -1;
+  }
+  
+  // reset flag
+  timer1_flag = 0;
+  timer1_enabled = 1;
+  uint32_t mr0_val = (uint32_t) (MHz(25u) * time_s);
+  
+  TimerSt timer1 = {
+    .timer = LPC_TIM1,
+    .mr0 = mr0_val,
+    .mr1 = 0,
+    .mcr = 0x7, // interrupt, reset and stop
+    .pclk = 0,
+  };
+  init_timer(&timer1);
+  reset_timer(LPC_TIM1);
+  enable_timer(LPC_TIM1);
+  return 1;
+}
+
+// this is being used as a one off timer
 void TIMER1_IRQHandler(void) {
   LPC_TIM1->IR = 1; /* clear interrupt flag */
+  timer1_flag = 1; 
+  timer1_enabled = 0;
   return;
 }
 

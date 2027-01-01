@@ -22,6 +22,7 @@
 
 /* Includes ------------------------------------------------------------------*/
 #include "lcd.h"
+#include "timer.h"
 #include "touchpanel.h"
 #include "button.h"
 #include "game.h"
@@ -126,6 +127,12 @@ int main(void)
           game_play(&game_state);
         }
         break;
+      }
+      
+      case LOST: {
+        if (timer1_done()) {
+          game_state.state = READY; 
+        }
       }
       default:
         break;
